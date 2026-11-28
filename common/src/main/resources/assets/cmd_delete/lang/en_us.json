@@ -29,5 +29,11 @@
   "commands.cmd_delete.mappings_info.description": "Description:\n%s\nCredits:\n%s",
   "commands.cmd_delete.docs_link": "Documentation link:\n%s",
   "commands.cmd_delete.issues_link": "GitHub Issues link:\n%s",
-  "commands.cmd_delete.share_code_of_text": "Share code of text:\n%s"
+  "commands.cmd_delete.share_code_of_text": "Share code of text:\n%s",
+  "commands.cmd_delete.path_to_mappings": "The path to \"%s\" is:\n%s",
+  "commands.cmd_delete.dump_platform": "Platform dump:\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "The mappings \"builtin:%s\" are NOT valid.",
+  "commands.cmd_delete.custom_validation_fail": "The mappings \"custom:%s\" are NOT valid.",
+  "commands.cmd_delete.builtin_validation_success": "The mappings \"builtin:%s\" are valid.",
+  "commands.cmd_delete.custom_validation_success": "The mappings \"custom:%s\" are valid."
 }

@@ -29,6 +29,8 @@
     "minecraft": ">=1.20.5 <1.21.6"
   },
   "breaks": {
-    "macos-chat-fixes": "*"
+    "macos-chat-fixes": "*",
+    "macos_fixes": "*",
+    "better-selection": "*"
   }
 }
