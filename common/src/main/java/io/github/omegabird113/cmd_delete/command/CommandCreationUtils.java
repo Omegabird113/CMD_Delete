@@ -44,6 +44,12 @@ public final class CommandCreationUtils {
 	public static final @NonNull DynamicCommandExceptionType INVALID_SHARE_CODE = new DynamicCommandExceptionType(
 			(final Object shareCode) -> Component.translatable("commands.cmd_delete.error.invalid_share_code", shareCode)
 	);
+	public static final @NonNull DynamicCommandExceptionType CUSTOM_MAPPINGS_VALIDATION_FAILED = new DynamicCommandExceptionType(
+			(final Object id) -> Component.translatable("commands.cmd_delete.custom_validation_fail", id)
+	);
+	public static final @NonNull DynamicCommandExceptionType BUILTIN_MAPPINGS_VALIDATION_FAILED = new DynamicCommandExceptionType(
+			(final Object id) -> Component.translatable("commands.cmd_delete.builtin_validation_fail", id)
+	);
 
 	public static final @NonNull SuggestionProvider<@NonNull SharedSuggestionProvider> BUILTIN_SUGGESTIONS =
 			(final CommandContext<@NonNull SharedSuggestionProvider> _, final @NonNull SuggestionsBuilder builder) -> SharedSuggestionProvider.suggest(List.of("emacs_mac", "emacs_windows_linux", "mac", "readline", "vanilla", "windows_linux"), builder);

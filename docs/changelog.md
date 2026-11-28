@@ -4,6 +4,31 @@ This is a collection of all historical CMD + Delete changelogs for every release
 notes were retroactively added and the formatting was retroactively changed in some versions to fix typos and other
 issues and make inter-version formatting more consistent.
 
+### 1.6.0 Beta 1
+
+[Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0-beta.1%2Bmc26.3) on November 28th, 2026.
+
+Changes:
+
+- **Removed support for mappings format versions `2`, `3`, and `4`**. This forces all users to migrate to the latest mappings format version `5`. This was done to reduce parser complexity and the required maintenance effort.
+- Added the `/navmappings validate <type> <id>` sub-command which allows users to check if custom or builtin mappings are valid without loading them.
+- Marked the mod as breakingly incompatible with the [Better Selection](https://modrinth.com/mod/better-selection/versions?page=2) and [macOS fixes](https://www.curseforge.com/minecraft/mc-mods/macos-fixes) mods.
+- Added the `/navmappings debug generateShareCodeOfText <text>` sub-command.
+- Added the `/navmappings debug dumpPlatform` sub-command.
+- Internal code improvements.
+
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1...1.5.0+mc26.3
+
+### 1.5.0a
+
+[Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.5.0a%2Bmc1.21.11) on November 22nd, 2026.
+
+Changes:
+
+- Fix [#70](https://github.com/Omegabird113/CMD_Delete/issues/70): a crash on obfuscated Minecraft versions on the Fabric builds due to the mod jar not being properly remapped after the multiplatform architecture rewrite.
+
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0+mc1.21.11...1.5.0a+mc1.21.11
+
 ### 1.5.0
 
 [Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.5.0%2Bmc26.3) on November 20th, 2026.
