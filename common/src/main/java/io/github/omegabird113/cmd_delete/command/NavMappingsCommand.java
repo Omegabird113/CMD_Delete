@@ -357,7 +357,6 @@ public final class NavMappingsCommand {
 		final String id = ActiveMappingsManager.resolveDefaultMappingsNonNamespacedId();
 		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
 		if (reg.isEmpty()) {
-			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_fail", id));
 			throw BUILTIN_MAPPINGS_VALIDATION_FAILED.create(id);
 		}
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_success", id));
