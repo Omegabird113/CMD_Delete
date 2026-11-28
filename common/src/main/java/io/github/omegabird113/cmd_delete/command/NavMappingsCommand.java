@@ -343,34 +343,32 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int validateBuiltin(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int validateBuiltin(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
 		final String id = StringArgumentType.getString(context, "id");
 		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
 		if (reg.isEmpty()) {
-			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_fail", id));
-			return 0;
+			throw BUILTIN_MAPPINGS_VALIDATION_FAILED.create(id);
 		}
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_success", id));
 		return 1;
 	}
 
-	private static int validateDefault(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int validateDefault(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
 		final String id = ActiveMappingsManager.resolveDefaultMappingsNonNamespacedId();
 		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
 		if (reg.isEmpty()) {
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_fail", id));
-			return 0;
+			throw BUILTIN_MAPPINGS_VALIDATION_FAILED.create(id);
 		}
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_success", id));
 		return 1;
 	}
 
-	private static int validateCustom(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int validateCustom(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
 		final String id = StringArgumentType.getString(context, "id");
 		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, true);
 		if (reg.isEmpty()) {
-			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.custom_validation_fail", id));
-			return 0;
+			throw CUSTOM_MAPPINGS_VALIDATION_FAILED.create(id);
 		}
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.custom_validation_success", id));
 		return 1;
