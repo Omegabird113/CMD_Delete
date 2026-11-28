@@ -25,11 +25,10 @@ import io.github.omegabird113.cmd_delete.actions.NavAction;
 import io.github.omegabird113.cmd_delete.config.data.KeyNameRegistry;
 import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
 import io.github.omegabird113.cmd_delete.config.data.MappingsRegistry;
-import io.github.omegabird113.cmd_delete.config.fileio.ActiveMappingsManager;
-import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
-import io.github.omegabird113.cmd_delete.config.fileio.ShareCode;
+import io.github.omegabird113.cmd_delete.config.fileio.*;
 import io.github.omegabird113.cmd_delete.mappings.MappingsState;
 import io.github.omegabird113.cmd_delete.mappings.MappingsType;
+import io.github.omegabird113.cmd_delete.mappings.NavMappings;
 import io.github.omegabird113.cmd_delete.mappings.NavMappingsManager;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import net.minecraft.client.Minecraft;
@@ -44,6 +43,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
+import java.util.Optional;
 
 import static io.github.omegabird113.cmd_delete.command.CommandCreationUtils.*;
 
@@ -129,6 +129,22 @@ public final class NavMappingsCommand {
 										.then(argument("sharecode", StringArgumentType.greedyString()).executes(NavMappingsCommand::importCustomShareCodeFromChat))
 								)
 						)
+				)
+				.then(literal("validate")
+						.then(literal("builtin")
+								.then(argument("id", StringArgumentType.word())
+										.suggests(BUILTIN_SUGGESTIONS)
+										.executes(NavMappingsCommand::validateBuiltin))
+						)
+						.then(literal("custom")
+								.then(argument("id", StringArgumentType.word())
+										.suggests(CUSTOM_SUGGESTIONS)
+										.executes(NavMappingsCommand::validateCustom))
+						)
+						.then(literal("default")
+								.executes(NavMappingsCommand::validateDefault)
+						)
+
 				)
 		);
 	}
@@ -324,6 +340,39 @@ public final class NavMappingsCommand {
 
 	private static int dumpPlatform(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.dump_platform", CmdDeleteClient.getPlatform().getDumpString()));
+		return 1;
+	}
+
+	private static int validateBuiltin(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+		final String id = StringArgumentType.getString(context, "id");
+		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
+		if (reg.isEmpty()) {
+			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_fail", id));
+			return 0;
+		}
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_success", id));
+		return 1;
+	}
+
+	private static int validateDefault(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+		final String id = ActiveMappingsManager.resolveDefaultMappingsNonNamespacedId();
+		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
+		if (reg.isEmpty()) {
+			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_fail", id));
+			return 0;
+		}
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_success", id));
+		return 1;
+	}
+
+	private static int validateCustom(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+		final String id = StringArgumentType.getString(context, "id");
+		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, true);
+		if (reg.isEmpty()) {
+			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.custom_validation_fail", id));
+			return 0;
+		}
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.custom_validation_success", id));
 		return 1;
 	}
 }

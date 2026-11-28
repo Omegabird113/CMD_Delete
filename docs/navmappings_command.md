@@ -10,6 +10,7 @@ This is a table of the /navmnappings sub-commands and what they do:
 | `/navmappings set builtin <non-namespaced id>`                            | Switch a specific OS's builtin mappings JSON.                                                                                         |
 | `/navmappings set custom <non-namespaced id>`                             | Switch to one of your own custom mappings JSONs.                                                                                      |
 | `/navmappings reload`                                                     | Reload the currently active mappings.                                                                                                 |
+| `/navmappings validate <type> <id>`                                       | Checks if a mappings set if valid and if it would succesfully load without actually loading it.                                       |
 | `/navmappings export <type> file <non-namespaced id> <absolute location>` | Make a copy of a mappings JSON to another location on your system so you can copy it.                                                 |
 | `/navmappings export <type> sharecode <non-namespaced id>`                | Make a sharecode copy of a set of mappings and prints it to the chat & copies it to your clipboard.                                   |
 | `/navmappings import file <absolute location>`                            | Import a copy of a JSON you made from another location on your system into the custom JSONs folder for you to use as custom mappings. |
