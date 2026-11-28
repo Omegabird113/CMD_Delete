@@ -72,7 +72,7 @@ public final class MappingsJSONDeserializer {
 		final JsonObject jsonObject = json.getAsJsonObject();
 
 		final boolean strictMode = getOptionalBoolean(jsonObject, "strict");
-		final int _ = requireFv(jsonObject);
+		final int ignored = requireFv(jsonObject);
 
 		final String inherits = getStringElse(jsonObject, "inherits", "");
 
