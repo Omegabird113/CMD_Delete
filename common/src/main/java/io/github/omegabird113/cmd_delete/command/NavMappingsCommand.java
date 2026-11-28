@@ -25,11 +25,10 @@ import io.github.omegabird113.cmd_delete.actions.NavAction;
 import io.github.omegabird113.cmd_delete.config.data.KeyNameRegistry;
 import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
 import io.github.omegabird113.cmd_delete.config.data.MappingsRegistry;
-import io.github.omegabird113.cmd_delete.config.fileio.ActiveMappingsManager;
-import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
-import io.github.omegabird113.cmd_delete.config.fileio.ShareCode;
+import io.github.omegabird113.cmd_delete.config.fileio.*;
 import io.github.omegabird113.cmd_delete.mappings.MappingsState;
 import io.github.omegabird113.cmd_delete.mappings.MappingsType;
+import io.github.omegabird113.cmd_delete.mappings.NavMappings;
 import io.github.omegabird113.cmd_delete.mappings.NavMappingsManager;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import net.minecraft.client.Minecraft;
@@ -44,6 +43,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
+import java.util.Optional;
 
 import static io.github.omegabird113.cmd_delete.command.CommandCreationUtils.*;
 
@@ -84,6 +84,8 @@ public final class NavMappingsCommand {
 						.then(literal("sendDocsLink").executes(NavMappingsCommand::sendDocsLink))
 						.then(literal("sendIssuesLink").executes(NavMappingsCommand::sendIssuesLink))
 						.then(literal("generateShareCodeOfText").then(argument("text", StringArgumentType.greedyString()).executes(NavMappingsCommand::generateShareCodeOfText)))
+						.then(literal("dumpPathToMappings").then(argument("namespacedId", StringArgumentType.greedyString()).executes(NavMappingsCommand::dumpPathToMappings)))
+						.then(literal("dumpPlatform").executes(NavMappingsCommand::dumpPlatform))
 				)
 				.then(literal("export")
 						.then(literal("builtin")
@@ -127,6 +129,22 @@ public final class NavMappingsCommand {
 										.then(argument("sharecode", StringArgumentType.greedyString()).executes(NavMappingsCommand::importCustomShareCodeFromChat))
 								)
 						)
+				)
+				.then(literal("validate")
+						.then(literal("builtin")
+								.then(argument("id", StringArgumentType.word())
+										.suggests(BUILTIN_SUGGESTIONS)
+										.executes(NavMappingsCommand::validateBuiltin))
+						)
+						.then(literal("custom")
+								.then(argument("id", StringArgumentType.word())
+										.suggests(CUSTOM_SUGGESTIONS)
+										.executes(NavMappingsCommand::validateCustom))
+						)
+						.then(literal("default")
+								.executes(NavMappingsCommand::validateDefault)
+						)
+
 				)
 		);
 	}
@@ -310,6 +328,48 @@ public final class NavMappingsCommand {
 		catch (IOException e) {
 			throw INVALID_SHARE_CODE.create(e);
 		}
+		return 1;
+	}
+
+	private static int dumpPathToMappings(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+		final String namespacedId = StringArgumentType.getString(context, "namespacedId");
+		final Path path = PathConstants.getPathOf(namespacedId);
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.path_to_mappings", namespacedId, path.toAbsolutePath().toString()));
+		return 1;
+	}
+
+	private static int dumpPlatform(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.dump_platform", CmdDeleteClient.getPlatform().getDumpString()));
+		return 1;
+	}
+
+	private static int validateBuiltin(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+		final String id = StringArgumentType.getString(context, "id");
+		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
+		if (reg.isEmpty()) {
+			throw BUILTIN_MAPPINGS_VALIDATION_FAILED.create(id);
+		}
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_success", id));
+		return 1;
+	}
+
+	private static int validateDefault(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+		final String id = ActiveMappingsManager.resolveDefaultMappingsNonNamespacedId();
+		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
+		if (reg.isEmpty()) {
+			throw BUILTIN_MAPPINGS_VALIDATION_FAILED.create(id);
+		}
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.builtin_validation_success", id));
+		return 1;
+	}
+
+	private static int validateCustom(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+		final String id = StringArgumentType.getString(context, "id");
+		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, true);
+		if (reg.isEmpty()) {
+			throw CUSTOM_MAPPINGS_VALIDATION_FAILED.create(id);
+		}
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.custom_validation_success", id));
 		return 1;
 	}
 }
