@@ -271,7 +271,7 @@ jobs:
           changelog-file: changelog.md
           java: 25
           game-versions: |
-            26.3
+            <=26.4-snapshot.3 <=26.4-pre.2
           loaders: |
             fabric
             quilt
