@@ -213,11 +213,9 @@ jobs:
 
           common_jar="$(find_release_jar common)" || exit 1
           fabric_jar="$(find_release_jar fabric)" || exit 1
-#          neoforge_jar="$(find_release_jar neoforge)" || exit 1
 
           echo "common=${common_jar}" >> "$GITHUB_OUTPUT"
           echo "fabric=${fabric_jar}" >> "$GITHUB_OUTPUT"
-#          echo "neoforge=${neoforge_jar}" >> "$GITHUB_OUTPUT"
 
       - name: Locate documentation archives
         id: docs
