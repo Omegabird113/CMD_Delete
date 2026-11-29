@@ -24,7 +24,7 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import io.github.omegabird113.cmd_delete.config.fileio.MappingsJSONManager;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
@@ -51,21 +51,21 @@ public final class CommandCreationUtils {
 			(final Object id) -> Component.translatable("commands.cmd_delete.builtin_validation_fail", id)
 	);
 
-	public static final @NonNull SuggestionProvider<@NonNull SharedSuggestionProvider> BUILTIN_SUGGESTIONS =
-			(final CommandContext<@NonNull SharedSuggestionProvider> _, final @NonNull SuggestionsBuilder builder) -> SharedSuggestionProvider.suggest(List.of("emacs_mac", "emacs_windows_linux", "mac", "readline", "vanilla", "windows_linux"), builder);
-	public static final @NonNull SuggestionProvider<@NonNull SharedSuggestionProvider> CUSTOM_SUGGESTIONS =
-			(final CommandContext<@NonNull SharedSuggestionProvider> _, final @NonNull SuggestionsBuilder builder) -> SharedSuggestionProvider.suggest(MappingsJSONManager.getAvailableOptions(false), builder);
+	public static final @NonNull SuggestionProvider<@NonNull SuggestionContext> BUILTIN_SUGGESTIONS =
+			(final CommandContext<@NonNull SuggestionContext> _, final @NonNull SuggestionsBuilder builder) -> SuggestionContext.suggest(List.of("emacs_mac", "emacs_windows_linux", "mac", "readline", "vanilla", "windows_linux"), builder);
+	public static final @NonNull SuggestionProvider<@NonNull SuggestionContext> CUSTOM_SUGGESTIONS =
+			(final CommandContext<@NonNull SuggestionContext> _, final @NonNull SuggestionsBuilder builder) -> SuggestionContext.suggest(MappingsJSONManager.getAvailableOptions(false), builder);
 
 	private CommandCreationUtils() {
 	}
 
 	@Contract(value = "_ -> new", pure = true)
-	public static @NonNull LiteralArgumentBuilder<@NonNull SharedSuggestionProvider> literal(final @NonNull String name) {
+	public static @NonNull LiteralArgumentBuilder<@NonNull SuggestionContext> literal(final @NonNull String name) {
 		return LiteralArgumentBuilder.literal(name);
 	}
 
 	@Contract(value = "_, _ -> new", pure = true)
-	public static <T> @NonNull RequiredArgumentBuilder<@NonNull SharedSuggestionProvider, @NonNull T> argument(final @NonNull String name, final @NonNull ArgumentType<@NonNull T> type) {
+	public static <T> @NonNull RequiredArgumentBuilder<@NonNull SuggestionContext, @NonNull T> argument(final @NonNull String name, final @NonNull ArgumentType<@NonNull T> type) {
 		return RequiredArgumentBuilder.argument(name, type);
 	}
 }

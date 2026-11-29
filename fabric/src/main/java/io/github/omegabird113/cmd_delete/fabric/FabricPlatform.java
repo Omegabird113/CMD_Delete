@@ -23,7 +23,7 @@ import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
@@ -38,13 +38,13 @@ public final class FabricPlatform implements IPlatform {
 
 	@Override
 	@SuppressWarnings("unchecked")
-	public <S extends SharedSuggestionProvider> void registerClientCommand(final @NonNull ICommandRegistration<S> registration) {
+	public <S extends SuggestionContext> void registerClientCommand(final @NonNull ICommandRegistration<S> registration) {
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, _) -> registration.register((CommandDispatcher<S>) dispatcher));
 	}
 
 	@Contract(pure = true)
 	@Override
-	public @NonNull BiConsumer<SharedSuggestionProvider, Component> getFeedbackMethod() {
+	public @NonNull BiConsumer<SuggestionContext, Component> getFeedbackMethod() {
 		return (source, component) -> ((FabricClientCommandSource) source).sendFeedback(component);
 	}
 
