@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "GitHub 问题链接：\n%s",
   "commands.cmd_delete.share_code_of_text": "共享文本代码：\n%s",
   "commands.cmd_delete.path_to_mappings": "到 \"%s\" 的路径是：\n%s",
-  "commands.cmd_delete.dump_platform": "平台转储：\n%s"
+  "commands.cmd_delete.dump_platform": "平台转储：\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "The mappings \"builtin:%s\" are NOT valid.",
+  "commands.cmd_delete.custom_validation_fail": "The mappings \"custom:%s\" are NOT valid.",
+  "commands.cmd_delete.builtin_validation_success": "The mappings \"builtin:%s\" are valid.",
+  "commands.cmd_delete.custom_validation_success": "The mappings \"custom:%s\" are valid."
 }
