@@ -172,6 +172,7 @@ tasks.shadowJar {
     from("${rootDir}/licenses/") {
         into("licenses/")
     }
+    from("${rootDir}/changelog.md")
     archiveClassifier.set('')
 }
 

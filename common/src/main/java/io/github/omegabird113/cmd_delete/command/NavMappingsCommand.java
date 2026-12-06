@@ -225,9 +225,7 @@ public final class NavMappingsCommand {
 		final String locationStr = StringArgumentType.getString(context, "location");
 
 		final Path oldPath = Path.of(locationStr);
-		final Path newPath = PathConstants.getPathOf(
-				MappingsType.CUSTOM,
-				FilenameUtils.getBaseName(locationStr));
+		final Path newPath = PathConstants.getMappingsJSONPath().resolve(FilenameUtils.getBaseName(locationStr) + ".json");
 
 		if (!oldPath.isAbsolute()) {
 			LOGGER.error("From path \"{}\" for custom import is not absolute", locationStr);
@@ -333,8 +331,14 @@ public final class NavMappingsCommand {
 
 	private static int dumpPathToMappings(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		final String namespacedId = StringArgumentType.getString(context, "namespacedId");
-		final Path path = PathConstants.getPathOf(namespacedId);
-		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.path_to_mappings", namespacedId, path.toAbsolutePath().toString()));
+		final String path;
+		try {
+			path = PathConstants.getResourceTo(namespacedId).toString();
+		} catch (IOException e) {
+			LOGGER.error("Could not resolve mappings resource for {}", namespacedId, e);
+			throw new IllegalStateException("Could not resolve mappings resource", e);
+		}
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.path_to_mappings", namespacedId, path));
 		return 1;
 	}
 
