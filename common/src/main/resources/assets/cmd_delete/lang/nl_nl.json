@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "GitHub probleem link:\n%s",
   "commands.cmd_delete.share_code_of_text": "Deel tekstcode:\n%s",
   "commands.cmd_delete.path_to_mappings": "Het pad naar \"%s\" is:\n%s",
-  "commands.cmd_delete.dump_platform": "Platform dump:\n%s"
+  "commands.cmd_delete.dump_platform": "Platform dump:\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "De toewijzingen \"builtin:%s\" zijn NIET geldig.",
+  "commands.cmd_delete.custom_validation_fail": "De mappings \"custom:%s\" zijn NIET geldig.",
+  "commands.cmd_delete.builtin_validation_success": "De toewijzingen \"builtin:%s\" zijn geldig.",
+  "commands.cmd_delete.custom_validation_success": "De mappings \"custom:%s\" zijn geldig."
 }

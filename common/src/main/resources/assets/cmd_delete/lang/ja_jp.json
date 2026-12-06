@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "GitHub Issuesリンク:\n%s",
   "commands.cmd_delete.share_code_of_text": "テキストの共有コード：\n%s",
   "commands.cmd_delete.path_to_mappings": "\"%s\" へのパスは:\n%s",
-  "commands.cmd_delete.dump_platform": "プラットフォームダンプ:\n%s"
+  "commands.cmd_delete.dump_platform": "プラットフォームダンプ:\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "マッピング\"builtin:%s\"は無効です。",
+  "commands.cmd_delete.custom_validation_fail": "マッピング\"custom:%s\"は無効です。",
+  "commands.cmd_delete.builtin_validation_success": "マッピング\"builtin:%s\"は有効です。",
+  "commands.cmd_delete.custom_validation_success": "マッピング\"custom:%s\"は有効です。"
 }

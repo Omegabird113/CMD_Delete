@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "GitHub ongelmien linkki:\n%s",
   "commands.cmd_delete.share_code_of_text": "Jaa tekstin koodi:\n%s",
   "commands.cmd_delete.path_to_mappings": "Polku kohteeseen \"%s\" on:\n%s",
-  "commands.cmd_delete.dump_platform": "Alustan polkumyynti:\n%s"
+  "commands.cmd_delete.dump_platform": "Alustan polkumyynti:\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "Määritykset \"builtin:%s\" eivät ole kelvollisia.",
+  "commands.cmd_delete.custom_validation_fail": "The mappings \"custom:%s\" are not valid.",
+  "commands.cmd_delete.builtin_validation_success": "Määritykset \"builtin:%s\" ovat voimassa.",
+  "commands.cmd_delete.custom_validation_success": "The mappings \"custom:%s\" are valid."
 }

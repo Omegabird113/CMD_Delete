@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "Enlace de problemas de GitHub:\n%s",
   "commands.cmd_delete.share_code_of_text": "Compartir código de texto:\n%s",
   "commands.cmd_delete.path_to_mappings": "La ruta a \"%s\" es:\n%s",
-  "commands.cmd_delete.dump_platform": "Volcado de plataforma:\n%s"
+  "commands.cmd_delete.dump_platform": "Volcado de plataforma:\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "Los mapeos \"builtin:%s\" no son válidos.",
+  "commands.cmd_delete.custom_validation_fail": "Las asignaciones \"custom:%s\" no son válidas.",
+  "commands.cmd_delete.builtin_validation_success": "Los mapeos \"incorporados:%s\" son válidos.",
+  "commands.cmd_delete.custom_validation_success": "Las asignaciones \"custom:%s\" son válidas."
 }
