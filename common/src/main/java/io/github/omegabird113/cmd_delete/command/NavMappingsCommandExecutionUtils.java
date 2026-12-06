@@ -36,6 +36,7 @@ import org.jspecify.annotations.NonNull;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -79,19 +80,13 @@ final class NavMappingsCommandExecutionUtils {
 		try {
 			Files.createDirectories(newPath.getParent());
 			if (custom) {
-				final Path oldPath = PathConstants.getPathOf(MappingsType.CUSTOM, idStr);
-				if (!Files.isRegularFile(oldPath)) {
-					LOGGER.error("Error while reading custom mappings. File does not exist: {}", oldPath.toAbsolutePath());
-					throw CommandCreationUtils.UNKNOWN_CUSTOM_MAPPINGS.create(idStr);
+				final URL oldResource = PathConstants.getResourceTo(MappingsType.CUSTOM, idStr);
+				try (final InputStream resourceStream = oldResource.openStream()) {
+					Files.copy(resourceStream, newPath, StandardCopyOption.REPLACE_EXISTING);
 				}
-				Files.copy(oldPath, newPath, StandardCopyOption.REPLACE_EXISTING);
 			} else {
-				final String resourceSubPathStr = "/mappings/" + idStr + ".json";
-				try (InputStream resourceStream = NavMappingsCommand.class.getResourceAsStream(resourceSubPathStr)) {
-					if (resourceStream == null) {
-						LOGGER.error("Builtin mappings do not exist: {}", resourceSubPathStr);
-						throw CommandCreationUtils.UNKNOWN_BUILTIN_MAPPINGS.create(idStr);
-					}
+				final URL resource = PathConstants.getResourceTo(MappingsType.BUILTIN, idStr);
+				try (final InputStream resourceStream = resource.openStream()) {
 					Files.copy(resourceStream, newPath, StandardCopyOption.REPLACE_EXISTING);
 				}
 			}
@@ -114,7 +109,7 @@ final class NavMappingsCommandExecutionUtils {
 			final JsonObject meta = JsonParsingUtils.requireObject(jsonObject, "meta");
 			final String idStr = JsonParsingUtils.requireFilenameSafeString(meta, "id");
 
-			final Path toCopyTo = PathConstants.getPathOf(MappingsType.CUSTOM, idStr);
+			final Path toCopyTo = PathConstants.getMappingsJSONPath().resolve(idStr + ".json");
 			try (FileWriter writer = new FileWriter(toCopyTo.toFile())) {
 				writer.write(new GsonBuilder().setPrettyPrinting().create().toJson(jsonObject));
 			} catch (IOException e) {

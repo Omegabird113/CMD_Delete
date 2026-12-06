@@ -84,8 +84,7 @@ public final class CmdDeleteClient {
 
 			LoadTimer.time(() -> {
 				final Path gameDir = platform.getGamePath();
-				final Path resourceMappingsDir = platform.getResourcePath();
-				PathConstants.init(gameDir, resourceMappingsDir);
+				PathConstants.init(gameDir, platform::openBundledResource);
 			}, "path initialization", true);
 
 			LoadTimer.time(NavMappingsManager::loadMappings, "loading mappings", true);
