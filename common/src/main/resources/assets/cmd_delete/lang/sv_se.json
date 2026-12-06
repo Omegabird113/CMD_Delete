@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "GitHub-problemlänk:\n%s",
   "commands.cmd_delete.share_code_of_text": "Dela textkod:\n%s",
   "commands.cmd_delete.path_to_mappings": "Sökvägen till \"%s\" är:\n%s",
-  "commands.cmd_delete.dump_platform": "Plattform dump:\n%s"
+  "commands.cmd_delete.dump_platform": "Plattform dump:\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "Kartläggningarna \"builtin:%s\" är INTE giltiga.",
+  "commands.cmd_delete.custom_validation_fail": "Kartläggningarna \"custom:%s\" är INTE giltiga.",
+  "commands.cmd_delete.builtin_validation_success": "Kartläggningarna \"builtin:%s\" är giltiga.",
+  "commands.cmd_delete.custom_validation_success": "Kartläggningarna \"custom:%s\" är giltiga."
 }

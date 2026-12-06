@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "Link do zgłoszeń GitHub:\n%s",
   "commands.cmd_delete.share_code_of_text": "Udostępnij kod tekstu:\n%s",
   "commands.cmd_delete.path_to_mappings": "Ścieżka do \"%s\" to:\n%s",
-  "commands.cmd_delete.dump_platform": "Zrzut platformy:\n%s"
+  "commands.cmd_delete.dump_platform": "Zrzut platformy:\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "Mapowanie \"builtin:%s\" nie jest prawidłowe.",
+  "commands.cmd_delete.custom_validation_fail": "Mapowanie \"niestandardowe:%s\" nie jest prawidłowe.",
+  "commands.cmd_delete.builtin_validation_success": "Mapowanie \"builtin:%s\" jest poprawne.",
+  "commands.cmd_delete.custom_validation_success": "Mapowanie \"niestandardowe:%s\" jest poprawne."
 }
