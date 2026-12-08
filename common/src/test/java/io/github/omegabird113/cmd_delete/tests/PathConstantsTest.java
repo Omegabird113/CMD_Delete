@@ -23,6 +23,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.net.URL;
+
 public final class PathConstantsTest {
 	@BeforeAll
 	static void beforeAll() {
@@ -30,16 +32,18 @@ public final class PathConstantsTest {
 	}
 
 	@Test
-	void pathConstantsResolvePathsTest() {
+	void resourceLocationsResolveTest() {
+		final URL customResource = Assertions.assertDoesNotThrow(() -> PathConstants.getResourceTo(MappingsType.CUSTOM, "sample"));
+		final URL builtinResource = Assertions.assertDoesNotThrow(() -> PathConstants.getResourceTo(MappingsType.BUILTIN, "mac"));
 		Assertions.assertAll(
-				() -> Assertions.assertEquals("mappings", PathConstants.getMappingsResourcePath().getFileName().toString()),
 				() -> Assertions.assertEquals(".active_mappings", PathConstants.getActiveMappingsFilePath().getFileName().toString()),
 				() -> Assertions.assertEquals("mappings", PathConstants.getMappingsJSONPath().getFileName().toString()),
-				() -> Assertions.assertEquals(PathConstants.getMappingsResourcePath(), PathConstants.getPathOf(MappingsType.BUILTIN, "mac").getParent()),
-				() -> Assertions.assertEquals(PathConstants.getMappingsJSONPath(), PathConstants.getPathOf(MappingsType.CUSTOM, "sample").getParent()),
-				() -> Assertions.assertEquals("mac.json", PathConstants.getPathOf(MappingsType.BUILTIN, "mac").getFileName().toString()),
-				() -> Assertions.assertEquals("sample.json", PathConstants.getPathOf(MappingsType.CUSTOM, "sample").getFileName().toString()),
-				() -> Assertions.assertEquals("default.json", PathConstants.getPathOf("default").getFileName().toString())
+				() -> Assertions.assertEquals("file", customResource.getProtocol()),
+				() -> Assertions.assertEquals("sample.json", customResource.getPath().substring(customResource.getPath().lastIndexOf('/') + 1)),
+				() -> Assertions.assertEquals("file", builtinResource.getProtocol()),
+				() -> Assertions.assertEquals("mac.json", builtinResource.getPath().substring(builtinResource.getPath().lastIndexOf('/') + 1)),
+				() -> Assertions.assertDoesNotThrow(() -> customResource.openStream().close()),
+				() -> Assertions.assertDoesNotThrow(() -> builtinResource.openStream().close())
 		);
 	}
 }

@@ -18,7 +18,6 @@ package io.github.omegabird113.cmd_delete.tests;
 
 import io.github.omegabird113.cmd_delete.TestLoader;
 import io.github.omegabird113.cmd_delete.command.MappingsInfoCollectionUtils;
-import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
 import io.github.omegabird113.cmd_delete.config.fileio.ShareCode;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import org.jspecify.annotations.NonNull;
@@ -45,7 +44,7 @@ public final class ShareCodeTest {
 				if (s.equals("CDS:EV1::0"))
 					Assertions.fail("Blank sharecode generated for mappings: " + namespacedId);
 				final String d = ShareCode.decode(s);
-				Assertions.assertEquals(d, ShareCode.collapseWhitespace(PathConstants.getPathOf(namespacedId)));
+				Assertions.assertEquals(d, ShareCode.collapseWhitespace(namespacedId));
 				LOGGER.info("Sharecode of \"{}\" is \"{}\" decoded to \"{}\"", namespacedId, s, d);
 			});
 		}

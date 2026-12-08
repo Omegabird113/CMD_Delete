@@ -1,11 +1,11 @@
 # The Mappings Format and Sharecodes
 
 You can define your own custom mappings in configuration files with the location and name:
-`<minecraft install>/config/cmd_delete/mappings/<id>.json`. There's also a set of builtin JSON files within the mod's 
-jar. These custom mappings allow you to customize the text navigation shortcut behavior in Minecraft for your own taste, 
+`<minecraft install>/config/cmd_delete/mappings/<id>.json`. There's also a set of builtin JSON files within the mod's
+jar. These custom mappings allow you to customize the text navigation shortcut behavior in Minecraft for your own taste,
 accessibility needs, or configuration. You can also easily share any mappings for distribution via sharecodes!
 
-This file serves as the formal specification for the Mappings Format, describing the structure and behavior of the 
+This file serves as the formal specification for the Mappings Format, describing the structure and behavior of the
 mappings format in detail.
 
 ## Mappings Format Features
@@ -249,7 +249,7 @@ Also, each individual mappings set in the chain decides if it uses strict mode a
 Feature flags inherit the parent's feature flag if the child feature flag is not specified, otherwise, they use the
 child's feature flag.
 
-The entire contents of the `meta` object value are not inherited and are entirely determined by the last child in the 
+The entire contents of the `meta` object value are not inherited and are entirely determined by the last child in the
 inheritance chain.
 
 Currently, builtin mappings can use inheritance in the code, but they currently do not do so, as inheritance is

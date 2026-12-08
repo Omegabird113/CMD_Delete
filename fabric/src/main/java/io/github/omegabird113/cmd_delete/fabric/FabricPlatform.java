@@ -28,7 +28,8 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
-
+import java.io.IOException;
+import java.net.URL;
 import java.nio.file.Path;
 import java.util.function.BiConsumer;
 
@@ -66,9 +67,10 @@ public final class FabricPlatform implements IPlatform {
 	}
 
 	@Override
-	public @NonNull Path getResourcePath() {
+	public @NonNull URL openBundledResource(final @NonNull String path) throws IOException {
 		return LOADER.getModContainer(CmdDeleteClient.MODID).orElseThrow()
-				.findPath("mappings/").orElseThrow();
+				.findPath(path).orElseThrow(() -> new IOException("Missing resource: " + path))
+				.toUri().toURL();
 	}
 
 	@Override
