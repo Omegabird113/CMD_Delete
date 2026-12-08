@@ -4,6 +4,20 @@ This is a collection of all historical CMD + Delete changelogs for every release
 notes were retroactively added and the formatting was retroactively changed in some versions to fix typos and other
 issues and make inter-version formatting more consistent.
 
+### 1.6.0 Beta 2
+
+[Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0-beta.2%2Bmc26.4) on December 8th, 2026.
+
+Changes:
+
+- Added support for Minecraft 26.4.
+- The NeoForge build no longer makes a temporary directory with copies of builtin mappings on each load. This is due to
+  an internal mod change where mappings are loaded through URLs instead of file paths internally.
+- Added the changelog to the root of all JARs and the licenses to the Common JAR.
+- Internal code improvements.
+
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.6.0-beta.1+mc26.3...1.6.0-beta.2+mc26.4
+
 ### 1.6.0 Beta 1
 
 [Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0-beta.1%2Bmc26.3) on November 28th, 2026.
@@ -21,7 +35,7 @@ Changes:
 - Added the `/navmappings debug dumpPlatform` sub-command.
 - Internal code improvements.
 
-Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1...1.5.0+mc26.3
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0+mc26.3...1.6.0-beta.1+mc26.3
 
 ### 1.5.0a
 
