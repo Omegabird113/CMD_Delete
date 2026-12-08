@@ -19,17 +19,13 @@ package io.github.omegabird113.cmd_delete.config.fileio;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import io.github.omegabird113.cmd_delete.CmdDeleteClient;
+import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
 import org.apache.commons.codec.binary.Base58;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
-
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.Reader;
+import java.io.*;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.zip.CRC32;
@@ -43,16 +39,22 @@ public final class ShareCode {
 	private ShareCode() {
 	}
 
-	public static @NonNull String collapseWhitespace(final @NonNull Path path) throws IOException {
-		try (final Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+	public static @NonNull String collapseWhitespace(final @NonNull InputStream stream) throws IOException {
+		try (final Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
 			final JsonElement json = JsonParser.parseReader(reader);
 			return CmdDeleteClient.GSON.toJson(json);
 		}
 	}
 
+	public static @NonNull String collapseWhitespace(final @NonNull URL resource) throws IOException {
+		return collapseWhitespace(resource.openStream());
+	}
+
 	public static @NonNull String collapseWhitespace(final @NonNull String namespacedId) throws IOException {
-		final Path path = PathConstants.getPathOf(namespacedId);
-		return collapseWhitespace(path);
+		return collapseWhitespace(PathConstants.getResourceTo(
+				MappingsIdResolutionUtils.resolveType(namespacedId),
+				MappingsIdResolutionUtils.removeNamespaceFromId(namespacedId)
+		));
 	}
 
 	@Contract("_ -> new")

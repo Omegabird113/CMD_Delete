@@ -28,6 +28,7 @@ import org.junit.jupiter.api.Assertions;
 import org.slf4j.Logger;
 
 import java.io.IOException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -50,8 +51,11 @@ public final class TestLoader {
 		}
 
 		@Override
-		public @NonNull Path getResourcePath() {
-			return Path.of(Objects.requireNonNull(TestLoader.class.getResource("/mappings")).getPath());
+		public @NonNull URL openBundledResource(final @NonNull String path) throws IOException {
+			final URL resource = TestLoader.class.getResource("/" + path);
+			if (resource == null)
+				throw new IOException("Missing resource: " + path);
+			return resource;
 		}
 
 		@Override
@@ -94,7 +98,7 @@ public final class TestLoader {
 			CmdDeleteClient.setPlatform(TEST_PLATFORM);
 			PathConstants.init(
 					tempDir,
-					Path.of(Objects.requireNonNull(CmdDeleteClient.class.getResource("/mappings")).toURI())
+					TEST_PLATFORM::openBundledResource
 			);
 			LOGGER.info("Temp directory is {}", tempDir);
 			try (Stream<Path> fis = Files.walk(Path.of(Objects.requireNonNull(TestLoader.class.getResource("/test_mappings")).toURI()))) {
