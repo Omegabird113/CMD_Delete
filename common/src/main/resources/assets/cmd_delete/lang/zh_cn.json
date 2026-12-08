@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "GitHub 问题链接：\n%s",
   "commands.cmd_delete.share_code_of_text": "共享文本代码：\n%s",
   "commands.cmd_delete.path_to_mappings": "到 \"%s\" 的路径是：\n%s",
-  "commands.cmd_delete.dump_platform": "平台转储：\n%s"
+  "commands.cmd_delete.dump_platform": "平台转储：\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "映射“内建：%s”无效。",
+  "commands.cmd_delete.custom_validation_fail": "映射“custom:%s”无效。",
+  "commands.cmd_delete.builtin_validation_success": "映射\"生成:%s\"是有效的。",
+  "commands.cmd_delete.custom_validation_success": "映射\"custom:%s\"是有效的。"
 }

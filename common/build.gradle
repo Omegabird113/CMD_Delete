@@ -79,4 +79,14 @@ test {
 tasks.shadowJar {
     zip64 = true
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    from("${rootDir}/LICENSE") {
+        rename { "LICENSE.txt" }
+    }
+    from("${rootDir}/NOTICE") {
+        rename { "NOTICE.txt" }
+    }
+    from("${rootDir}/licenses/") {
+        into("licenses/")
+    }
+    from("${rootDir}/changelog.md")
 }

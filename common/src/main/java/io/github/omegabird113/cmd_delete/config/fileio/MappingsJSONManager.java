@@ -29,10 +29,9 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.io.InputStream;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -45,12 +44,10 @@ public final class MappingsJSONManager {
 	}
 
 	public static @NonNull MappingsRegistry loadFromDir(final @NonNull String id, final boolean custom) throws IOException {
-		final Path path = PathConstants.getPathOf(MappingsType.fromIfCustom(custom), id);
+		final URL resource = PathConstants.getResourceTo(MappingsType.fromIfCustom(custom), id);
+		final InputStream stream = resource.openStream();
 
-		if (!Files.isRegularFile(path))
-			throw new FileNotFoundException(MappingsType.fromIfCustom(custom).commonName() + " mapping file not found at: " + path);
-
-		try (java.io.BufferedReader reader = Files.newBufferedReader(path)) {
+		try (final java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8))) {
 			return MappingsJSONDeserializer.deserialize(CmdDeleteClient.GSON.fromJson(reader, JsonObject.class), id, custom);
 		}
 	}
@@ -75,9 +72,9 @@ public final class MappingsJSONManager {
 			final MappingsRegistry registry = loadFromDir(id, custom);
 			return Optional.of(registry);
 		} catch (FileNotFoundException ignored) {
-			LOGGER.error("Could not access {} mapping file \"{}\" (at \"{}\") because it does not exist.", typeCName, id, PathConstants.getPathOf(MappingsType.fromIfCustom(custom), id));
+			LOGGER.error("Could not access {} mapping file \"{}\" because it does not exist or could not be read.", typeCName, id, e);
 			return Optional.empty();
-		} catch (IOException | JsonParseException e) {
+		} catch (JsonParseException e) {
 			LOGGER.error("Could not access {} mapping file due to exception: {}", typeCName, id, e);
 			return Optional.empty();
 		}
