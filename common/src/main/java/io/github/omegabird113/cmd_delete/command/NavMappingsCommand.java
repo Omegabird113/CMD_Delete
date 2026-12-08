@@ -25,7 +25,10 @@ import io.github.omegabird113.cmd_delete.actions.NavAction;
 import io.github.omegabird113.cmd_delete.config.data.KeyNameRegistry;
 import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
 import io.github.omegabird113.cmd_delete.config.data.MappingsRegistry;
-import io.github.omegabird113.cmd_delete.config.fileio.*;
+import io.github.omegabird113.cmd_delete.config.fileio.ActiveMappingsManager;
+import io.github.omegabird113.cmd_delete.config.fileio.MappingsJSONManager;
+import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
+import io.github.omegabird113.cmd_delete.config.fileio.ShareCode;
 import io.github.omegabird113.cmd_delete.mappings.MappingsState;
 import io.github.omegabird113.cmd_delete.mappings.MappingsType;
 import io.github.omegabird113.cmd_delete.mappings.NavMappings;
@@ -37,14 +40,12 @@ import net.minecraft.network.chat.Component;
 import org.apache.commons.io.FilenameUtils;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
 import java.util.Optional;
-
 import static io.github.omegabird113.cmd_delete.command.CommandCreationUtils.*;
 
 public final class NavMappingsCommand {
@@ -322,8 +323,7 @@ public final class NavMappingsCommand {
 			final String shareCode = ShareCode.of(text);
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.share_code_of_text", shareCode));
 			Minecraft.getInstance().keyboardHandler.setClipboard(shareCode);
-		}
-		catch (IOException e) {
+		} catch (IOException e) {
 			throw INVALID_SHARE_CODE.create(e);
 		}
 		return 1;

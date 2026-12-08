@@ -16,11 +16,7 @@
 
 package io.github.omegabird113.cmd_delete.config.fileio;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonParser;
+import com.google.gson.*;
 import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import io.github.omegabird113.cmd_delete.actions.NavAction;
 import io.github.omegabird113.cmd_delete.config.data.FeatureFlags;
@@ -32,11 +28,9 @@ import io.github.omegabird113.cmd_delete.utils.Os;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
-
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
 import static io.github.omegabird113.cmd_delete.config.fileio.JsonParsingUtils.*;
 
 public final class MappingsJSONDeserializer {

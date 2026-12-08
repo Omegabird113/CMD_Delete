@@ -51,11 +51,6 @@ public interface IPlatform {
 
 	@NonNull Logger getPlatformLogger();
 
-	@FunctionalInterface
-	interface ICommandRegistration<S extends SuggestionContext> {
-		void register(@NonNull CommandDispatcher<S> dispatcher);
-	}
-
 	default String getDumpString() {
 		return "IPlatform{"
 				+ "platformName=\"" + this.getPlatformName() + "\""
@@ -64,5 +59,10 @@ public interface IPlatform {
 				+ ", feedbackMethod=\"" + this.getFeedbackMethod() + "\""
 				+ ", platformLogger=\"" + this.getPlatformLogger() + "\""
 				+ "}";
+	}
+
+	@FunctionalInterface
+	interface ICommandRegistration<S extends SharedSuggestionProvider> {
+		void register(@NonNull CommandDispatcher<S> dispatcher);
 	}
 }
