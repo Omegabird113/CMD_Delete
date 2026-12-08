@@ -71,7 +71,7 @@ public final class MappingsJSONManager {
 		try {
 			final MappingsRegistry registry = loadFromDir(id, custom);
 			return Optional.of(registry);
-		} catch (FileNotFoundException ignored) {
+		} catch (IOException e) {
 			LOGGER.error("Could not access {} mapping file \"{}\" because it does not exist or could not be read.", typeCName, id, e);
 			return Optional.empty();
 		} catch (JsonParseException e) {
