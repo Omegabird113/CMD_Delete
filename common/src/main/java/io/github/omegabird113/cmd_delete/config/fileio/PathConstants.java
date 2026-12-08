@@ -23,12 +23,14 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import java.io.IOException;
+import java.net.URL;
 import java.nio.file.Path;
 
 public final class PathConstants {
 	private static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(PathConstants.class);
 
-	private static @Nullable Path mappingsResourcePath;
+	private static @Nullable ResourceResolver resourceResolver;
 	private static @Nullable Path activeMappingsFilePath;
 	private static @Nullable Path mappingsJSONPath;
 	private static boolean initialized = false;
@@ -36,24 +38,18 @@ public final class PathConstants {
 	private PathConstants() {
 	}
 
-	public static void init(final @NonNull Path gamePath, final @NonNull Path builtinMappingsPath) {
+	public static void init(final @NonNull Path gamePath, final @NonNull ResourceResolver resourceResolver) {
 		if (initialized)
 			throw new IllegalStateException("PathConstants info has already been initialized");
 
-		PathConstants.mappingsResourcePath = builtinMappingsPath;
+		PathConstants.resourceResolver = resourceResolver;
 		PathConstants.activeMappingsFilePath = gamePath.resolve("config/cmd_delete/.active_mappings");
 		PathConstants.mappingsJSONPath = gamePath.resolve("config/cmd_delete/mappings/");
 
 		MappingsJSONManager.tryMakeConfigFiles();
-		LoggingManager.debugLog(LOGGER, "Initialized paths locations for the mod... (mappingsResourcePath=\"{}\", mappingsJSONPath=\"{}\", activeMappingsFilePath=\"{}\", gamePath=\"{}\")", PathConstants.mappingsResourcePath, PathConstants.mappingsJSONPath, PathConstants.activeMappingsFilePath, gamePath);
+		LoggingManager.debugLog(LOGGER, "Initialized paths locations for the mod... (mappingsJSONPath=\"{}\", activeMappingsFilePath=\"{}\", gamePath=\"{}\")", PathConstants.mappingsJSONPath, PathConstants.activeMappingsFilePath, gamePath);
 
 		initialized = true;
-	}
-
-	public static @NonNull Path getMappingsResourcePath() {
-		if (mappingsResourcePath == null)
-			throw new IllegalStateException("Mappings resource path has not been set");
-		return mappingsResourcePath;
 	}
 
 	public static @NonNull Path getActiveMappingsFilePath() {
@@ -68,17 +64,23 @@ public final class PathConstants {
 		return mappingsJSONPath;
 	}
 
-	public static @NonNull Path getPathOf(final @NonNull MappingsType mappingsType, final @NonNull String id) {
-		final Path path = (mappingsType == MappingsType.CUSTOM)
-				? getMappingsJSONPath()
-				: getMappingsResourcePath();
-		return path.resolve(id + ".json");
+	public static @NonNull URL getResourceTo(final @NonNull MappingsType mappingsType, final @NonNull String id) throws IOException {
+		if (mappingsType == MappingsType.CUSTOM)
+			return getMappingsJSONPath().resolve(id + ".json").toUri().toURL();
+		if (resourceResolver == null)
+			throw new IllegalStateException("Resource resolver has not been set");
+		return resourceResolver.resolve("mappings/" + id + ".json");
 	}
 
-	public static @NonNull Path getPathOf(final @NonNull String namespacedId) {
-		return getPathOf(
+	public static @NonNull URL getResourceTo(final @NonNull String namespacedId) throws IOException {
+		return getResourceTo(
 				MappingsIdResolutionUtils.resolveType(namespacedId),
 				MappingsIdResolutionUtils.removeNamespaceFromId(namespacedId)
 		);
+	}
+
+	@FunctionalInterface
+	public interface ResourceResolver {
+		@NonNull URL resolve(@NonNull String path) throws IOException;
 	}
 }
