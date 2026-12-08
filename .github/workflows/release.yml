@@ -272,7 +272,7 @@ jobs:
           changelog-file: changelog.md
           java: 25
           game-versions: |
-            26.3
+            26.4
           loaders: |
             fabric
             quilt
@@ -293,7 +293,7 @@ jobs:
           changelog-file: changelog.md
           java: 25
           game-versions: |
-            26.3
+            26.4
           loaders: neoforge
           environment: client
           fail-mode: skip

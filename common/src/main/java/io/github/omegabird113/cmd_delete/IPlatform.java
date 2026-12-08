@@ -17,7 +17,7 @@
 package io.github.omegabird113.cmd_delete;
 
 import com.mojang.brigadier.CommandDispatcher;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -29,9 +29,9 @@ import java.nio.file.Path;
 import java.util.function.BiConsumer;
 
 public interface IPlatform {
-	default void sendCommandFeedback(final @NonNull SharedSuggestionProvider source,
+	default void sendCommandFeedback(final @NonNull SuggestionContext source,
 									 final @NonNull Component component) {
-		final BiConsumer<SharedSuggestionProvider, Component> feedback = this.getFeedbackMethod();
+		final BiConsumer<SuggestionContext, Component> feedback = this.getFeedbackMethod();
 		if (feedback == null)
 			throw new IllegalStateException("Client command feedback was requested before platform initialization or in tests");
 		feedback.accept(source, component);
@@ -43,9 +43,9 @@ public interface IPlatform {
 
 	@NonNull URL openBundledResource(@NonNull String path) throws IOException;
 
-	<S extends SharedSuggestionProvider> void registerClientCommand(@NonNull ICommandRegistration<S> registration);
+	<S extends SuggestionContext> void registerClientCommand(@NonNull ICommandRegistration<S> registration);
 
-	@Nullable BiConsumer<@NonNull SharedSuggestionProvider, @NonNull Component> getFeedbackMethod();
+	@Nullable BiConsumer<@NonNull SuggestionContext, @NonNull Component> getFeedbackMethod();
 
 	@NonNull String getPlatformName();
 
@@ -62,7 +62,7 @@ public interface IPlatform {
 	}
 
 	@FunctionalInterface
-	interface ICommandRegistration<S extends SharedSuggestionProvider> {
+	interface ICommandRegistration<S extends SuggestionContext> {
 		void register(@NonNull CommandDispatcher<S> dispatcher);
 	}
 }

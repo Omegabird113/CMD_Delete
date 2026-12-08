@@ -35,7 +35,7 @@ import io.github.omegabird113.cmd_delete.mappings.NavMappings;
 import io.github.omegabird113.cmd_delete.mappings.NavMappingsManager;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import org.apache.commons.io.FilenameUtils;
 import org.jspecify.annotations.NonNull;
@@ -54,7 +54,7 @@ public final class NavMappingsCommand {
 	private NavMappingsCommand() {
 	}
 
-	public static void register(final @NonNull CommandDispatcher<@NonNull SharedSuggestionProvider> dispatcher) {
+	public static void register(final @NonNull CommandDispatcher<@NonNull SuggestionContext> dispatcher) {
 		dispatcher.register(literal("navmappings")
 				.then(literal("set")
 						.then(literal("builtin")
@@ -150,13 +150,13 @@ public final class NavMappingsCommand {
 		);
 	}
 
-	private static int dumpRegistry(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int dumpRegistry(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		final MappingsRegistry mr = NavMappingsManager.getCurrentMappingsRegistry();
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.registry_dump", mr.toString().replace("\t", "    ")));
 		return 1;
 	}
 
-	private static int dumpMappingsState(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int dumpMappingsState(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		final MappingsState ms = NavMappingsManager.getOptionalMappingsState().orElse(null);
 		if (ms == null)
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.state_dump.null"));
@@ -165,19 +165,19 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int dumpActions(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int dumpActions(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		final String actionsDump = String.join(", ", Arrays.stream(NavAction.values()).map(NavAction::name).toArray(String[]::new));
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.actions_dump", actionsDump));
 		return 1;
 	}
 
-	private static int dumpDetailedActions(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int dumpDetailedActions(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		final String actionsDump = NavAction.getDetailedActionDump();
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.detailed_actions_dump", actionsDump));
 		return 1;
 	}
 
-	private static int dumpFeatureFlags(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int dumpFeatureFlags(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable(
 				"commands.cmd_delete.feature_flags_dump",
 				"overrideVanillaNavigation - default false\ncrossLineSignMovement - default true\nnativeStyleWordBoundaries - default false"
@@ -185,44 +185,44 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int dumpKeyMap(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int dumpKeyMap(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.keymap_dump", KeyNameRegistry.getDumpString()));
 		return 1;
 	}
 
-	private static int exportCustomShareCode(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int exportCustomShareCode(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		NavMappingsCommandExecutionUtils.exportShareCode(context, true);
 		return 1;
 	}
 
-	private static int exportBuiltinShareCode(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int exportBuiltinShareCode(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		NavMappingsCommandExecutionUtils.exportShareCode(context, false);
 		return 1;
 	}
 
-	private static int exportBuiltin(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int exportBuiltin(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		NavMappingsCommandExecutionUtils.exportMappings(context, false);
 		return 1;
 	}
 
-	private static int exportCustom(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int exportCustom(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		NavMappingsCommandExecutionUtils.exportMappings(context, true);
 		return 1;
 	}
 
-	private static int importCustomShareCode(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int importCustomShareCode(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String shareCode = Minecraft.getInstance().keyboardHandler.getClipboard();
 		NavMappingsCommandExecutionUtils.importShareCode(context, shareCode);
 		return 1;
 	}
 
-	private static int importCustomShareCodeFromChat(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int importCustomShareCodeFromChat(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String shareCode = StringArgumentType.getString(context, "sharecode");
 		NavMappingsCommandExecutionUtils.importShareCode(context, shareCode);
 		return 1;
 	}
 
-	private static int importCustom(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int importCustom(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String locationStr = StringArgumentType.getString(context, "location");
 
 		final Path oldPath = Path.of(locationStr);
@@ -250,13 +250,13 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int reloadMappings(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int reloadMappings(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		NavMappingsManager.loadMappings();
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.reload_success", MappingsIdResolutionUtils.resolveNamespacedId(NavMappingsManager.getMappingsState())));
 		return 1;
 	}
 
-	private static int setBuiltIn(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int setBuiltIn(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String id = StringArgumentType.getString(context, "id");
 		if (!NavMappingsManager.updateMappingsTo(MappingsType.BUILTIN, id))
 			throw UNKNOWN_BUILTIN_MAPPINGS.create(id);
@@ -266,7 +266,7 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int setCustom(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int setCustom(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String id = StringArgumentType.getString(context, "id");
 		if (!NavMappingsManager.updateMappingsTo(MappingsType.CUSTOM, id))
 			throw UNKNOWN_CUSTOM_MAPPINGS.create(id);
@@ -274,27 +274,27 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int setDefault(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int setDefault(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		if (!NavMappingsManager.updateMappingsTo(MappingsType.DEFAULT, ""))
 			throw UNKNOWN_BUILTIN_MAPPINGS.create(ActiveMappingsManager.resolveDefaultMappingsNonNamespacedId());
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.set_default"));
 		return 1;
 	}
 
-	private static int printMappingsInfo(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int printMappingsInfo(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		final MappingsState currentMappingState = NavMappingsManager.getMappingsState();
 		final Component info = MappingsInfoCollectionUtils.getInfoComponentFrom(currentMappingState, true);
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.current_mappings", info));
 		return 1;
 	}
 
-	private static int printMappingsList(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int printMappingsList(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		final String[] options = MappingsInfoCollectionUtils.getMappingsList();
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.available_mappings", String.join("\n", options)));
 		return 1;
 	}
 
-	private static int printCmdDeleteAbout(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int printCmdDeleteAbout(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable(
 				"commands.cmd_delete.about",
 				CmdDeleteClient.MODID,
@@ -307,17 +307,17 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int sendDocsLink(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int sendDocsLink(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.docs_link", "https://omegabird113.github.io/CMD_Delete/"));
 		return 1;
 	}
 
-	private static int sendIssuesLink(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int sendIssuesLink(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.issues_link", CmdDeleteClient.ISSUE_TRACKER_URL_STRING));
 		return 1;
 	}
 
-	private static int generateShareCodeOfText(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int generateShareCodeOfText(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String text = StringArgumentType.getString(context, "text");
 		try {
 			final String shareCode = ShareCode.of(text);
@@ -329,7 +329,7 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int dumpPathToMappings(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int dumpPathToMappings(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		final String namespacedId = StringArgumentType.getString(context, "namespacedId");
 		final String path;
 		try {
@@ -342,12 +342,12 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int dumpPlatform(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) {
+	private static int dumpPlatform(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.dump_platform", CmdDeleteClient.getPlatform().getDumpString()));
 		return 1;
 	}
 
-	private static int validateBuiltin(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int validateBuiltin(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String id = StringArgumentType.getString(context, "id");
 		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
 		if (reg.isEmpty()) {
@@ -357,7 +357,7 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int validateDefault(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int validateDefault(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String id = ActiveMappingsManager.resolveDefaultMappingsNonNamespacedId();
 		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
 		if (reg.isEmpty()) {
@@ -367,7 +367,7 @@ public final class NavMappingsCommand {
 		return 1;
 	}
 
-	private static int validateCustom(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context) throws CommandSyntaxException {
+	private static int validateCustom(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String id = StringArgumentType.getString(context, "id");
 		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, true);
 		if (reg.isEmpty()) {
