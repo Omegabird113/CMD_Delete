@@ -61,10 +61,10 @@ jobs:
             build_task: :fabric:clean :fabric:build
             client_task: :fabric:runCiClient
             client_args: ""
-#          - loader: neoforge
-#            build_task: :neoforge:clean :neoforge:build
-#            client_task: :neoforge:runClient
-#            client_args: -Dcmd_delete.ci.stopMinecraftAfterLoad=true
+          - loader: neoforge
+            build_task: :neoforge:clean :neoforge:build
+            client_task: :neoforge:runClient
+            client_args: -Dcmd_delete.ci.stopMinecraftAfterLoad=true
 
     steps:
       - name: Checkout repository
@@ -213,9 +213,11 @@ jobs:
 
           common_jar="$(find_release_jar common)" || exit 1
           fabric_jar="$(find_release_jar fabric)" || exit 1
+          neoforge_jar="$(find_release_jar neoforge)" || exit 1
 
           echo "common=${common_jar}" >> "$GITHUB_OUTPUT"
           echo "fabric=${fabric_jar}" >> "$GITHUB_OUTPUT"
+          echo "neoforge=${neoforge_jar}" >> "$GITHUB_OUTPUT"
 
       - name: Locate documentation archives
         id: docs
@@ -248,6 +250,7 @@ jobs:
           gh release create "${{ steps.props.outputs.version }}" \
             "${{ steps.jars.outputs.common }}" \
             "${{ steps.jars.outputs.fabric }}" \
+            "${{ steps.jars.outputs.neoforge }}" \
             "${{ steps.docs.outputs.docs }}" \
             "${{ steps.docs.outputs.site }}" \
             --target "${{ github.sha }}" \
@@ -269,28 +272,28 @@ jobs:
           changelog-file: changelog.md
           java: 25
           game-versions: |
-            <=26.4-snapshot.3 <=26.4-pre.2
+            26.4
           loaders: |
             fabric
             quilt
           environment: client
           fail-mode: skip
 
-#      - name: Publish NeoForge to Modrinth & CurseForge
-#        uses: Kira-NT/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
-#        with:
-#          modrinth-id: xrOWVab9
-#          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-#          curseforge-id: 1455987
-#          curseforge-token: ${{ secrets.CF_API_TOKEN }}
-#          files: ${{ steps.jars.outputs.neoforge }}
-#          name: ${{ inputs.release_title }} (NeoForge)
-#          version: ${{ steps.props.outputs.version }}-neoforge
-#          version-type: ${{ inputs.release_type }}
-#          changelog-file: changelog.md
-#          java: 25
-#          game-versions: |
-#            26.3
-#          loaders: neoforge
-#          environment: client
-#          fail-mode: skip
+      - name: Publish NeoForge to Modrinth & CurseForge
+        uses: Kira-NT/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: xrOWVab9
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: 1455987
+          curseforge-token: ${{ secrets.CF_API_TOKEN }}
+          files: ${{ steps.jars.outputs.neoforge }}
+          name: ${{ inputs.release_title }} (NeoForge)
+          version: ${{ steps.props.outputs.version }}-neoforge
+          version-type: ${{ inputs.release_type }}
+          changelog-file: changelog.md
+          java: 25
+          game-versions: |
+            26.4
+          loaders: neoforge
+          environment: client
+          fail-mode: skip
