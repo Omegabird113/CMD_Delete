@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "رابط مشاكل GitHub :\n%s",
   "commands.cmd_delete.share_code_of_text": "مشاركة كود النص:\n%s",
   "commands.cmd_delete.path_to_mappings": "المسار إلى \"%s\" هو:\n%s",
-  "commands.cmd_delete.dump_platform": "منصة الإغراق:\n%s"
+  "commands.cmd_delete.dump_platform": "منصة الإغراق:\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "الخرائط \"المبنية:%s\" غير صالحة.",
+  "commands.cmd_delete.custom_validation_fail": "الخرائط \"مخصصة:%s\" غير صالحة.",
+  "commands.cmd_delete.builtin_validation_success": "الخرائط \"المبنية:%s\" صالحة.",
+  "commands.cmd_delete.custom_validation_success": "التعيينات \"مخصصة:%s\" صالحة."
 }

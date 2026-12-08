@@ -23,6 +23,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import java.io.IOException;
+import java.net.URL;
 import java.nio.file.Path;
 import java.util.function.BiConsumer;
 
@@ -39,7 +41,7 @@ public interface IPlatform {
 
 	@NonNull Path getGamePath();
 
-	@NonNull Path getResourcePath();
+	@NonNull URL openBundledResource(@NonNull String path) throws IOException;
 
 	<S extends SharedSuggestionProvider> void registerClientCommand(@NonNull ICommandRegistration<S> registration);
 
@@ -49,19 +51,18 @@ public interface IPlatform {
 
 	@NonNull Logger getPlatformLogger();
 
-	@FunctionalInterface
-	interface ICommandRegistration<S extends SharedSuggestionProvider> {
-		void register(@NonNull CommandDispatcher<S> dispatcher);
-	}
-
 	default String getDumpString() {
 		return "IPlatform{"
 				+ "platformName=\"" + this.getPlatformName() + "\""
 				+ ", modVersion=\"" + this.getModVersion() + "\""
 				+ ", gamePath=\"" + this.getGamePath() + "\""
-				+ ", resourcePath=\"" + this.getResourcePath() + "\""
 				+ ", feedbackMethod=\"" + this.getFeedbackMethod() + "\""
 				+ ", platformLogger=\"" + this.getPlatformLogger() + "\""
 				+ "}";
+	}
+
+	@FunctionalInterface
+	interface ICommandRegistration<S extends SharedSuggestionProvider> {
+		void register(@NonNull CommandDispatcher<S> dispatcher);
 	}
 }

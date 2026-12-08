@@ -4,20 +4,38 @@ This is a collection of all historical CMD + Delete changelogs for every release
 notes were retroactively added and the formatting was retroactively changed in some versions to fix typos and other
 issues and make inter-version formatting more consistent.
 
+### 1.6.0 Beta 2
+
+[Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0-beta.2%2Bmc26.4) on December 8th, 2026.
+
+Changes:
+
+- Added support for Minecraft 26.4.
+- The NeoForge build no longer makes a temporary directory with copies of builtin mappings on each load. This is due to
+  an internal mod change where mappings are loaded through URLs instead of file paths internally.
+- Added the changelog to the root of all JARs and the licenses to the Common JAR.
+- Internal code improvements.
+
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.6.0-beta.1+mc26.3...1.6.0-beta.2+mc26.4
+
 ### 1.6.0 Beta 1
 
 [Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0-beta.1%2Bmc26.3) on November 28th, 2026.
 
 Changes:
 
-- **Removed support for mappings format versions `2`, `3`, and `4`**. This forces all users to migrate to the latest mappings format version `5`. This was done to reduce parser complexity and the required maintenance effort.
-- Added the `/navmappings validate <type> <id>` sub-command which allows users to check if custom or builtin mappings are valid without loading them.
-- Marked the mod as breakingly incompatible with the [Better Selection](https://modrinth.com/mod/better-selection/versions?page=2) and [macOS fixes](https://www.curseforge.com/minecraft/mc-mods/macos-fixes) mods.
+- **Removed support for mappings format versions `2`, `3`, and `4`**. This forces all users to migrate to the latest
+  mappings format version `5`. This was done to reduce parser complexity and the required maintenance effort.
+- Added the `/navmappings validate <type> <id>` sub-command which allows users to check if custom or builtin mappings
+  are valid without loading them.
+- Marked the mod as breakingly incompatible with
+  the [Better Selection](https://modrinth.com/mod/better-selection/versions?page=2)
+  and [macOS fixes](https://www.curseforge.com/minecraft/mc-mods/macos-fixes) mods.
 - Added the `/navmappings debug generateShareCodeOfText <text>` sub-command.
 - Added the `/navmappings debug dumpPlatform` sub-command.
 - Internal code improvements.
 
-Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1...1.5.0+mc26.3
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0+mc26.3...1.6.0-beta.1+mc26.3
 
 ### 1.5.0a
 
@@ -25,7 +43,8 @@ Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1
 
 Changes:
 
-- Fix [#70](https://github.com/Omegabird113/CMD_Delete/issues/70): a crash on obfuscated Minecraft versions on the Fabric builds due to the mod jar not being properly remapped after the multiplatform architecture rewrite.
+- Fix [#70](https://github.com/Omegabird113/CMD_Delete/issues/70): a crash on obfuscated Minecraft versions on the
+  Fabric builds due to the mod jar not being properly remapped after the multiplatform architecture rewrite.
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0+mc1.21.11...1.5.0a+mc1.21.11
 
@@ -53,8 +72,11 @@ Changes:
   boundaries are.
 - Mappings should now always be sorted in alphabetical order when listed.
 - Improve logging and fix some issues with inaccurate logging.
-- Fixed an exploit where there was no maximum cap on how much data Gzip would decompress from a sharecode which allowed Zip Bombs to be possible.
-- Improve the experience of using sharecodes by validating the mappings they represent fully when they are imported. This means it will error early on invalid mappings in sharecodes instead of erroring when first activating imported mappings.
+- Fixed an exploit where there was no maximum cap on how much data Gzip would decompress from a sharecode which allowed
+  Zip Bombs to be possible.
+- Improve the experience of using sharecodes by validating the mappings they represent fully when they are imported.
+  This means it will error early on invalid mappings in sharecodes instead of erroring when first activating imported
+  mappings.
 - Internal code improvements.
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1...1.5.0+mc26.3
@@ -65,8 +87,11 @@ Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1
 
 Changes:
 
-- Fixed an exploit where there was no maximum cap on how much data GZip would decompress from a sharecode which allowed Zip Bombs to be possible.
-- Improve the experience of using sharecodes by validating the mappings they represent fully when they are imported. This means it will error early on invalid mappings in sharecodes instead of erroring when first activating imported mappings.
+- Fixed an exploit where there was no maximum cap on how much data GZip would decompress from a sharecode which allowed
+  Zip Bombs to be possible.
+- Improve the experience of using sharecodes by validating the mappings they represent fully when they are imported.
+  This means it will error early on invalid mappings in sharecodes instead of erroring when first activating imported
+  mappings.
 - Add the `/navmappings debug generateShareCodeOfText` sub-command.
 - Internal code improvements.
 

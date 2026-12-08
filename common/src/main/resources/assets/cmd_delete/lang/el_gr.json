@@ -31,5 +31,9 @@
   "commands.cmd_delete.issues_link": "Σύνδεσμος ζητημάτων του GitHub:\n%s",
   "commands.cmd_delete.share_code_of_text": "Κώδικας κοινής χρήσης κειμένου:\n%s",
   "commands.cmd_delete.path_to_mappings": "Η διαδρομή προς το \"%s\" είναι:\n%s",
-  "commands.cmd_delete.dump_platform": "Αποτύπωση πλατφόρμας:\n%s"
+  "commands.cmd_delete.dump_platform": "Αποτύπωση πλατφόρμας:\n%s",
+  "commands.cmd_delete.builtin_validation_fail": "Οι χαρτογραφήσεις \"builtin:%s\" δεν είναι έγκυρες.",
+  "commands.cmd_delete.custom_validation_fail": "Οι αντιστοιχίσεις \"custom:%s\" δεν είναι έγκυρες.",
+  "commands.cmd_delete.builtin_validation_success": "Οι χαρτογραφήσεις \"builtin:%s\" είναι έγκυρες.",
+  "commands.cmd_delete.custom_validation_success": "Οι αντιστοιχίσεις \"custom:%s\" είναι έγκυρες."
 }

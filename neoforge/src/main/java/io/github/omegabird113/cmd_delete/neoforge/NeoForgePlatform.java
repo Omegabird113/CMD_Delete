@@ -19,8 +19,6 @@ package io.github.omegabird113.cmd_delete.neoforge;
 import com.mojang.brigadier.CommandDispatcher;
 import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import io.github.omegabird113.cmd_delete.IPlatform;
-import io.github.omegabird113.cmd_delete.command.MappingsInfoCollectionUtils;
-import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -34,15 +32,13 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 import java.io.IOException;
-import java.io.InputStream;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.function.BiConsumer;
 
 public final class NeoForgePlatform implements IPlatform {
 	public static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(NeoForgePlatform.class);
-	private final @NonNull Path resourcePath = setupResourcePath();
 	private ICommandRegistration<?> commandRegistration;
 
 	public NeoForgePlatform() {
@@ -84,31 +80,19 @@ public final class NeoForgePlatform implements IPlatform {
 		return FMLPaths.GAMEDIR.get();
 	}
 
-	private @NonNull Path setupResourcePath() {
+	@Override
+	public @NonNull URL openBundledResource(final @NonNull String path) throws IOException {
 		final String devMappings = System.getProperty("cmd_delete.dev.mappings");
 		if (devMappings != null) {
-			final Path path = Paths.get(devMappings).resolve("mappings");
-			if (Files.isDirectory(path))
-				return path;
-			throw new IllegalStateException("Configured development mappings directory does not exist: " + path);
+			final Path resourcePath = FMLPaths.GAMEDIR.get().resolve(devMappings).resolve(path);
+			if (Files.isRegularFile(resourcePath))
+				return resourcePath.toUri().toURL();
+			throw new IOException("Configured development mapping does not exist: " + resourcePath);
 		}
-		try {
-			final Path tempDir = Files.createTempDirectory("cmd_delete-builtin-mappings");
-			for (String mappings : MappingsInfoCollectionUtils.getBuiltinMappingsNamespacedIdsList().stream().map(MappingsIdResolutionUtils::removeNamespaceFromId).toList())
-				try (InputStream in = NeoForgePlatform.class.getClassLoader().getResourceAsStream("mappings/" + mappings + ".json")) {
-					if (in == null)
-						throw new IllegalStateException("Missing bundled mapping: mappings/" + mappings + ".json");
-					Files.copy(in, tempDir.resolve(mappings + ".json"));
-				}
-			return tempDir;
-		} catch (IOException e) {
-			throw new RuntimeException("Failed to extract CMD + Delete mappings", e);
-		}
-	}
-
-	@Override
-	public @NonNull Path getResourcePath() {
-		return resourcePath;
+		final URL resource = NeoForgePlatform.class.getClassLoader().getResource(path);
+		if (resource == null)
+			throw new IOException("Missing resource: " + path);
+		return resource;
 	}
 
 	@Override
