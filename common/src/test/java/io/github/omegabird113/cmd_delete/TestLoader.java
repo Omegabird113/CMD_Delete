@@ -18,7 +18,7 @@ package io.github.omegabird113.cmd_delete;
 
 import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
-import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
@@ -59,12 +59,12 @@ public final class TestLoader {
 		}
 
 		@Override
-		public <S extends SuggestionContext> void registerClientCommand(@NonNull ICommandRegistration<S> registration) {
+		public <S extends SharedSuggestionProvider> void registerClientCommand(@NonNull ICommandRegistration<S> registration) {
 		}
 
 		@Contract(pure = true)
 		@Override
-		public @Nullable BiConsumer<SuggestionContext, Component> getFeedbackMethod() {
+		public @Nullable BiConsumer<SharedSuggestionProvider, Component> getFeedbackMethod() {
 			return null;
 		}
 

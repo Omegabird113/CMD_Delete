@@ -29,7 +29,7 @@ import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
 import io.github.omegabird113.cmd_delete.config.fileio.ShareCode;
 import io.github.omegabird113.cmd_delete.mappings.MappingsType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 
@@ -47,7 +47,7 @@ final class NavMappingsCommandExecutionUtils {
 	private NavMappingsCommandExecutionUtils() {
 	}
 
-	static void exportShareCode(final @NonNull CommandContext<@NonNull SuggestionContext> context, final boolean custom) throws CommandSyntaxException {
+	static void exportShareCode(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context, final boolean custom) throws CommandSyntaxException {
 		final String idStr = StringArgumentType.getString(context, "id");
 
 		final String namespacedId = MappingsIdResolutionUtils.resolveNamespacedId(MappingsType.fromIfCustom(custom), idStr);
@@ -63,7 +63,7 @@ final class NavMappingsCommandExecutionUtils {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.export_sharecode", MappingsIdResolutionUtils.resolveNamespacedId(MappingsType.fromIfCustom(custom), idStr), shareCode));
 	}
 
-	static void exportMappings(final @NonNull CommandContext<@NonNull SuggestionContext> context, final boolean custom) throws CommandSyntaxException {
+	static void exportMappings(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context, final boolean custom) throws CommandSyntaxException {
 		final String idStr = StringArgumentType.getString(context, "id");
 		final String locationStr = StringArgumentType.getString(context, "location");
 
@@ -101,7 +101,7 @@ final class NavMappingsCommandExecutionUtils {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.export_mappings", MappingsIdResolutionUtils.resolveNamespacedId(MappingsType.fromIfCustom(custom), idStr), newPath.toAbsolutePath()));
 	}
 
-	static void importShareCode(final @NonNull CommandContext<@NonNull SuggestionContext> context, final @NonNull String shareCode) throws CommandSyntaxException {
+	static void importShareCode(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context, final @NonNull String shareCode) throws CommandSyntaxException {
 		try {
 			final String decoded = ShareCode.decode(shareCode.trim());
 

@@ -21,7 +21,7 @@ import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import io.github.omegabird113.cmd_delete.IPlatform;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLPaths;
@@ -46,20 +46,20 @@ public final class NeoForgePlatform implements IPlatform {
 	}
 
 	@SuppressWarnings("unchecked")
-	private <S extends SuggestionContext> void registerClientCommand(final RegisterClientCommandsEvent event) {
+	private <S extends SharedSuggestionProvider> void registerClientCommand(final RegisterClientCommandsEvent event) {
 		if (commandRegistration == null)
 			throw new IllegalStateException("Client command registration was requested before the platform was initialized");
-		((ICommandRegistration<S>) commandRegistration).register((CommandDispatcher<S>) (CommandDispatcher<?>) event.getDispatcher());
+		((ICommandRegistration<S>) commandRegistration).register((CommandDispatcher<S>) event.getDispatcher());
 	}
 
 	@Override
-	public <S extends SuggestionContext> void registerClientCommand(final @NonNull ICommandRegistration<S> registration) {
+	public <S extends SharedSuggestionProvider> void registerClientCommand(final @NonNull ICommandRegistration<S> registration) {
 		commandRegistration = registration;
 	}
 
 	@Contract(pure = true)
 	@Override
-	public @NonNull BiConsumer<SuggestionContext, Component> getFeedbackMethod() {
+	public @NonNull BiConsumer<SharedSuggestionProvider, Component> getFeedbackMethod() {
 		return (source, component) -> ((CommandSourceStack) source).sendSuccess(() -> component, false);
 	}
 
