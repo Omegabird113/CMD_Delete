@@ -62,7 +62,7 @@ public interface IPlatform {
 	}
 
 	@FunctionalInterface
-	interface ICommandRegistration<S extends SharedSuggestionProvider> {
+	interface ICommandRegistration<S extends SuggestionContext> {
 		void register(@NonNull CommandDispatcher<S> dispatcher);
 	}
 }
