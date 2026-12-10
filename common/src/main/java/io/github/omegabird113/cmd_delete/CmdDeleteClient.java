@@ -21,10 +21,7 @@ import com.google.gson.GsonBuilder;
 import io.github.omegabird113.cmd_delete.command.NavMappingsCommand;
 import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
 import io.github.omegabird113.cmd_delete.mappings.NavMappingsManager;
-import io.github.omegabird113.cmd_delete.utils.CrashUtils;
-import io.github.omegabird113.cmd_delete.utils.LoadTimer;
-import io.github.omegabird113.cmd_delete.utils.LoggingManager;
-import io.github.omegabird113.cmd_delete.utils.Os;
+import io.github.omegabird113.cmd_delete.utils.*;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -39,7 +36,6 @@ public final class CmdDeleteClient {
 	public static final int CURRENT_MAPPINGS_FORMAT_VERSION = 5;
 	public static final int MINIMUM_MAPPINGS_FORMAT_VERSION = 5;
 	public static final int SHARECODE_FORMAT_VERSION = 1;
-	public static final boolean FORCE_PREVENT_OVERRIDE_MODE = Boolean.getBoolean("cmd_delete.forcePreventOverrideMode");
 	public static final @NonNull Gson GSON = new GsonBuilder().create();
 	private static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(CmdDeleteClient.class);
 	private static volatile @Nullable IPlatform platform;
@@ -76,10 +72,7 @@ public final class CmdDeleteClient {
 				final MixinEnvironment mixinEnv = MixinEnvironment.getCurrentEnvironment();
 				LoggingManager.traceLog(LOGGER, "Mixin version {} with obfuscation \"{}\" and compatibility level \"{}\" in phase \"{}\" on side \"{}\"", mixinEnv.getVersion(), mixinEnv.getObfuscationContext(), MixinEnvironment.getCompatibilityLevel(), mixinEnv.getPhase(), mixinEnv.getSide());
 
-				CrashUtils.sendLoadDiagnostics();
-
-				if (FORCE_PREVENT_OVERRIDE_MODE)
-					LOGGER.warn("Override mode is not allowed for any mappings set due to the \"cmd_delete.forcePreventOverrideMode\" JVM property being set to true. This prevents any mappings set from using override actions even if it enables the Feature Flag. This mode is not recommended unless you are actively troubleshooting an issue with override mode.");
+				JvmArgumentManager.sendLoadDiagnostics();
 			}, "initial logging & CrashUtils info", true);
 
 			LoadTimer.time(() -> {
