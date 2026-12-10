@@ -63,7 +63,7 @@ public final class CmdDeleteClient {
 
 	public static void start(final @NonNull IPlatform platform) {
 		LoadTimer.time(() -> CrashUtils.crashMinecraftOnException(() -> {
-			LoadTimer.time(() -> setPlatform(platform), "registering platform information", true);
+			LoadTimer.time(() -> setPlatform(platform), "registering platform info", true);
 
 			LoadTimer.time(() -> {
 				LOGGER.info("Initializing client mod \"{}\" (version: {}, mappings format version: {}, minimum mappings compatible version: {}, sharecode encoding version: {})... You can report any issues at {} or help translate at {}.", MODID, platform.getModVersion(), CURRENT_MAPPINGS_FORMAT_VERSION, MINIMUM_MAPPINGS_FORMAT_VERSION, SHARECODE_FORMAT_VERSION, ISSUE_TRACKER_URL_STRING, CROWDIN_PROJECT_URL_STRING);
@@ -73,15 +73,15 @@ public final class CmdDeleteClient {
 				LoggingManager.traceLog(LOGGER, "Mixin version {} with obfuscation \"{}\" and compatibility level \"{}\" in phase \"{}\" on side \"{}\"", mixinEnv.getVersion(), mixinEnv.getObfuscationContext(), MixinEnvironment.getCompatibilityLevel(), mixinEnv.getPhase(), mixinEnv.getSide());
 
 				JvmArgumentManager.sendLoadDiagnostics();
-			}, "initial logging & CrashUtils info", true);
+			}, "initial logging & JVM arguments info", true);
 
 			LoadTimer.time(() -> {
 				final Path gameDir = platform.getGamePath();
 				PathConstants.init(gameDir, platform::openBundledResource);
-			}, "path initialization", true);
+			}, "path/resource initialization", true);
 
 			LoadTimer.time(NavMappingsManager::loadMappings, "loading mappings", true);
-			LoadTimer.time(() -> platform.registerClientCommand(NavMappingsCommand::register), "registering /navmappings", true);
+			LoadTimer.time(() -> platform.registerClientCommand(NavMappingsCommand::register), "registering the /navmappings command", true);
 		}), "full load", false);
 
 		if (Boolean.getBoolean("cmd_delete.ci.stopMinecraftAfterLoad")) {
