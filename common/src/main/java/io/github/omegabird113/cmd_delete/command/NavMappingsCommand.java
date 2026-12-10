@@ -82,6 +82,7 @@ public final class NavMappingsCommand {
 						.then(literal("dumpRegistry").executes(NavMappingsCommand::dumpRegistry))
 						.then(literal("dumpKeymap").executes(NavMappingsCommand::dumpKeyMap))
 						.then(literal("dumpMappingsState").executes(NavMappingsCommand::dumpMappingsState))
+						.then(literal("sendCrowdinLink").executes(NavMappingsCommand::sendCrowdinLink))
 						.then(literal("sendDocsLink").executes(NavMappingsCommand::sendDocsLink))
 						.then(literal("sendIssuesLink").executes(NavMappingsCommand::sendIssuesLink))
 						.then(literal("generateShareCodeOfText").then(argument("text", StringArgumentType.greedyString()).executes(NavMappingsCommand::generateShareCodeOfText)))
@@ -314,6 +315,11 @@ public final class NavMappingsCommand {
 
 	private static int sendIssuesLink(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.issues_link", CmdDeleteClient.ISSUE_TRACKER_URL_STRING));
+		return 1;
+	}
+
+	private static int sendCrowdinLink(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.crowdin_link", CmdDeleteClient.CROWDIN_PROJECT_URL_STRING));
 		return 1;
 	}
 
