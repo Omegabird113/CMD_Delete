@@ -64,7 +64,7 @@ public final class PathConstants {
 		return mappingsJSONPath;
 	}
 
-	public static @NonNull URL getResourceTo(final @NonNull MappingsType mappingsType, final @NonNull String id) throws IOException {
+	public static @NonNull URL getResource(final @NonNull MappingsType mappingsType, final @NonNull String id) throws IOException {
 		if (mappingsType == MappingsType.CUSTOM)
 			return getMappingsJSONPath().resolve(id + ".json").toUri().toURL();
 		if (resourceResolver == null)
@@ -72,8 +72,8 @@ public final class PathConstants {
 		return resourceResolver.resolve("mappings/" + id + ".json");
 	}
 
-	public static @NonNull URL getResourceTo(final @NonNull String namespacedId) throws IOException {
-		return getResourceTo(
+	public static @NonNull URL getResource(final @NonNull String namespacedId) throws IOException {
+		return getResource(
 				MappingsIdResolutionUtils.resolveType(namespacedId),
 				MappingsIdResolutionUtils.removeNamespaceFromId(namespacedId)
 		);

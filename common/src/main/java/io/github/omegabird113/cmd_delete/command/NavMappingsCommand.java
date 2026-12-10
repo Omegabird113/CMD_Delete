@@ -276,7 +276,7 @@ public final class NavMappingsCommand {
 
 	private static int setDefault(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		if (!NavMappingsManager.updateMappingsTo(MappingsType.DEFAULT, ""))
-			throw UNKNOWN_BUILTIN_MAPPINGS.create(ActiveMappingsManager.resolveDefaultMappingsNonNamespacedId());
+			throw UNKNOWN_BUILTIN_MAPPINGS.create(ActiveMappingsManager.resolveDefaultMappingsId());
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.set_default"));
 		return 1;
 	}
@@ -333,7 +333,7 @@ public final class NavMappingsCommand {
 		final String namespacedId = StringArgumentType.getString(context, "namespacedId");
 		final String path;
 		try {
-			path = PathConstants.getResourceTo(namespacedId).toString();
+			path = PathConstants.getResource(namespacedId).toString();
 		} catch (IOException e) {
 			LOGGER.error("Could not resolve mappings resource for {}", namespacedId, e);
 			throw new IllegalStateException("Could not resolve mappings resource", e);
@@ -358,7 +358,7 @@ public final class NavMappingsCommand {
 	}
 
 	private static int validateDefault(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
-		final String id = ActiveMappingsManager.resolveDefaultMappingsNonNamespacedId();
+		final String id = ActiveMappingsManager.resolveDefaultMappingsId();
 		final Optional<NavMappings> reg = MappingsJSONManager.tryLoadMappings(id, false);
 		if (reg.isEmpty()) {
 			throw BUILTIN_MAPPINGS_VALIDATION_FAILED.create(id);

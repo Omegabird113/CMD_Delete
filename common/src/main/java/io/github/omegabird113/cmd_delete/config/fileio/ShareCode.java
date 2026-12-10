@@ -51,14 +51,14 @@ public final class ShareCode {
 	}
 
 	public static @NonNull String collapseWhitespace(final @NonNull String namespacedId) throws IOException {
-		return collapseWhitespace(PathConstants.getResourceTo(
+		return collapseWhitespace(PathConstants.getResource(
 				MappingsIdResolutionUtils.resolveType(namespacedId),
 				MappingsIdResolutionUtils.removeNamespaceFromId(namespacedId)
 		));
 	}
 
 	@Contract("_ -> new")
-	public static @NonNull String compressAndBase58Encode(final @NonNull String contents) throws IOException {
+	public static @NonNull String gzipAndBase58Encode(final @NonNull String contents) throws IOException {
 		final ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
 		try (GZIPOutputStream gzip = new GZIPOutputStream(byteArrayOutputStream)) {
 			gzip.write(contents.getBytes(StandardCharsets.UTF_8));
@@ -66,7 +66,7 @@ public final class ShareCode {
 		return new String(BASE_58.encode(byteArrayOutputStream.toByteArray()), StandardCharsets.UTF_8);
 	}
 
-	public static long genCRC32checksum(final @NonNull String contents) {
+	public static long getCRC32checksum(final @NonNull String contents) {
 		byte[] bytes = contents.getBytes(StandardCharsets.UTF_8);
 		final CRC32 crc32 = new CRC32();
 		crc32.update(bytes, 0, bytes.length);
@@ -76,8 +76,8 @@ public final class ShareCode {
 	public static @NonNull String of(final @NonNull String contents) throws IOException {
 		return "CDS:"
 				+ "EV" + CmdDeleteClient.SHARECODE_FORMAT_VERSION + ":"
-				+ compressAndBase58Encode(contents) + ":"
-				+ genCRC32checksum(contents);
+				+ gzipAndBase58Encode(contents) + ":"
+				+ getCRC32checksum(contents);
 	}
 
 	public static @NonNull String encode(final @NonNull String namespacedId) throws IOException {
@@ -97,7 +97,7 @@ public final class ShareCode {
 	}
 
 	@Contract("_ -> new")
-	public static @NonNull String @NonNull [] getShareCodeStringArray(final @NonNull String shareCode) {
+	public static @NonNull String @NonNull [] getShareCodeStringParts(final @NonNull String shareCode) {
 		final String[] split = shareCode.split(":");
 
 		if (split.length != 4)
@@ -111,7 +111,7 @@ public final class ShareCode {
 	}
 
 	public static @NonNull String decode(final @NonNull String shareCode) {
-		final String[] split = getShareCodeStringArray(shareCode);
+		final String[] split = getShareCodeStringParts(shareCode);
 
 		String coreDecoded;
 		try {
@@ -120,7 +120,7 @@ public final class ShareCode {
 			throw new IllegalArgumentException("Invalid share code (Failed to decode core): " + shareCode, e);
 		}
 
-		final long actualChecksum = genCRC32checksum(coreDecoded);
+		final long actualChecksum = getCRC32checksum(coreDecoded);
 		long expectedChecksum;
 		try {
 			expectedChecksum = Long.parseLong(split[3]);
@@ -131,7 +131,7 @@ public final class ShareCode {
 		if (actualChecksum != expectedChecksum)
 			throw new IllegalArgumentException("Invalid share code (Checksum mismatch): " + shareCode);
 
-		MappingsJSONDeserializer.validateMappingsString(coreDecoded);
+		MappingsJSONDeserializer.validateMappingsFromContents(coreDecoded);
 
 		return coreDecoded;
 	}

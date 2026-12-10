@@ -33,14 +33,14 @@ public final class CrashUtils {
 	private CrashUtils() {
 	}
 
-	public static void sendLoadInfo() {
+	public static void sendLoadDiagnostics() {
 		if (!CRASHING_ALLOWED)
 			LOGGER.warn("CMD + Delete is not allowed to crash Minecraft in this environment if it enters an invalid/irrecoverable state due to a JVM property (\"cmd_delete.forcePreventMinecraftCrashes\"). This means you may experience undefined behavior or the mod not working in the event that something goes terribly wrong.");
 		else
 			LoggingManager.debugLog(LOGGER, "Crashing is allowed in this environment. This can be prevented with the \"cmd_delete.forcePreventMinecraftCrashes\" JVM property if needed, though setting that property is not recommended.");
 	}
 
-	public static <T> @Nullable T crashMinecraftOnFailure(final @NonNull Supplier<T> supplier) {
+	public static <T> @Nullable T crashMinecraftOnException(final @NonNull Supplier<T> supplier) {
 		try {
 			return supplier.get();
 		} catch (Exception e) {
@@ -49,7 +49,7 @@ public final class CrashUtils {
 		}
 	}
 
-	public static void crashMinecraftOnFailure(final @NonNull Runnable runnable) {
+	public static void crashMinecraftOnException(final @NonNull Runnable runnable) {
 		try {
 			runnable.run();
 		} catch (Exception e) {

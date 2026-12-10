@@ -97,7 +97,7 @@ public abstract class SignEditScreenMixin extends Screen {
 
 	@Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
 	private void cmd_delete$overrideSignEditNavigation(final @NonNull KeyEvent event, final CallbackInfoReturnable<Boolean> cir) {
-		final NavAction action = CrashUtils.crashMinecraftOnFailure(() -> NavMappingsManager.getCurrentMappings().getAction(event));
+		final NavAction action = CrashUtils.crashMinecraftOnException(() -> NavMappingsManager.getCurrentMappings().getAction(event));
 		final boolean shift = event.hasShiftDown();
 
 		if (!shift && (event.isUp() || event.isDown() || event.isLeft() || event.isRight() || action != null && action.isMove()))

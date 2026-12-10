@@ -66,7 +66,7 @@ public final class CmdDeleteClient {
 	}
 
 	public static void start(final @NonNull IPlatform platform) {
-		LoadTimer.time(() -> CrashUtils.crashMinecraftOnFailure(() -> {
+		LoadTimer.time(() -> CrashUtils.crashMinecraftOnException(() -> {
 			LoadTimer.time(() -> setPlatform(platform), "registering platform information", true);
 
 			LoadTimer.time(() -> {
@@ -76,7 +76,7 @@ public final class CmdDeleteClient {
 				final MixinEnvironment mixinEnv = MixinEnvironment.getCurrentEnvironment();
 				LoggingManager.traceLog(LOGGER, "Mixin version {} with obfuscation \"{}\" and compatibility level \"{}\" in phase \"{}\" on side \"{}\"", mixinEnv.getVersion(), mixinEnv.getObfuscationContext(), MixinEnvironment.getCompatibilityLevel(), mixinEnv.getPhase(), mixinEnv.getSide());
 
-				CrashUtils.sendLoadInfo();
+				CrashUtils.sendLoadDiagnostics();
 
 				if (FORCE_PREVENT_OVERRIDE_MODE)
 					LOGGER.warn("Override mode is not allowed for any mappings set due to the \"cmd_delete.forcePreventOverrideMode\" JVM property being set to true. This prevents any mappings set from using override actions even if it enables the Feature Flag. This mode is not recommended unless you are actively troubleshooting an issue with override mode.");

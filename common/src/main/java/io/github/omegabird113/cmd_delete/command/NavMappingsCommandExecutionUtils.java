@@ -80,12 +80,12 @@ final class NavMappingsCommandExecutionUtils {
 		try {
 			Files.createDirectories(newPath.getParent());
 			if (custom) {
-				final URL oldResource = PathConstants.getResourceTo(MappingsType.CUSTOM, idStr);
+				final URL oldResource = PathConstants.getResource(MappingsType.CUSTOM, idStr);
 				try (final InputStream resourceStream = oldResource.openStream()) {
 					Files.copy(resourceStream, newPath, StandardCopyOption.REPLACE_EXISTING);
 				}
 			} else {
-				final URL resource = PathConstants.getResourceTo(MappingsType.BUILTIN, idStr);
+				final URL resource = PathConstants.getResource(MappingsType.BUILTIN, idStr);
 				try (final InputStream resourceStream = resource.openStream()) {
 					Files.copy(resourceStream, newPath, StandardCopyOption.REPLACE_EXISTING);
 				}
