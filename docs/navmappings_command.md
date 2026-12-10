@@ -26,5 +26,6 @@ This is a table of the /navmnappings sub-commands and what they do:
 | `/navmappings debug dumpMappingsState`                                    | Dumps a string interpration of the current MappingsState in chat.                                                                     |
 | `/navmappings debug dumpPlatform`                                         | Dumps the `IPlatform` instance and its properties in the enviornment to the chat.                                                     |
 | `/navmappings debug generateShareCodeOfText <text>`                       | Generates a sharecode of any inputted text regardless of whether it is a valid mappings set or even a valid JSON at all.              |
+| `/navmappings debug sendCrowdinLink`                                      | Sends the URL to mod's Crowdin project in the chat.                                                                                   |
 | `/navmappings debug sendDocsLink`                                         | Sends the URL to the website for this documentation in chat.                                                                          |
 | `/navmappings debug sendIssuesLink`                                       | Sends the URL to the GitHub Issues tracker for this mod in chat.                                                                      |
