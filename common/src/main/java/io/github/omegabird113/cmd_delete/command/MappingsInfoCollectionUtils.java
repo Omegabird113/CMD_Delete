@@ -92,7 +92,7 @@ public final class MappingsInfoCollectionUtils {
 
 	@SuppressWarnings("unused")
 	@Contract(pure = true)
-	public static @NonNull @Unmodifiable List<String> getBuiltinMappingsNamespacedIdsList() {
+	public static @NonNull @Unmodifiable List<@NonNull String> getBuiltinMappingsNamespacedIdsList() {
 		return List.of(
 				"builtin:emacs_mac",
 				"builtin:emacs_windows_linux",
