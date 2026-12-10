@@ -40,6 +40,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @SuppressWarnings("unused")
 @Mixin(value = AbstractSignEditScreen.class, priority = 2000)
 public abstract class SignEditScreenMixin extends Screen {
+	@Unique
+	private static final Logger cmd_delete$LOGGER = LoggingManager.getLoggerFor(SignEditScreenMixin.class);
+
+	static {
+		LoggingManager.debugLog(cmd_delete$LOGGER, "SignEditScreenMixin loaded");
+	}
+
+	@Unique
+	private int cmd_delete$selectionStartLine = -1;
+	@Unique
+	private int cmd_delete$selectionEndLine = -1;
+	@Unique
+	private int cmd_delete$selectionStartPos;
+	@Unique
+	private int cmd_delete$selectionEndPos;
+
 	protected SignEditScreenMixin(final Component title) {
 		super(title);
 	}
@@ -59,6 +75,7 @@ public abstract class SignEditScreenMixin extends Screen {
 				return index;
 		return 0;
 	}
+
 	@Unique
 	private EditBox cmd_delete$currentLine() {
 		return this.cmd_delete$signLines()[this.cmd_delete$currentLineIndex()];
@@ -74,26 +91,6 @@ public abstract class SignEditScreenMixin extends Screen {
 			signLines[index].setFocused(index == clamped);
 		this.setFocused(signLines[clamped]);
 	}
-
-	@Unique
-	private static final Logger cmd_delete$LOGGER = LoggingManager.getLoggerFor(SignEditScreenMixin.class);
-
-	static {
-		LoggingManager.debugLog(cmd_delete$LOGGER, "SignEditScreenMixin loaded");
-	}
-
-
-	@Unique
-	private int cmd_delete$selectionStartLine = -1;
-
-	@Unique
-	private int cmd_delete$selectionEndLine = -1;
-
-	@Unique
-	private int cmd_delete$selectionStartPos;
-
-	@Unique
-	private int cmd_delete$selectionEndPos;
 
 	@Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
 	private void cmd_delete$overrideSignEditNavigation(final @NonNull KeyEvent event, final CallbackInfoReturnable<Boolean> cir) {
@@ -213,6 +210,7 @@ public abstract class SignEditScreenMixin extends Screen {
 			this.cmd_delete$currentLine().moveCursorToStart(false);
 		}
 	}
+
 	@Unique
 	private boolean cmd_delete$tryMoveToNextLineByCharacter(final int direction) {
 		if (Boolean.FALSE.equals(NavMappingsManager.getCurrentFeatureFlags().crossLineSignMovement()))

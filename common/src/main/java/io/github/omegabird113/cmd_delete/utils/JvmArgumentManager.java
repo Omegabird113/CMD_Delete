@@ -20,11 +20,10 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 public final class JvmArgumentManager {
-	private static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(JvmArgumentManager.class);
-
 	public static final boolean CRASHING_ALLOWED = !Boolean.getBoolean("cmd_delete.forcePreventMinecraftCrashes");
 	public static final boolean FORCE_PREVENT_OVERRIDE_MODE = Boolean.getBoolean("cmd_delete.forcePreventOverrideMode");
 	public static final boolean VERBOSE_LOGGING_ALLOWED = Boolean.getBoolean("cmd_delete.allowVerboseLogs");
+	private static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(JvmArgumentManager.class);
 
 	private JvmArgumentManager() {
 	}
