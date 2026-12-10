@@ -27,6 +27,7 @@
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s by %s with the %s license.",
   "commands.cmd_delete.mappings_info.coverage": "Ці зіставлення мають %s%% покриття дії з %s ключовими комбінаціями, зареєстрованими для підтримки %s.",
   "commands.cmd_delete.mappings_info.description": "Опис:\n%s\n\n Кредит:\n%s",
+  "commands.cmd_delete.crowdin_link": "Посилання на проект Crowdin:\n%s",
   "commands.cmd_delete.docs_link": "Documentation link:\n%s",
   "commands.cmd_delete.issues_link": "GitHub Issues link:\n%s",
   "commands.cmd_delete.share_code_of_text": "Поділіться кодом тексту:\n%s",

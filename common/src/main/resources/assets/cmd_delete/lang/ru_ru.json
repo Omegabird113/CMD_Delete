@@ -27,6 +27,7 @@
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s by %s with the %s license.",
   "commands.cmd_delete.mappings_info.coverage": "Эти сопоставления имеют %s%% покрытие действий с ключевыми комбинациями %s , зарегистрированными с поддержкой %s.",
   "commands.cmd_delete.mappings_info.description": "Описание:\n%s\nКредиты:\n%s",
+  "commands.cmd_delete.crowdin_link": "Ссылка на проект Crowdin:\n%s",
   "commands.cmd_delete.docs_link": "Ссылка на документацию:\n%s",
   "commands.cmd_delete.issues_link": "Ссылка на GitHub:\n%s",
   "commands.cmd_delete.share_code_of_text": "Поделиться кодом текста:\n%s",
