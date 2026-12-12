@@ -63,7 +63,7 @@ public final class NavMappingsManager {
 		LoggingManager.traceLog(LOGGER, "Mappings state loaded: \"{}\"", currentMappingsState);
 	}
 
-	public static void loadMappings() {
+	public static synchronized void loadMappings() {
 		MappingsState toLoad = ActiveMappingsManager.tryLoadSavedMappings();
 		if (toLoad == null)
 			toLoad = ActiveMappingsManager.resolveMappingsWithDefaultFallback("");
@@ -75,7 +75,7 @@ public final class NavMappingsManager {
 	}
 
 	@SuppressWarnings("BooleanMethodIsAlwaysInverted")
-	public static boolean updateMappingsTo(final @NonNull MappingsType type, final @NonNull String id) {
+	public static synchronized boolean updateMappingsTo(final @NonNull MappingsType type, final @NonNull String id) {
 		final MappingsState newState = ActiveMappingsManager.resolveMappings(
 				MappingsIdResolutionUtils.resolveNamespacedId(type, id)
 		);

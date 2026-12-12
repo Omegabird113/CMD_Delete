@@ -47,7 +47,9 @@ public final class CmdDeleteClient {
 		return currentPlatform;
 	}
 
-	public static void setPlatform(final @NonNull IPlatform platform) {
+	public static synchronized void setPlatform(final @NonNull IPlatform platform) {
+		if (CmdDeleteClient.platform != null)
+			throw new IllegalStateException("Cannot set the platform for CmdDeleteClient because it has already been set.");
 		CmdDeleteClient.platform = platform;
 		LoggingManager.traceLog(platform.getPlatformLogger(), "Platform set... Using the provided platform logger to send this dump: {}", platform.getDumpString());
 		LoggingManager.debugLog(LOGGER, "CmdDeleteClient platform set to \"{}\"", platform.getPlatformName());

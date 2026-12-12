@@ -39,7 +39,7 @@ import java.util.function.BiConsumer;
 
 public final class NeoForgePlatform implements IPlatform {
 	public static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(NeoForgePlatform.class);
-	private ICommandRegistration<?> commandRegistration;
+	private volatile ICommandRegistration<?> commandRegistration;
 
 	public NeoForgePlatform() {
 		NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, this::registerClientCommand);
