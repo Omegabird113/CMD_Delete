@@ -16,7 +16,7 @@
 
 package io.github.omegabird113.cmd_delete.config.data.sharecode;
 
-import io.github.omegabird113.cmd_delete.CmdDeleteClient;
+import io.github.omegabird113.cmd_delete.VersionConstants;
 import io.github.omegabird113.cmd_delete.config.fileio.MappingsJSONDeserializer;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
@@ -45,7 +45,7 @@ public interface IShareCode {
 			throw new IllegalArgumentException("Invalid share code (Not CDS pre-fixed): " + shareCode);
 
 		final int version = Integer.parseInt(split[1].toUpperCase(Locale.ROOT).replaceFirst("EV", ""));
-		if (version < CmdDeleteClient.MINIMUM_SHARECODE_FORMAT_VERSION || version > CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION)
+		if (version < VersionConstants.MINIMUM_SHARECODE_FORMAT_VERSION || version > VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION)
 			throw new IllegalArgumentException("Invalid share code (Incorrect format version): " + shareCode);
 
 		return split;

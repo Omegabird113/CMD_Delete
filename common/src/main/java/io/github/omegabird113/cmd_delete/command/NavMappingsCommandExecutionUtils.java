@@ -23,6 +23,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.omegabird113.cmd_delete.CmdDeleteClient;
+import io.github.omegabird113.cmd_delete.VersionConstants;
 import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
 import io.github.omegabird113.cmd_delete.config.data.sharecode.IShareCode;
 import io.github.omegabird113.cmd_delete.config.fileio.JsonParsingUtils;
@@ -53,7 +54,7 @@ final class NavMappingsCommandExecutionUtils {
 		final String namespacedId = MappingsIdResolutionUtils.resolveNamespacedId(MappingsType.fromIfCustom(custom), idStr);
 		final String shareCode;
 		try {
-			shareCode = IShareCode.getVersionInstance(CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION).encode(namespacedId);
+			shareCode = IShareCode.getVersionInstance(VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION).encode(namespacedId);
 		} catch (IOException e) {
 			LOGGER.error("Failed to generate share code.", e);
 			throw CommandCreationUtils.INVALID_SHARE_CODE.create(idStr);

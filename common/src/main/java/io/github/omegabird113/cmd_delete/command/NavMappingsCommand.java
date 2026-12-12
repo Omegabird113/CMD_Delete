@@ -22,6 +22,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.omegabird113.cmd_delete.CmdDeleteClient;
+import io.github.omegabird113.cmd_delete.VersionConstants;
 import io.github.omegabird113.cmd_delete.actions.NavAction;
 import io.github.omegabird113.cmd_delete.config.data.KeyNameRegistry;
 import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
@@ -87,7 +88,7 @@ public final class NavMappingsCommand {
 						.then(literal("sendDocsLink").executes(NavMappingsCommand::sendDocsLink))
 						.then(literal("sendIssuesLink").executes(NavMappingsCommand::sendIssuesLink))
 						.then(literal("generateShareCodeOfText").then(
-								argument("version", IntegerArgumentType.integer(CmdDeleteClient.MINIMUM_SHARECODE_FORMAT_VERSION, CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION)).then(
+								argument("version", IntegerArgumentType.integer(VersionConstants.MINIMUM_SHARECODE_FORMAT_VERSION, VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION)).then(
 										argument("text", StringArgumentType.greedyString()).executes(NavMappingsCommand::generateShareCodeOfText)
 								)
 						))
@@ -305,10 +306,10 @@ public final class NavMappingsCommand {
 				"commands.cmd_delete.about",
 				CmdDeleteClient.MODID,
 				CmdDeleteClient.getPlatform().getModVersion(),
-				CmdDeleteClient.CURRENT_MAPPINGS_FORMAT_VERSION,
-				CmdDeleteClient.MINIMUM_MAPPINGS_FORMAT_VERSION,
-				CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION,
-				CmdDeleteClient.MINIMUM_SHARECODE_FORMAT_VERSION,
+				VersionConstants.CURRENT_MAPPINGS_FORMAT_VERSION,
+				VersionConstants.MINIMUM_MAPPINGS_FORMAT_VERSION,
+				VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION,
+				VersionConstants.MINIMUM_SHARECODE_FORMAT_VERSION,
 				CmdDeleteClient.ISSUE_TRACKER_URL_STRING
 		));
 		return 1;
