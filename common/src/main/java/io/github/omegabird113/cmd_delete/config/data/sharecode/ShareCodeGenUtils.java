@@ -27,6 +27,7 @@ import org.jspecify.annotations.NonNull;
 import java.io.*;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.zip.CRC32;
 import java.util.zip.GZIPOutputStream;
 
@@ -56,12 +57,22 @@ public final class ShareCodeGenUtils {
 	}
 
 	@Contract("_ -> new")
-	public static @NonNull String gzipAndBase58Encode(final @NonNull String contents) throws IOException {
+	public static @NonNull ByteArrayOutputStream gzipEncode(final @NonNull String contents) throws IOException {
 		final ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
 		try (GZIPOutputStream gzip = new GZIPOutputStream(byteArrayOutputStream)) {
 			gzip.write(contents.getBytes(StandardCharsets.UTF_8));
 		}
+		return byteArrayOutputStream;
+	}
+
+	@Contract("_ -> new")
+	public static @NonNull String base58Encode(final @NonNull ByteArrayOutputStream byteArrayOutputStream) throws IOException {
 		return new String(BASE_58.encode(byteArrayOutputStream.toByteArray()), StandardCharsets.UTF_8);
+	}
+
+	@Contract("_ -> new")
+	public static @NonNull String base64URLEncode(final @NonNull ByteArrayOutputStream byteArrayOutputStream) throws IOException {
+		return Base64.getUrlEncoder().encodeToString(byteArrayOutputStream.toByteArray());
 	}
 
 	public static long getCRC32checksum(final @NonNull String contents) {

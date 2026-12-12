@@ -35,7 +35,7 @@ public final class CmdDeleteClient {
 	public static final @NonNull String CROWDIN_PROJECT_URL_STRING = "https://crowdin.com/project/cmd-delete-mcmod";
 	public static final int CURRENT_MAPPINGS_FORMAT_VERSION = 5;
 	public static final int MINIMUM_MAPPINGS_FORMAT_VERSION = 5;
-	public static final int CURRENT_SHARECODE_FORMAT_VERSION = 1;
+	public static final int CURRENT_SHARECODE_FORMAT_VERSION = 2;
 	public static final int MINIMUM_SHARECODE_FORMAT_VERSION = 1;
 	public static final @NonNull Gson GSON = new GsonBuilder().create();
 	private static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(CmdDeleteClient.class);

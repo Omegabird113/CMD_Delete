@@ -38,17 +38,21 @@ public final class ShareCodeTest {
 
 	@Test
 	void allSharecodesGenerateAndDecodeTest() {
-		for (final String namespacedId : MappingsInfoCollectionUtils.getMappingsList()) {
-			if (namespacedId.equals("default"))
-				continue;
-			Assertions.assertDoesNotThrow(() -> {
-				final String s = IShareCode.getVersionInstance(CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION).encode(namespacedId);
-				if (s.equals("CDS:EV1::0"))
-					Assertions.fail("Blank sharecode generated for mappings: " + namespacedId);
-				final String d = IShareCode.decode(s);
-				Assertions.assertEquals(d, ShareCodeGenUtils.collapseWhitespace(namespacedId));
-				LOGGER.info("Sharecode of \"{}\" is \"{}\" decoded to \"{}\"", namespacedId, s, d);
-			});
+		for (int version = CmdDeleteClient.MINIMUM_SHARECODE_FORMAT_VERSION; version <= CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION; version++) {
+			final int shareCodeVersion = version;
+			final IShareCode shareCode = IShareCode.getVersionInstance(shareCodeVersion);
+			for (final String namespacedId : MappingsInfoCollectionUtils.getMappingsList()) {
+				if (namespacedId.equals("default"))
+					continue;
+				Assertions.assertDoesNotThrow(() -> {
+					final String s = shareCode.encode(namespacedId);
+					if (s.equals("CDS:EV" + shareCodeVersion + "::0"))
+						Assertions.fail("Blank sharecode generated for mappings: " + namespacedId);
+					final String d = IShareCode.decode(s);
+					Assertions.assertEquals(d, ShareCodeGenUtils.collapseWhitespace(namespacedId));
+					LOGGER.info("Sharecode of \"{}\" using version {} is \"{}\" decoded to \"{}\"", namespacedId, shareCodeVersion, s, d);
+				});
+			}
 		}
 	}
 }

@@ -25,6 +25,8 @@ import java.util.Locale;
 import java.util.Objects;
 
 public interface IShareCode {
+	int getVersion();
+
 	@NonNull String of(final @NonNull String contents) throws IOException;
 
 	@NonNull String encode(final @NonNull String namespacedId) throws IOException;
@@ -76,7 +78,9 @@ public interface IShareCode {
 	}
 
 	static @NonNull IShareCode getVersionInstance(final int version) {
-		if (version == 1)
+		if (version == 2)
+			return new ShareCodeVersionTwo();
+		else if (version == 1)
 			return new ShareCodeVersionOne();
 		else
 			throw new IllegalArgumentException("Unsupported share code version: " + version);

@@ -16,7 +16,6 @@
 
 package io.github.omegabird113.cmd_delete.config.data.sharecode;
 
-import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import java.io.ByteArrayInputStream;
@@ -26,10 +25,14 @@ import java.util.zip.GZIPInputStream;
 
 public final class ShareCodeVersionOne implements IShareCode {
 	@Override
+	public int getVersion() {
+		return 1;
+	}
+
+	@Override
 	public @NonNull String of(final @NonNull String contents) throws IOException {
-		return "CDS:"
-				+ "EV" + CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION + ":"
-				+ ShareCodeGenUtils.gzipAndBase58Encode(contents) + ":"
+		return "CDS:EV1:"
+				+ ShareCodeGenUtils.base58Encode(ShareCodeGenUtils.gzipEncode(contents)) + ":"
 				+ ShareCodeGenUtils.getCRC32checksum(contents);
 	}
 
