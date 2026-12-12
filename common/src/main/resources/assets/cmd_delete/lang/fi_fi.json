@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "Yksityiskohtaiset toimet dump:\n%s",
   "commands.cmd_delete.feature_flags_dump": "Ominaisuuden liput dump:\n%s",
   "commands.cmd_delete.keymap_dump": "KeyMap dump:\n%s",
-  "commands.cmd_delete.about": "CMD + Poista (modid:\"%s\") Omegabird113 v%s käyttäen kartoitusformaattia versiota %s (vähintään %s) ja jakokoodausversiota %s. Voit ilmoittaa ongelmista osoitteessa %s.",
+  "commands.cmd_delete.about": "CMD + Poista (modid:\"%s\") Omegabird113 v%s käyttäen kartoitusformaattia %s (vähintään %s) ja jakokoodausversiota %s (vähintään %s). Voit ilmoittaa ongelmista osoitteessa %s.",
   "commands.cmd_delete.mappings_info.default_display": "Oletuskartoitukset (selvitetty kohteeseen %s)",
   "commands.cmd_delete.mappings_info.default_description": "Vaikeasti koodattu oletuskäyttäytyminen asettaa kartoitukset järjestelmän käyttöjärjestelmälle valmiiksi sekoitettuihin kartoituksiin, kun asiakas on ladattu.",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s tekijä %s ja %s lisenssi.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Dokumentaation linkki:\n%s",
   "commands.cmd_delete.issues_link": "GitHub ongelmien linkki:\n%s",
   "commands.cmd_delete.share_code_of_text": "Jaa tekstin koodi:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Jaa koodia kartoituksista \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "Polku kohteeseen \"%s\" on:\n%s",
   "commands.cmd_delete.dump_platform": "Alustan polkumyynti:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "Määritykset \"builtin:%s\" eivät ole kelvollisia.",
   "commands.cmd_delete.custom_validation_fail": "The mappings \"custom:%s\" are not valid.",
   "commands.cmd_delete.builtin_validation_success": "Määritykset \"builtin:%s\" ovat voimassa.",
-  "commands.cmd_delete.custom_validation_success": "The mappings \"custom:%s\" are valid."
+  "commands.cmd_delete.custom_validation_success": "The mappings \"custom:%s\" are valid.",
+  "commands.cmd_delete.default_mappings_id": "Oletussidoksen tunnus on: \"builtin:%s\"."
 }

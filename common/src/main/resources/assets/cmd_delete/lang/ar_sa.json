@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "الإجراءات التفصيلية:\n%s",
   "commands.cmd_delete.feature_flags_dump": "إغراق أعلام الميزة:\n%s",
   "commands.cmd_delete.keymap_dump": "إغراق خريطة المفاتيح:\n%s",
-  "commands.cmd_delete.about": "CMD + حذف (معدل:\"%s\") من قبل Omegabird113 v%s باستخدام تنسيق التعيينات %s (الحد الأدنى من %s) والإصدار %sلترميز sharecode . يمكنك الإبلاغ عن المشكلات في %s.",
+  "commands.cmd_delete.about": "CMD + حذف (معدل:\"%s\") من قبل Omegabird113 v%s باستخدام تنسيق التعيينات %s (الحد الأدنى من %s) والإصدار %s (حد أدنى من %s). يمكنك الإبلاغ عن المشكلات في %s.",
   "commands.cmd_delete.mappings_info.default_display": "تعيينات افتراضية (محسومة إلى %s)",
   "commands.cmd_delete.mappings_info.default_description": "السلوك الافتراضي المقوى لتعيين تعيينات إلى تعيينات مجمعة مسبقاً لنظام التشغيل عندما يتم تحميل العميل.",
   "commands.cmd_delete.mappings_info.base": "%s (معرف: \"%s\") v%s بواسطة %s برخصة %s.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "رابط الوثائق:\n%s",
   "commands.cmd_delete.issues_link": "رابط مشاكل GitHub :\n%s",
   "commands.cmd_delete.share_code_of_text": "مشاركة كود النص:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "شارك رمز التعيين \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "المسار إلى \"%s\" هو:\n%s",
   "commands.cmd_delete.dump_platform": "منصة الإغراق:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "الخرائط \"المبنية:%s\" غير صالحة.",
   "commands.cmd_delete.custom_validation_fail": "الخرائط \"مخصصة:%s\" غير صالحة.",
   "commands.cmd_delete.builtin_validation_success": "الخرائط \"المبنية:%s\" صالحة.",
-  "commands.cmd_delete.custom_validation_success": "التعيينات \"مخصصة:%s\" صالحة."
+  "commands.cmd_delete.custom_validation_success": "التعيينات \"مخصصة:%s\" صالحة.",
+  "commands.cmd_delete.default_mappings_id": "معرف التعيينات الافتراضي هو: \"مبني:%s\"."
 }

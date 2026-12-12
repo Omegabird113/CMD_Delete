@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "Detaljerte handlinger dump:\n%s",
   "commands.cmd_delete.feature_flags_dump": "Funksjonsmappe dump:\n%s",
   "commands.cmd_delete.keymap_dump": "Nøkkelkart dump:\n%s",
-  "commands.cmd_delete.about": "CMD + Delete (endring:\"%s\") av Omegabird113 v%s med mappingsformat versjon %s (minimum %s) og delkodingsversjon %s. Du kan rapportere problemer på %s.",
+  "commands.cmd_delete.about": "CMD + Slett (endring:\"%s\") av Omegabird113 v%s med mappingsformat versjon %s (minimum %s) og delkodingsversjon %s (minimum %s). Du kan rapportere problemer på %s.",
   "commands.cmd_delete.mappings_info.default_display": "Standard tilordninger (Løst til %s)",
   "commands.cmd_delete.mappings_info.default_description": "Den maskinvkodede standardoppførselen som setter mappene til de forhåndspakkede mappene for systemet når klienten er lastet.",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s av %s med %s lisensen.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Lenke for dokumentasjon:\n%s",
   "commands.cmd_delete.issues_link": "GitHub Issues link:\n%s",
   "commands.cmd_delete.share_code_of_text": "Del kode med tekst:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Del kode for kartlegginger \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "Stien til \"%s\" er:\n%s",
   "commands.cmd_delete.dump_platform": "Plattform dump:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "Tildeling \"builtin:%s\" er IKKE gyldig.",
   "commands.cmd_delete.custom_validation_fail": "Tildeling \"tilpasset:%s\" er IKKE gyldig.",
   "commands.cmd_delete.builtin_validation_success": "Tildeling \"builtin:%s\" er gyldig.",
-  "commands.cmd_delete.custom_validation_success": "Tildeling \"tilpasset:%s\" er gyldig."
+  "commands.cmd_delete.custom_validation_success": "Tildeling \"tilpasset:%s\" er gyldig.",
+  "commands.cmd_delete.default_mappings_id": "Standard tildelings-ID er: \"builtin:%s\"."
 }

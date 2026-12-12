@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "Detailed actions dump:\n%s",
   "commands.cmd_delete.feature_flags_dump": "Feature flags dump:\n%s",
   "commands.cmd_delete.keymap_dump": "KeyMap dump:\n%s",
-  "commands.cmd_delete.about": "CMD + Delete (modid:\"%s\") by Omegabird113 v%s using mappings format version %s (minimum of %s) and sharecode encoding version %s. You can report issues at %s.",
+  "commands.cmd_delete.about": "CMD + Delete (modid:\"%s\") by Omegabird113 v%s using mappings format version %s (minimum of %s) and sharecode encoding version %s (minimum of %s). You can report issues at %s.",
   "commands.cmd_delete.mappings_info.default_display": "Default Mappings (Resolved to %s)",
   "commands.cmd_delete.mappings_info.default_description": "The hard-coded default behavior to set the mappings to the pre-bundled mappings for the OS of the system when the client is loaded.",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s by %s with the %s license.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Documentation link:\n%s",
   "commands.cmd_delete.issues_link": "GitHub Issues link:\n%s",
   "commands.cmd_delete.share_code_of_text": "Share code of text:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Share code of mappings \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "The path to \"%s\" is:\n%s",
   "commands.cmd_delete.dump_platform": "Platform dump:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "The mappings \"builtin:%s\" are NOT valid.",
   "commands.cmd_delete.custom_validation_fail": "The mappings \"custom:%s\" are NOT valid.",
   "commands.cmd_delete.builtin_validation_success": "The mappings \"builtin:%s\" are valid.",
-  "commands.cmd_delete.custom_validation_success": "The mappings \"custom:%s\" are valid."
+  "commands.cmd_delete.custom_validation_success": "The mappings \"custom:%s\" are valid.",
+  "commands.cmd_delete.default_mappings_id": "The default mappings id is: \"builtin:%s\"."
 }

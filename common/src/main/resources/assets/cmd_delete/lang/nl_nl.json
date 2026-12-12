@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "Gedetailleerde acties dump:\n%s",
   "commands.cmd_delete.feature_flags_dump": "Feature flags dump:\n%s",
   "commands.cmd_delete.keymap_dump": "KeyMap dump:\n%s",
-  "commands.cmd_delete.about": "CMD + Verwijderen (modid:\"%s\") door Omegabird113 v%s met behulp van mappings formaat versie %s (minimum van %s) en sharecode encoding versie %s. U kunt problemen melden op %s.",
+  "commands.cmd_delete.about": "CMD + Delete (modid:\"%s\") door Omegabird113 v%s met behulp van mappings formaat versie %s (minimum van %s) en sharecode encoding versie %s (minimum van %s). U kunt problemen melden bij %s.",
   "commands.cmd_delete.mappings_info.default_display": "Standaard toewijzingen (opgelost naar %s)",
   "commands.cmd_delete.mappings_info.default_description": "Het hard gecodeerde standaardgedrag om de mappings in te stellen op de pre-bundled mappings voor het OS van het systeem wanneer de client wordt geladen.",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s door %s met de %s licentie.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Koppeling van documentatie:\n%s",
   "commands.cmd_delete.issues_link": "GitHub probleem link:\n%s",
   "commands.cmd_delete.share_code_of_text": "Deel tekstcode:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Deel code van mappings \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "Het pad naar \"%s\" is:\n%s",
   "commands.cmd_delete.dump_platform": "Platform dump:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "De toewijzingen \"builtin:%s\" zijn NIET geldig.",
   "commands.cmd_delete.custom_validation_fail": "De mappings \"custom:%s\" zijn NIET geldig.",
   "commands.cmd_delete.builtin_validation_success": "De toewijzingen \"builtin:%s\" zijn geldig.",
-  "commands.cmd_delete.custom_validation_success": "De mappings \"custom:%s\" zijn geldig."
+  "commands.cmd_delete.custom_validation_success": "De mappings \"custom:%s\" zijn geldig.",
+  "commands.cmd_delete.default_mappings_id": "De standaard toewijzingen ID is: \"builtin:%s\"."
 }

@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "詳細アクションダンプ:\n%s",
   "commands.cmd_delete.feature_flags_dump": "機能フラグダンプ:\n%s",
   "commands.cmd_delete.keymap_dump": "キーマップダンプ:\n%s",
-  "commands.cmd_delete.about": "CMD + Delete (modid:\"%s\") by Omegabird113 v%s using mappings format version %s (minimum of %s) and sharecode encoding version %s. You can report issues at %s.",
+  "commands.cmd_delete.about": "CMD + Delete (modid:\"%s\") by Omegabird113 v%s using mappings format version %s (minimum of %s) and sharecode encoding version %s (minimum of %s). You can report issues at %s.",
   "commands.cmd_delete.mappings_info.default_display": "デフォルトのマッピング（ %sに解決）",
   "commands.cmd_delete.mappings_info.default_description": "クライアントがロードされたときにシステムの OS の事前にバンドルされたマッピングにマッピングを設定するためのハードコードされたデフォルトの動作。",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s by %s with the %s license",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "ドキュメントリンク:\n%s",
   "commands.cmd_delete.issues_link": "GitHub Issuesリンク:\n%s",
   "commands.cmd_delete.share_code_of_text": "テキストの共有コード：\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "マッピングのコード「%s」を共有：\n%s",
   "commands.cmd_delete.path_to_mappings": "\"%s\" へのパスは:\n%s",
   "commands.cmd_delete.dump_platform": "プラットフォームダンプ:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "マッピング\"builtin:%s\"は無効です。",
   "commands.cmd_delete.custom_validation_fail": "マッピング\"custom:%s\"は無効です。",
   "commands.cmd_delete.builtin_validation_success": "マッピング\"builtin:%s\"は有効です。",
-  "commands.cmd_delete.custom_validation_success": "マッピング\"custom:%s\"は有効です。"
+  "commands.cmd_delete.custom_validation_success": "マッピング\"custom:%s\"は有効です。",
+  "commands.cmd_delete.default_mappings_id": "デフォルトのマッピングIDは: \"builtin:%s\"."
 }

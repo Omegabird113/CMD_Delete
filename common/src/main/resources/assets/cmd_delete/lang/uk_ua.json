@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "Detailed actions dump:\n%s",
   "commands.cmd_delete.feature_flags_dump": "Feature flags dump:\n%s",
   "commands.cmd_delete.keymap_dump": "KeyMap dump:\n%s",
-  "commands.cmd_delete.about": "CMD + Delete (модифікувати:\"%s\") by Omegabird113 v%s використовує формат зіставлення версії %s (мінімум від %s) і версію кодування комікодів %s. Ви можете повідомити про помилки в %s.",
+  "commands.cmd_delete.about": "CMD + Delete (modid:\"%s\") by Omegabird113 v%s using mappings format version %s (minimum of %s) and sharecode encoding version %s (minimum of %s). You can report issues at %s.",
   "commands.cmd_delete.mappings_info.default_display": "Default Mappings (Resolved to %s)",
   "commands.cmd_delete.mappings_info.default_description": "Жорстко закодована поведінка за замовчуванням для завантаження карти в попередньо пакетовані зіставлення ОС системи при завантаженні клієнта.",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s by %s with the %s license.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Documentation link:\n%s",
   "commands.cmd_delete.issues_link": "GitHub Issues link:\n%s",
   "commands.cmd_delete.share_code_of_text": "Поділіться кодом тексту:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Поділитися кодом зіставлення \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "The path to \"%s\" is:\n%s",
   "commands.cmd_delete.dump_platform": "Platform dump:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "Зіставлення \"вбудовано:%s\" НЕ дійсне.",
   "commands.cmd_delete.custom_validation_fail": "Зіставлення \"custome:%s\" НЕ дійсне.",
   "commands.cmd_delete.builtin_validation_success": "Зіставлення \"builtin:%s\" дійсні.",
-  "commands.cmd_delete.custom_validation_success": "Зіставлення \"custom:%s\" дійсні."
+  "commands.cmd_delete.custom_validation_success": "Зіставлення \"custom:%s\" дійсні.",
+  "commands.cmd_delete.default_mappings_id": "Ідентифікатор зіставлень за замовчуванням: \"builtin:%s\"."
 }
