@@ -45,4 +45,56 @@ public final class JsonParsingUtilsTests {
 
 		Assertions.assertThrows(JsonParseException.class, () -> JsonParsingUtils.requireFilenameSafeString(json, "id"));
 	}
+
+	@Test
+	void requireFileSafeStringRejectsNulCharacters() {
+		final JsonObject json = new JsonObject();
+		json.addProperty("id", "sample\u0000mapping");
+
+		Assertions.assertThrows(JsonParseException.class, () -> JsonParsingUtils.requireFilenameSafeString(json, "id"));
+	}
+
+	@Test
+	void requiredValuesRejectMissingAndIncorrectTypes() {
+		final JsonObject json = new JsonObject();
+		json.addProperty("value", "text");
+
+		Assertions.assertAll(
+				() -> Assertions.assertThrows(JsonParseException.class, () -> JsonParsingUtils.requireString(new JsonObject(), "value")),
+				() -> Assertions.assertThrows(JsonParseException.class, () -> JsonParsingUtils.requireObject(json, "value")),
+				() -> Assertions.assertThrows(JsonParseException.class, () -> JsonParsingUtils.requireArray(json, "value")),
+				() -> Assertions.assertThrows(JsonParseException.class, () -> JsonParsingUtils.requireInt(json, "value", false)),
+				() -> Assertions.assertThrows(JsonParseException.class, () -> JsonParsingUtils.getNullableBoolean(json, "value"))
+		);
+	}
+
+	@Test
+	void optionalValuesUseDefaultsAndTrimStrings() {
+		final JsonObject json = new JsonObject();
+		json.addProperty("text", "  value  ");
+		json.addProperty("blank", "   ");
+		json.addProperty("enabled", true);
+
+		Assertions.assertAll(
+				() -> Assertions.assertEquals("value", JsonParsingUtils.getStringElse(json, "text", "fallback")),
+				() -> Assertions.assertEquals("fallback", JsonParsingUtils.getStringElse(json, "blank", "fallback")),
+				() -> Assertions.assertEquals("fallback", JsonParsingUtils.getStringElse(json, "missing", "fallback")),
+				() -> Assertions.assertTrue(JsonParsingUtils.getOptionalBoolean(json, "enabled")),
+				() -> Assertions.assertFalse(JsonParsingUtils.getOptionalBoolean(json, "missing")),
+				() -> Assertions.assertTrue(JsonParsingUtils.getOptionalBoolean(json, "missing", true))
+		);
+	}
+
+	@Test
+	void integerParsingHonorsStrictLiterals() {
+		final JsonObject json = new JsonObject();
+		json.addProperty("value", 42);
+		Assertions.assertAll(
+				() -> Assertions.assertEquals(42, JsonParsingUtils.requireInt(json, "value", true)),
+				() -> Assertions.assertEquals(42, JsonParsingUtils.requireInt(json, "value", false))
+		);
+
+		json.addProperty("value", "042");
+		Assertions.assertThrows(JsonParseException.class, () -> JsonParsingUtils.requireInt(json, "value", true));
+	}
 }

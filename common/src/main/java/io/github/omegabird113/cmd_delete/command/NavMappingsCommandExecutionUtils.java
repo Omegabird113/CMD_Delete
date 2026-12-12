@@ -23,10 +23,11 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.omegabird113.cmd_delete.CmdDeleteClient;
+import io.github.omegabird113.cmd_delete.VersionConstants;
 import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
+import io.github.omegabird113.cmd_delete.config.data.sharecode.IShareCode;
 import io.github.omegabird113.cmd_delete.config.fileio.JsonParsingUtils;
 import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
-import io.github.omegabird113.cmd_delete.config.fileio.ShareCode;
 import io.github.omegabird113.cmd_delete.mappings.MappingsType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -53,7 +54,7 @@ final class NavMappingsCommandExecutionUtils {
 		final String namespacedId = MappingsIdResolutionUtils.resolveNamespacedId(MappingsType.fromIfCustom(custom), idStr);
 		final String shareCode;
 		try {
-			shareCode = ShareCode.encode(namespacedId);
+			shareCode = IShareCode.getVersionInstance(VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION).encodeMappings(namespacedId);
 		} catch (IOException e) {
 			LOGGER.error("Failed to generate share code.", e);
 			throw CommandCreationUtils.INVALID_SHARE_CODE.create(idStr);
@@ -80,12 +81,12 @@ final class NavMappingsCommandExecutionUtils {
 		try {
 			Files.createDirectories(newPath.getParent());
 			if (custom) {
-				final URL oldResource = PathConstants.getResourceTo(MappingsType.CUSTOM, idStr);
+				final URL oldResource = PathConstants.getResource(MappingsType.CUSTOM, idStr);
 				try (final InputStream resourceStream = oldResource.openStream()) {
 					Files.copy(resourceStream, newPath, StandardCopyOption.REPLACE_EXISTING);
 				}
 			} else {
-				final URL resource = PathConstants.getResourceTo(MappingsType.BUILTIN, idStr);
+				final URL resource = PathConstants.getResource(MappingsType.BUILTIN, idStr);
 				try (final InputStream resourceStream = resource.openStream()) {
 					Files.copy(resourceStream, newPath, StandardCopyOption.REPLACE_EXISTING);
 				}
@@ -103,7 +104,7 @@ final class NavMappingsCommandExecutionUtils {
 
 	static void importShareCode(final @NonNull CommandContext<@NonNull SharedSuggestionProvider> context, final @NonNull String shareCode) throws CommandSyntaxException {
 		try {
-			final String decoded = ShareCode.decode(shareCode.trim());
+			final String decoded = IShareCode.decode(shareCode.trim());
 
 			final JsonObject jsonObject = CmdDeleteClient.GSON.fromJson(decoded, JsonObject.class);
 			final JsonObject meta = JsonParsingUtils.requireObject(jsonObject, "meta");

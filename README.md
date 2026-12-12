@@ -99,7 +99,7 @@ CMD + Delete also now provides these other builtin mappings:
 > The description of macOS Chat Fixes claims that it supports signs, but after conducting a source code review, I
 determined that it did not have a mixin to actually support signs. Also, I got the idea of native OS-style word boundary
 detection from macOS Chat Fixes, though I did not reuse any code. The macOS fixes section was the result of a review of
-the decompiled JVM bytecode of the latest release JAR file. The Better Selection section was based off a review of its 
+the decompiled JVM bytecode of the latest release JAR file. The Better Selection section was based off a review of its
 public source code. Note that all claims were made as of November 23rd, 2026.
 
 ## Licensing

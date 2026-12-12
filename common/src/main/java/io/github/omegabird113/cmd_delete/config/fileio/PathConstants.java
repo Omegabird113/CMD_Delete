@@ -30,15 +30,15 @@ import java.nio.file.Path;
 public final class PathConstants {
 	private static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(PathConstants.class);
 
-	private static @Nullable ResourceResolver resourceResolver;
-	private static @Nullable Path activeMappingsFilePath;
-	private static @Nullable Path mappingsJSONPath;
-	private static boolean initialized = false;
+	private static volatile @Nullable ResourceResolver resourceResolver;
+	private static volatile @Nullable Path activeMappingsFilePath;
+	private static volatile @Nullable Path mappingsJSONPath;
+	private static volatile boolean initialized = false;
 
 	private PathConstants() {
 	}
 
-	public static void init(final @NonNull Path gamePath, final @NonNull ResourceResolver resourceResolver) {
+	public static synchronized void init(final @NonNull Path gamePath, final @NonNull ResourceResolver resourceResolver) {
 		if (initialized)
 			throw new IllegalStateException("PathConstants info has already been initialized");
 
@@ -53,27 +53,30 @@ public final class PathConstants {
 	}
 
 	public static @NonNull Path getActiveMappingsFilePath() {
-		if (activeMappingsFilePath == null)
+		final Path current = activeMappingsFilePath;
+		if (current == null)
 			throw new IllegalStateException("Active mappings file path has not been set");
-		return activeMappingsFilePath;
+		return current;
 	}
 
 	public static @NonNull Path getMappingsJSONPath() {
-		if (mappingsJSONPath == null)
+		final Path current = mappingsJSONPath;
+		if (current == null)
 			throw new IllegalStateException("Mappings JSON path has not been set");
-		return mappingsJSONPath;
+		return current;
 	}
 
-	public static @NonNull URL getResourceTo(final @NonNull MappingsType mappingsType, final @NonNull String id) throws IOException {
+	public static @NonNull URL getResource(final @NonNull MappingsType mappingsType, final @NonNull String id) throws IOException {
 		if (mappingsType == MappingsType.CUSTOM)
 			return getMappingsJSONPath().resolve(id + ".json").toUri().toURL();
-		if (resourceResolver == null)
+		final ResourceResolver currentResolver = resourceResolver;
+		if (currentResolver == null)
 			throw new IllegalStateException("Resource resolver has not been set");
-		return resourceResolver.resolve("mappings/" + id + ".json");
+		return currentResolver.resolve("mappings/" + id + ".json");
 	}
 
-	public static @NonNull URL getResourceTo(final @NonNull String namespacedId) throws IOException {
-		return getResourceTo(
+	public static @NonNull URL getResource(final @NonNull String namespacedId) throws IOException {
+		return getResource(
 				MappingsIdResolutionUtils.resolveType(namespacedId),
 				MappingsIdResolutionUtils.removeNamespaceFromId(namespacedId)
 		);
