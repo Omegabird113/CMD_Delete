@@ -333,7 +333,7 @@ public final class NavMappingsCommand {
 		final String text = StringArgumentType.getString(context, "text");
 		final int version = IntegerArgumentType.getInteger(context, "version");
 		try {
-			final String shareCode = IShareCode.getVersionInstance(version).encode(text);
+			final String shareCode = IShareCode.getVersionInstance(version).of(text);
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.share_code_of_text", shareCode));
 			Minecraft.getInstance().keyboardHandler.setClipboard(shareCode);
 		} catch (IOException e) {
