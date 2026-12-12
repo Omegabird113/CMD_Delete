@@ -158,7 +158,6 @@ public final class NavMappingsCommand {
 						.then(literal("default")
 								.executes(NavMappingsCommand::validateDefault)
 						)
-
 				)
 		);
 	}
