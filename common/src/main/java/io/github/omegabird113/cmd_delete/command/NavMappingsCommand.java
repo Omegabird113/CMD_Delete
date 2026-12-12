@@ -17,6 +17,7 @@
 package io.github.omegabird113.cmd_delete.command;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -85,7 +86,11 @@ public final class NavMappingsCommand {
 						.then(literal("sendCrowdinLink").executes(NavMappingsCommand::sendCrowdinLink))
 						.then(literal("sendDocsLink").executes(NavMappingsCommand::sendDocsLink))
 						.then(literal("sendIssuesLink").executes(NavMappingsCommand::sendIssuesLink))
-						.then(literal("generateShareCodeOfText").then(argument("text", StringArgumentType.greedyString()).executes(NavMappingsCommand::generateShareCodeOfText)))
+						.then(literal("generateShareCodeOfText").then(
+								argument("version", IntegerArgumentType.integer(CmdDeleteClient.MINIMUM_SHARECODE_FORMAT_VERSION, CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION)).then(
+										argument("text", StringArgumentType.greedyString()).executes(NavMappingsCommand::generateShareCodeOfText)
+								)
+						))
 						.then(literal("dumpPathToMappings").then(argument("namespacedId", StringArgumentType.greedyString()).executes(NavMappingsCommand::dumpPathToMappings)))
 						.then(literal("dumpPlatform").executes(NavMappingsCommand::dumpPlatform))
 				)
@@ -326,8 +331,9 @@ public final class NavMappingsCommand {
 
 	private static int generateShareCodeOfText(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String text = StringArgumentType.getString(context, "text");
+		final int version = IntegerArgumentType.getInteger(context, "version");
 		try {
-			final String shareCode = IShareCode.getVersionInstance(CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION).encode(text);
+			final String shareCode = IShareCode.getVersionInstance(version).encode(text);
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.share_code_of_text", shareCode));
 			Minecraft.getInstance().keyboardHandler.setClipboard(shareCode);
 		} catch (IOException e) {
