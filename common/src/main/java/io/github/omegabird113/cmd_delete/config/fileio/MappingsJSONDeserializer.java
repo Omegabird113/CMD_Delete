@@ -52,7 +52,7 @@ public final class MappingsJSONDeserializer {
 		LOGGER.warn(message);
 	}
 
-	public static void validateMappingsString(@NonNull String mappingsStr) {
+	public static void validateMappingsFromContents(@NonNull String mappingsStr) {
 		final JsonElement json = JsonParser.parseString(mappingsStr);
 		if (!json.isJsonObject())
 			throw new JsonParseException("Expected a JSON object at root");
@@ -173,7 +173,7 @@ public final class MappingsJSONDeserializer {
 	}
 
 	@Contract(pure = true)
-	private static @NonNull String replacePlaceholderWithIfBuiltin(final @NonNull String input, final @NonNull String replaceWith, final boolean custom) {
+	private static @NonNull String handlePlaceholders(final @NonNull String input, final @NonNull String replaceWith, final boolean custom) {
 		if (custom || !input.equals("$$cmd_delete$$"))
 			return input;
 		return replaceWith;
@@ -182,11 +182,11 @@ public final class MappingsJSONDeserializer {
 	@Contract("_, _ -> new")
 	private static @NonNull MetadataContainer parseMeta(final @NonNull JsonObject meta, final boolean custom) {
 		final String name = getStringElse(meta, "name", "Unnamed Custom Mappings");
-		final String author = replacePlaceholderWithIfBuiltin(
+		final String author = handlePlaceholders(
 				getStringElse(meta, "author", "unknown"),
 				"Omegabird113", custom);
 		final String description = getStringElse(meta, "description", "No description provided");
-		final String version = replacePlaceholderWithIfBuiltin(
+		final String version = handlePlaceholders(
 				getStringElse(meta, "version", "unknown"),
 				CmdDeleteClient.getPlatform().getModVersion(), custom);
 		final String id = requireFilenameSafeString(meta, "id");
@@ -240,9 +240,9 @@ public final class MappingsJSONDeserializer {
 		return systems;
 	}
 
-	private record MetadataContainer(@NonNull String name, @NonNull String author, @NonNull String version,
-									 @NonNull String description, @NonNull String id,
-									 @NonNull Set<@NonNull Os> systems,
-									 @NonNull String credits, @NonNull String license) {
+	public record MetadataContainer(@NonNull String name, @NonNull String author, @NonNull String version,
+									@NonNull String description, @NonNull String id,
+									@NonNull Set<@NonNull Os> systems,
+									@NonNull String credits, @NonNull String license) {
 	}
 }

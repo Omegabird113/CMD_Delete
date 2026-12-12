@@ -16,11 +16,11 @@
 
 package io.github.omegabird113.cmd_delete.mixin;
 
-import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import io.github.omegabird113.cmd_delete.actions.NavAction;
 import io.github.omegabird113.cmd_delete.actions.NavActionOffset;
 import io.github.omegabird113.cmd_delete.mappings.NavMappingsManager;
 import io.github.omegabird113.cmd_delete.utils.CrashUtils;
+import io.github.omegabird113.cmd_delete.utils.JvmArgumentManager;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import io.github.omegabird113.cmd_delete.utils.WordBoundaryUtils;
 import net.minecraft.client.Minecraft;
@@ -81,7 +81,7 @@ public abstract class MultilineTextFieldMixin {
 
 	@Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
 	private void cmd_delete$overrideMultilineNavigation(int keyCode, CallbackInfoReturnable<Boolean> cir) {
-		final NavAction action = CrashUtils.crashMinecraftOnFailure(() -> NavMappingsManager.getCurrentMappings().getAction(keyCode, Minecraft.getInstance().getWindow()));
+		final NavAction action = CrashUtils.crashMinecraftOnException(() -> NavMappingsManager.getCurrentMappings().getAction(keyCode, Minecraft.getInstance().getWindow()));
 		int direction = action != null ? action.offset().value() : NavActionOffset.INVALID.value();
 
 		if (action == null)
@@ -182,7 +182,7 @@ public abstract class MultilineTextFieldMixin {
 				this.selectCursor = 0;
 			}
 			case NONE -> {
-				if (Boolean.FALSE.equals(NavMappingsManager.getCurrentFeatureFlags().overrideVanillaNavigation()) || CmdDeleteClient.FORCE_PREVENT_OVERRIDE_MODE || keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER)
+				if (Boolean.FALSE.equals(NavMappingsManager.getCurrentFeatureFlags().overrideVanillaNavigation()) || JvmArgumentManager.FORCE_PREVENT_OVERRIDE_MODE || keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER)
 					return;
 			}
 		}

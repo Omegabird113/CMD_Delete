@@ -165,6 +165,7 @@ tasks.shadowJar {
         into("licenses/")
     }
     from("${rootDir}/changelog.md")
+    from("${rootDir}/README.md")
     archiveClassifier.set('dev-shadow')
 }
 
@@ -180,6 +181,11 @@ tasks.jar {
     from("${rootDir}/NOTICE") {
         rename { "NOTICE.txt" }
     }
+    from("${rootDir}/licenses/") {
+        into("licenses/")
+    }
+    from("${rootDir}/changelog.md")
+    from("${rootDir}/README.md")
 }
 
 tasks.build {

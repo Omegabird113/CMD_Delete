@@ -20,7 +20,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
-import io.github.omegabird113.cmd_delete.CmdDeleteClient;
+import io.github.omegabird113.cmd_delete.VersionConstants;
 import io.github.omegabird113.cmd_delete.config.data.KeyNameRegistry;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
@@ -155,12 +155,12 @@ public final class JsonParsingUtils {
 
 	public static int requireFv(final @NonNull JsonObject parent) {
 		final int fv = requireInt(parent, "fv", true); // we don't know fv/strict so always use it
-		if (fv < CmdDeleteClient.MINIMUM_MAPPINGS_FORMAT_VERSION || fv > CmdDeleteClient.CURRENT_MAPPINGS_FORMAT_VERSION)
-			throw new JsonParseException("Invalid format version number: " + fv + ". The current format version is: " + CmdDeleteClient.CURRENT_MAPPINGS_FORMAT_VERSION);
+		if (fv < VersionConstants.MINIMUM_MAPPINGS_FORMAT_VERSION || fv > VersionConstants.CURRENT_MAPPINGS_FORMAT_VERSION)
+			throw new JsonParseException("Invalid format version number: " + fv + ". The current format version is: " + VersionConstants.CURRENT_MAPPINGS_FORMAT_VERSION);
 		//noinspection ConstantValue
-		if (fv != CmdDeleteClient.CURRENT_MAPPINGS_FORMAT_VERSION)
+		if (fv != VersionConstants.CURRENT_MAPPINGS_FORMAT_VERSION)
 			MappingsJSONDeserializer.logWarn(
-					"Old mappings version (" + fv + ") used by custom mappings. Please update to version " + CmdDeleteClient.CURRENT_MAPPINGS_FORMAT_VERSION,
+					"Old mappings version (" + fv + ") used by custom mappings. Please update to version " + VersionConstants.CURRENT_MAPPINGS_FORMAT_VERSION,
 					false
 			);
 		return fv;

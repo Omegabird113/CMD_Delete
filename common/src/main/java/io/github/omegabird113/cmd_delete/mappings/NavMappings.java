@@ -18,10 +18,10 @@ package io.github.omegabird113.cmd_delete.mappings;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
-import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import io.github.omegabird113.cmd_delete.actions.NavAction;
 import io.github.omegabird113.cmd_delete.config.data.KeyCombo;
 import io.github.omegabird113.cmd_delete.config.data.MappingsRegistry;
+import io.github.omegabird113.cmd_delete.utils.JvmArgumentManager;
 import io.github.omegabird113.cmd_delete.utils.Os;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
@@ -37,7 +37,7 @@ public record NavMappings(@NonNull MappingsRegistry registry) {
 		final NavAction action = registry.get(keyCombo);
 		if (action == null)
 			return NONE;
-		if (action.overrideMode() && (Boolean.FALSE.equals(registry.featureFlags().overrideVanillaNavigation()) || CmdDeleteClient.FORCE_PREVENT_OVERRIDE_MODE))
+		if (action.overrideMode() && (Boolean.FALSE.equals(registry.featureFlags().overrideVanillaNavigation()) || JvmArgumentManager.FORCE_PREVENT_OVERRIDE_MODE))
 			return NONE;
 		return action;
 	}
