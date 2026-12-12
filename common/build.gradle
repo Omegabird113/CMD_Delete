@@ -87,4 +87,5 @@ tasks.shadowJar {
         into("licenses/")
     }
     from("${rootDir}/changelog.md")
+    from("${rootDir}/README.md")
 }

@@ -43,7 +43,7 @@ public final class MappingsJSONManager {
 	}
 
 	public static @NonNull MappingsRegistry loadFromDir(final @NonNull String id, final boolean custom) throws IOException {
-		final URL resource = PathConstants.getResourceTo(MappingsType.fromIfCustom(custom), id);
+		final URL resource = PathConstants.getResource(MappingsType.fromIfCustom(custom), id);
 		final InputStream stream = resource.openStream();
 
 		try (final java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8))) {

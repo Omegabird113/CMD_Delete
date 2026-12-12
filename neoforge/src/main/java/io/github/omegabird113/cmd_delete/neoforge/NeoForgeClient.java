@@ -24,14 +24,16 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = CmdDeleteClient.MODID, dist = Dist.CLIENT)
 public final class NeoForgeClient {
-	private static volatile boolean started;
+	private static boolean started;
 
 	public NeoForgeClient() {
-		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, _ -> {
-			if (!started) {
-				started = true;
-				CmdDeleteClient.start(new NeoForgePlatform());
-			}
-		});
+		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, _ -> startIfNeeded());
+	}
+
+	private static synchronized void startIfNeeded() {
+		if (started)
+			return;
+		started = true;
+		CmdDeleteClient.start(new NeoForgePlatform());
 	}
 }
