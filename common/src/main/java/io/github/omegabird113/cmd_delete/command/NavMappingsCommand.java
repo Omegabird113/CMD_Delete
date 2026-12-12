@@ -79,6 +79,7 @@ public final class NavMappingsCommand {
 				.then(literal("debug")
 						.then(literal("aboutCmdDelete").executes(NavMappingsCommand::printCmdDeleteAbout))
 						.then(literal("dumpActions").executes(NavMappingsCommand::dumpActions))
+						.then(literal("dumpDefaultMappingsId").executes(NavMappingsCommand::dumpDefaultMappingsId))
 						.then(literal("dumpDetailedActions").executes(NavMappingsCommand::dumpDetailedActions))
 						.then(literal("dumpFeatureFlags").executes(NavMappingsCommand::dumpFeatureFlags))
 						.then(literal("dumpRegistry").executes(NavMappingsCommand::dumpRegistry))
@@ -406,6 +407,12 @@ public final class NavMappingsCommand {
 			throw CUSTOM_MAPPINGS_VALIDATION_FAILED.create(id);
 		}
 		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.custom_validation_success", id));
+		return 1;
+	}
+
+	private static int dumpDefaultMappingsId(final @NonNull CommandContext<@NonNull SuggestionContext> context) {
+		final String id = ActiveMappingsManager.resolveDefaultMappingsId();
+		CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.default_mappings_id", id));
 		return 1;
 	}
 }

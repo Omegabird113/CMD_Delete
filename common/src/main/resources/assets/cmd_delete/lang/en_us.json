@@ -37,5 +37,6 @@
   "commands.cmd_delete.builtin_validation_fail": "The mappings \"builtin:%s\" are NOT valid.",
   "commands.cmd_delete.custom_validation_fail": "The mappings \"custom:%s\" are NOT valid.",
   "commands.cmd_delete.builtin_validation_success": "The mappings \"builtin:%s\" are valid.",
-  "commands.cmd_delete.custom_validation_success": "The mappings \"custom:%s\" are valid."
+  "commands.cmd_delete.custom_validation_success": "The mappings \"custom:%s\" are valid.",
+  "commands.cmd_delete.default_mappings_id": "The default mappings id is: \"builtin:%s\"."
 }
