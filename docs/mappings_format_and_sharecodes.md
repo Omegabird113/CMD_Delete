@@ -257,16 +257,30 @@ not needed and builtin mappings should themselves be a complete source of truth.
 
 ## Sharecode Syntax
 
-Sharecodes follow the format of `CDS:EV1:<base58(gzip(JSON))>:<crc32(JSON)>`. The segments are as follows:
+### Encoding Format v2
+
+Sharecodes follow the format of `CDS:EV2:<base64urlNoPadding(gzip(JSON))>:<hex(sha3-224(JSON))>`. The segments are as follows:
 
 | Segment (in order) | Description                                                                                                                                                                                                                        |
 |:-------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `CDS`              | The prefix for a `CMD + Delete share`.                                                                                                                                                                                             |
-| `EV1`              | The version of the sharecode encoding format (currently `1`). This represents how the sharecodes are encoded, and is different than the `FV` (Format Version) of the mappings JSON files which represents the JSON schema version. |
-| the payload        | The `Base58` encoded (Using the Apache Commons Codec implementation which uses the Bitcoin Base58 alphabet) `gzip` compressed payload of the mappings JSON after being re-serialized without whitespace/pretty-printing by GSON.   |
-| the checksum       | The `CRC32` checksum, in an unsigned decimal number format, of the uncompressed mappings JSON as UTF-8 bytes after being re-serialized without whitespace/pretty-printing by GSON.                                                 |
+| `CDS`              | The prefix for a `CMD + Delete Sharecode`.                                                                                                                                                                                         |
+| `EV1`              | The version of the sharecode encoding format (currently `2`). This represents how the sharecodes are encoded, and is different than the `FV` (Format Version) of the mappings JSON files which represents the JSON schema version. |
+| the payload        | The `Base64url` encoded (Using the `java.util.Base64` implementation with url encoder and no padding) `gzip` compressed payload of the mappings JSON after being re-serialized without whitespace/pretty-printing by GSON.         |
+| the checksum       | The `SHA3-224` checksum, in an uppercase hexadecimal format, of the uncompressed mappings JSON as UTF-8 bytes after being re-serialized without whitespace/pretty-printing by GSON.                                                |
+
+### Encoding Format v1
+
+Sharecodes used to follow the format of `CDS:EV1:<base58(gzip(JSON))>:<decimal(crc32(JSON))>`. This format is still 
+supported for decoding. The segments are as follows:
+
+| Segment (in order) | Description                                                                                                                                                                                                                      |
+|:-------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `CDS`              | The prefix for a `CMD + Delete Sharecode`.                                                                                                                                                                                       |
+| `EV1`              | The version of the sharecode encoding format (`1` in this). This represents how the sharecodes are encoded, and is different than the `FV` (Format Version) of the mappings JSON files which represents the JSON schema version. |
+| the payload        | The `Base58` encoded (Using the Apache Commons Codec implementation which uses the Bitcoin Base58 alphabet) `gzip` compressed payload of the mappings JSON after being re-serialized without whitespace/pretty-printing by GSON. |
+| the checksum       | The `CRC32` checksum, in an unsigned decimal number format, of the uncompressed mappings JSON as UTF-8 bytes after being re-serialized without whitespace/pretty-printing by GSON.                                               |
 
 ### Example
 
 `builtin:mac` sharecode:
-`CDS:EV1:3UGK1GyFWsodDsztQa3ykFDDL2yT8xgaAPjLxohNtxVCcGCeVV6nanhjz1uU1SzyXMcZ1qNEdMzZ7ZYFtYwGqPe27FeUWXbuHHQGibgZHqkpa9EzihPnaKr6atWPW1TkpspyYZdsW2HMWrSwRd6dVpB5RTb2uAKDgyL5w4f6ncZRwGvwnpHAr4k6BdXZiZrAvF6DqrmLeQ1d2Q2CnfpkU1BVmJNFyarC63wYYoAMRSkxh3z3pxMacamDdcbzdLfDVyoTN7iS3JYxHXYPjJAvsYZgYh4LK9v6ejzUNdWRnS8R4kfUA5vZJJuANKUvWKjRyP1jJ4rSoemLZA1qN9cSXNtYHJRxR9zMf2AbH4VcrGAgAHjavM9CGKDSC1PHWGLyVSzwtLBKjeovTcKqGJgNCNPxjmgGTbWqxdX1bEcWy3m6ErLwf1oVsD4JeXNVR84QM9MHtrVHzNE5AABvCusmjyY1b6b1c8aDLSFqE2vGDMffnVya4yR6bigcj7kPhJfUr8p7n4HRZqWgfs8n1xJq7AGBFcYzP4znbaUU8yktpmZzfWZjG3RrghVawa9131nZ5MaM1TCikLNsZqHhKqyRwvuDJeD6UXbnUrjkPxYcMNSg8HtRF9ZUpnhuQe9Yk2auXUw1mEDbMZTfSxoBM5iNkxBppDzXddQmnh13vXDn2CuXUBR2wexQrJdtWpcPxmuad6RZh57ru6oqMce5BbhELtzQe8hy2mcXB29JaXeGVcwQLUAz3DoZ7fLpidsPT9583LTomFwyBoLvcHNZnbA1xeXbD7HHhcQAiWJSxo:4099694340`
+`CDS:EV2:H4sIAAAAAAAA_62WUW_aMBDHv0pk8TZA1bS98JYm2VopEJSkZdVURcY5wGriRLbDhhDffQ7QyIyEhpI3Yv_v5_-dj5O3aLFGo-99JCSnRKKR5AX0UQoSo9EWMZwCGqExJkaK85yypUB9hAu5yrha7_VIGkcxJCCh11M7MQjCaS5pxtT2lMNgXrA4gbgKNxYZVx_EC4ZKvwYuDtozVEIJMFGebuaYrGDwdXhneL5hWYP7l8G34Z3SEA4xlaLUsI1BMqaSmBcy48KQmWGNbeOLYe-R5WE0VkJ1tPopNkJCqgJ_7xdedyopUroWZdYT8zkKnV9hFISmHyrRFr3BRgUXeRlb5MCtLE0xi9_rhRPpHbNe4ESoFbGiC3n82r32UeC4XTHL7RJZ2XQmtgaMsz_sdpu3M3Wb7uPEiVznh554Akp1i8-uoGdG_cefDzqU0-WqA6udYHWzM8-3WxXgiNCgh1PqrHYFPTPaLv2rrXaCfTdrN7TVHJM3ocYQtLyuE9b_Dg9D7kpS3bU0u6pP94TV0lUzqRoVT9PL4-wcUd_SFdD2ZpOPhk9bqPfsR2ULWg-m_8m2bvhfn5A_24UX2GU5OnOtl6MCd2NaR9sNnq_p1AslsZuct27eD-6yk36up3bR1Cdky5u-aEBSO1Aq8ZNerr8XtVMzCB1Nvb6oVt3kWGFkuq4WghtC1DtrkeDl_pWVqccfpzE8Y0aTBE_wmi6xPpsJz4RwKYOALtlYyVNg1QuVKekaArlJYJbx-D5T70zMKYjjUbt_BF9c9NoKAAA:3E04D64F08386F7DE369BDE50FC099C1F1E4DCD5EF3A9EE2B6409036`

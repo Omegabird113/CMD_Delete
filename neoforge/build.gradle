@@ -17,7 +17,7 @@
 import com.github.jengelman.gradle.plugins.shadow.relocation.SimpleRelocator
 
 plugins {
-    id 'net.neoforged.moddev' version '2.0.149'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'com.gradleup.shadow' version '9.6.1'
     id 'maven-publish'
 }
@@ -139,6 +139,7 @@ tasks.shadowJar {
         into("licenses/")
     }
     from("${rootDir}/changelog.md")
+    from("${rootDir}/README.md")
     archiveClassifier.set('')
 }
 
@@ -150,6 +151,11 @@ tasks.jar {
     from("${rootDir}/NOTICE") {
         rename { "NOTICE.txt" }
     }
+    from("${rootDir}/licenses/") {
+        into("licenses/")
+    }
+    from("${rootDir}/changelog.md")
+    from("${rootDir}/README.md")
 }
 
 tasks.build {
