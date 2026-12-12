@@ -16,8 +16,8 @@
 
 package io.github.omegabird113.cmd_delete.tests;
 
-import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import io.github.omegabird113.cmd_delete.TestLoader;
+import io.github.omegabird113.cmd_delete.VersionConstants;
 import io.github.omegabird113.cmd_delete.command.MappingsInfoCollectionUtils;
 import io.github.omegabird113.cmd_delete.config.data.sharecode.IShareCode;
 import io.github.omegabird113.cmd_delete.config.data.sharecode.ShareCodeGenUtils;
@@ -38,7 +38,7 @@ public final class ShareCodeTest {
 
 	@Test
 	void allSharecodesGenerateAndDecodeTest() {
-		for (int version = CmdDeleteClient.MINIMUM_SHARECODE_FORMAT_VERSION; version <= CmdDeleteClient.CURRENT_SHARECODE_FORMAT_VERSION; version++) {
+		for (int version = VersionConstants.MINIMUM_SHARECODE_FORMAT_VERSION; version <= VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION; version++) {
 			final int shareCodeVersion = version;
 			final IShareCode shareCode = IShareCode.getVersionInstance(shareCodeVersion);
 			for (final String namespacedId : MappingsInfoCollectionUtils.getMappingsList()) {

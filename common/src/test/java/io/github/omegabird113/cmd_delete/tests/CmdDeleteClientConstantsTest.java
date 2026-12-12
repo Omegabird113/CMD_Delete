@@ -18,6 +18,7 @@ package io.github.omegabird113.cmd_delete.tests;
 
 import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import io.github.omegabird113.cmd_delete.TestLoader;
+import io.github.omegabird113.cmd_delete.VersionConstants;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -34,7 +35,7 @@ public final class CmdDeleteClientConstantsTest {
 		Assertions.assertAll(
 				() -> Assertions.assertEquals("cmd_delete", CmdDeleteClient.MODID),
 				() -> Assertions.assertTrue(CmdDeleteClient.ISSUE_TRACKER_URL_STRING.startsWith("https://github.com/")),
-				() -> Assertions.assertTrue(CmdDeleteClient.CURRENT_MAPPINGS_FORMAT_VERSION >= CmdDeleteClient.MINIMUM_MAPPINGS_FORMAT_VERSION),
+				() -> Assertions.assertTrue(VersionConstants.CURRENT_MAPPINGS_FORMAT_VERSION >= VersionConstants.MINIMUM_MAPPINGS_FORMAT_VERSION),
 				() -> Assertions.assertNotNull(CmdDeleteClient.getPlatform().getModVersion()),
 				() -> Assertions.assertFalse(CmdDeleteClient.getPlatform().getModVersion().isBlank()),
 				() -> Assertions.assertNotEquals("<unknown>", CmdDeleteClient.getPlatform().getModVersion())
