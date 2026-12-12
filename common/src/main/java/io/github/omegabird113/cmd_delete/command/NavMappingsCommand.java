@@ -92,6 +92,11 @@ public final class NavMappingsCommand {
 										argument("text", StringArgumentType.greedyString()).executes(NavMappingsCommand::generateShareCodeOfText)
 								)
 						))
+						.then(literal("generateShareCodeOfMappings").then(
+								argument("version", IntegerArgumentType.integer(VersionConstants.MINIMUM_SHARECODE_FORMAT_VERSION, VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION)).then(
+										argument("namespacedId", StringArgumentType.greedyString()).executes(NavMappingsCommand::generateShareCodeOfMappings)
+								)
+						))
 						.then(literal("dumpPathToMappings").then(argument("namespacedId", StringArgumentType.greedyString()).executes(NavMappingsCommand::dumpPathToMappings)))
 						.then(literal("dumpPlatform").executes(NavMappingsCommand::dumpPlatform))
 				)
@@ -336,6 +341,19 @@ public final class NavMappingsCommand {
 		try {
 			final String shareCode = IShareCode.getVersionInstance(version).of(text);
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.share_code_of_text", shareCode));
+			Minecraft.getInstance().keyboardHandler.setClipboard(shareCode);
+		} catch (IOException e) {
+			throw INVALID_SHARE_CODE.create(e);
+		}
+		return 1;
+	}
+
+	private static int generateShareCodeOfMappings(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
+		final String namespacedId = StringArgumentType.getString(context, "namespacedId");
+		final int version = IntegerArgumentType.getInteger(context, "version");
+		try {
+			final String shareCode = IShareCode.getVersionInstance(version).encode(namespacedId);
+			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.share_code_of_mappings", namespacedId, shareCode));
 			Minecraft.getInstance().keyboardHandler.setClipboard(shareCode);
 		} catch (IOException e) {
 			throw INVALID_SHARE_CODE.create(e);
