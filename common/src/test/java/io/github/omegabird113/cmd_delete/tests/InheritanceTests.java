@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 public final class InheritanceTests {
@@ -64,6 +65,62 @@ public final class InheritanceTests {
 					: beforeMergeParent.crossLineSignMovement();
 			Assertions.assertEquals(expected2, ff.crossLineSignMovement());
 		}
+	}
+
+	@Test
+	void childValuesOverrideParentValuesAndNullInherits() {
+		final FeatureFlags parent = new FeatureFlags(true, false, true);
+		final FeatureFlags child = new FeatureFlags(null, true, null);
+
+		Assertions.assertEquals(
+				new FeatureFlags(true, true, true),
+				MappingsInheritanceManager.mergeFeatureFlags(parent, child)
+		);
+	}
+
+	@Test
+	void mergeAppliesDisabledEntriesBeforeChildEntries() {
+		final KeyCombo sharedKey = new KeyCombo(1, false, false, false, false);
+		final KeyCombo disabledKey = new KeyCombo(2, false, false, false, false);
+		final KeyCombo childKey = new KeyCombo(3, false, false, false, false);
+		final MappingsRegistry parent = new MappingsRegistry(
+				Map.of(sharedKey, NavAction.NAV_LINE_LEFT, disabledKey, NavAction.NAV_LINE_RIGHT),
+				null,
+				List.of(),
+				new FeatureFlags(false, false, false),
+				"",
+				"parent",
+				"author",
+				"description",
+				"1",
+				"parent",
+				"license",
+				"credits"
+		);
+		final MappingsRegistry child = new MappingsRegistry(
+				Map.of(sharedKey, NavAction.NAV_LINE_RIGHT, childKey, NavAction.NAV_TEXT_START),
+				Map.of(sharedKey, NavAction.NAV_LINE_LEFT, disabledKey, NavAction.NAV_LINE_RIGHT),
+				List.of(),
+				new FeatureFlags(null, null, null),
+				"",
+				"child",
+				"author",
+				"description",
+				"1",
+				"child",
+				"license",
+				"credits"
+		);
+
+		final MappingsRegistry merged = MappingsInheritanceManager.merge(List.of(parent, child));
+
+		Assertions.assertAll(
+				() -> Assertions.assertEquals(NavAction.NAV_LINE_RIGHT, merged.get(sharedKey)),
+				() -> Assertions.assertEquals(NavAction.NAV_TEXT_START, merged.get(childKey)),
+				() -> Assertions.assertNull(merged.get(disabledKey)),
+				() -> Assertions.assertEquals("child", merged.id()),
+				() -> Assertions.assertEquals(new FeatureFlags(false, false, false), merged.featureFlags())
+		);
 	}
 
 	@Test
