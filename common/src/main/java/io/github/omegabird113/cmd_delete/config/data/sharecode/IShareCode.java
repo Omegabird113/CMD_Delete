@@ -25,16 +25,6 @@ import java.util.Locale;
 import java.util.Objects;
 
 public interface IShareCode {
-	int getVersion();
-
-	@NonNull String of(final @NonNull String contents) throws IOException;
-
-	@NonNull String encode(final @NonNull String namespacedId) throws IOException;
-
-	@NonNull String decodeCoreShareCode(final @NonNull String input) throws IOException;
-
-	@NonNull String getChecksum(final @NonNull String contents);
-
 	@Contract("_ -> new")
 	static @NonNull String @NonNull [] getShareCodeStringParts(final @NonNull String shareCode) {
 		final String[] split = shareCode.split(":");
@@ -87,4 +77,14 @@ public interface IShareCode {
 		else
 			throw new IllegalArgumentException("Unsupported share code version: " + version);
 	}
+
+	int getVersion();
+
+	@NonNull String of(final @NonNull String contents) throws IOException;
+
+	@NonNull String encode(final @NonNull String namespacedId) throws IOException;
+
+	@NonNull String decodeCoreShareCode(final @NonNull String input) throws IOException;
+
+	@NonNull String getChecksum(final @NonNull String contents);
 }
