@@ -16,11 +16,11 @@
 
 package io.github.omegabird113.cmd_delete.mixin;
 
-import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import io.github.omegabird113.cmd_delete.actions.NavAction;
 import io.github.omegabird113.cmd_delete.actions.NavActionOffset;
 import io.github.omegabird113.cmd_delete.mappings.NavMappingsManager;
 import io.github.omegabird113.cmd_delete.utils.CrashUtils;
+import io.github.omegabird113.cmd_delete.utils.JvmArgumentManager;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import io.github.omegabird113.cmd_delete.utils.WordBoundaryUtils;
 import net.minecraft.client.Minecraft;
@@ -84,7 +84,7 @@ public abstract class EditBoxMixin extends AbstractWidget {
 		if (!this.isFocused() || !this.isActive()) // If field isn't focused/active, don't even try to find an action for it
 			return;
 
-		final NavAction action = CrashUtils.crashMinecraftOnFailure(() -> NavMappingsManager.getCurrentMappings()
+		final NavAction action = CrashUtils.crashMinecraftOnException(() -> NavMappingsManager.getCurrentMappings()
 				.getAction(keyCode, Minecraft.getInstance().getWindow()));
 		if (action == null)
 			return;
@@ -132,7 +132,7 @@ public abstract class EditBoxMixin extends AbstractWidget {
 				return;
 			}
 			case NONE -> {
-				if (Boolean.FALSE.equals(NavMappingsManager.getCurrentFeatureFlags().overrideVanillaNavigation()) || CmdDeleteClient.FORCE_PREVENT_OVERRIDE_MODE || keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER)
+				if (Boolean.FALSE.equals(NavMappingsManager.getCurrentFeatureFlags().overrideVanillaNavigation()) || JvmArgumentManager.FORCE_PREVENT_OVERRIDE_MODE || keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER)
 					return;
 			}
 		}

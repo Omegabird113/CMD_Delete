@@ -33,8 +33,8 @@ public final class PathConstantsTest {
 
 	@Test
 	void resourceLocationsResolveTest() {
-		final URL customResource = Assertions.assertDoesNotThrow(() -> PathConstants.getResourceTo(MappingsType.CUSTOM, "sample"));
-		final URL builtinResource = Assertions.assertDoesNotThrow(() -> PathConstants.getResourceTo(MappingsType.BUILTIN, "mac"));
+		final URL customResource = Assertions.assertDoesNotThrow(() -> PathConstants.getResource(MappingsType.CUSTOM, "sample"));
+		final URL builtinResource = Assertions.assertDoesNotThrow(() -> PathConstants.getResource(MappingsType.BUILTIN, "mac"));
 		Assertions.assertAll(
 				() -> Assertions.assertEquals(".active_mappings", PathConstants.getActiveMappingsFilePath().getFileName().toString()),
 				() -> Assertions.assertEquals("mappings", PathConstants.getMappingsJSONPath().getFileName().toString()),

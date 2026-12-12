@@ -58,24 +58,24 @@ public final class NavMappingsManager {
 		return getMappingsState().mappings().registry().featureFlags();
 	}
 
-	private static void logMappings() {
+	private static void logMappingsDiagnostics() {
 		LOGGER.info("Mappings id \"{}\" loaded with supported systems \"{}\" and Coverage of {}% with a registry size of {}. It supports the actions: {}", MappingsIdResolutionUtils.resolveNamespacedId(getMappingsState()), List.of(getCurrentMappings().getMappingsSupportedSystems()), getCurrentMappings().getCoverage() * 100, getCurrentMappings().registry().getSize(), getCurrentMappings().getPossibleActions());
 		LoggingManager.traceLog(LOGGER, "Mappings state loaded: \"{}\"", currentMappingsState);
 	}
 
-	public static void loadMappings() {
-		MappingsState toLoad = ActiveMappingsManager.tryGetMappings();
+	public static synchronized void loadMappings() {
+		MappingsState toLoad = ActiveMappingsManager.tryLoadSavedMappings();
 		if (toLoad == null)
 			toLoad = ActiveMappingsManager.resolveMappingsWithDefaultFallback("");
 		currentMappingsState = toLoad;
 		ActiveMappingsManager.trySaveMappings(
 				MappingsIdResolutionUtils.resolveNamespacedId(toLoad)
 		);
-		logMappings();
+		logMappingsDiagnostics();
 	}
 
 	@SuppressWarnings("BooleanMethodIsAlwaysInverted")
-	public static boolean updateMappingsTo(final @NonNull MappingsType type, final @NonNull String id) {
+	public static synchronized boolean updateMappingsTo(final @NonNull MappingsType type, final @NonNull String id) {
 		final MappingsState newState = ActiveMappingsManager.resolveMappings(
 				MappingsIdResolutionUtils.resolveNamespacedId(type, id)
 		);
@@ -85,7 +85,7 @@ public final class NavMappingsManager {
 		ActiveMappingsManager.trySaveMappings(
 				MappingsIdResolutionUtils.resolveNamespacedId(newState)
 		);
-		logMappings();
+		logMappingsDiagnostics();
 		return true;
 	}
 }

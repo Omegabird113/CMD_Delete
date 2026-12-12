@@ -53,7 +53,7 @@ public final class ActiveMappingsManager {
 		return new MappingsState(mappings.get(), mappingsType, idToGet);
 	}
 
-	public static @NonNull String resolveDefaultMappingsNonNamespacedId() {
+	public static @NonNull String resolveDefaultMappingsId() {
 		return (Os.USING == Os.MAC)
 				? "mac"
 				: "windows_linux";
@@ -62,7 +62,7 @@ public final class ActiveMappingsManager {
 	public static @Nullable MappingsState resolveMappings(final @NonNull String namespacedId) {
 		final String id = removeNamespaceFromId(namespacedId);
 		final MappingsType mappingsType = resolveType(namespacedId);
-		final String defaultMappingsId = resolveDefaultMappingsNonNamespacedId();
+		final String defaultMappingsId = resolveDefaultMappingsId();
 		return switch (mappingsType) {
 			case CUSTOM -> tryResolveCustomMappings(id);
 			case BUILTIN -> tryResolveBuiltinMappings(id, MappingsType.BUILTIN);
@@ -73,7 +73,7 @@ public final class ActiveMappingsManager {
 	public static @NonNull MappingsState resolveMappingsWithDefaultFallback(final @NonNull String namespacedId) {
 		final String id = removeNamespaceFromId(namespacedId);
 		final MappingsType mappingsType = resolveType(namespacedId);
-		final String defaultMappingsId = resolveDefaultMappingsNonNamespacedId();
+		final String defaultMappingsId = resolveDefaultMappingsId();
 		MappingsState newState = switch (mappingsType) {
 			case CUSTOM -> tryResolveCustomMappings(id);
 			case BUILTIN -> tryResolveBuiltinMappings(id, MappingsType.BUILTIN);
@@ -98,7 +98,7 @@ public final class ActiveMappingsManager {
 		return Files.readString(PathConstants.getActiveMappingsFilePath());
 	}
 
-	public static @Nullable MappingsState tryGetMappings() {
+	public static @Nullable MappingsState tryLoadSavedMappings() {
 		String namespacedId = "";
 		try {
 			namespacedId = readActiveMappings();
