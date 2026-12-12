@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "Casella di azioni dettagliata:\n%s",
   "commands.cmd_delete.feature_flags_dump": "Flusso di bandiere caratteristiche:\n%s",
   "commands.cmd_delete.keymap_dump": "KeyMap dump:\n%s",
-  "commands.cmd_delete.about": "CMD + Elimina (modo:\"%s\") da Omegabird113 v%s utilizzando la versione %s del formato mappatura (minimo %s) e la versione %sdi codifica sharecode . È possibile segnalare problemi in %s.",
+  "commands.cmd_delete.about": "CMD + Elimina (modo:\"%s\") da Omegabird113 v%s usando la versione %s del formato mappatura (minimo %s) e la versione %s di codifica sharecode (minimo %s). È possibile segnalare problemi in %s.",
   "commands.cmd_delete.mappings_info.default_display": "Mappature predefinite (risolte in %s)",
   "commands.cmd_delete.mappings_info.default_description": "Il comportamento predefinito codificato rigido per impostare le mappature sulla mappatura pre-bundled per il sistema operativo del sistema al momento del caricamento del client.",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s da %s con la licenza %s.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Link di documentazione:\n%s",
   "commands.cmd_delete.issues_link": "Link Problemi GitHub:\n%s",
   "commands.cmd_delete.share_code_of_text": "Condividi il codice del testo:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Condividi codice di mappatura \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "Il percorso di \"%s\" è:\n%s",
   "commands.cmd_delete.dump_platform": "Discarico della piattaforma:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "Le mappature \"builtin:%s\" NON sono valide.",
   "commands.cmd_delete.custom_validation_fail": "Le mappature \"custom:%s\" NON sono valide.",
   "commands.cmd_delete.builtin_validation_success": "Le mappature \"builtin:%s\" sono valide.",
-  "commands.cmd_delete.custom_validation_success": "Le mappature \"custom:%s\" sono valide."
+  "commands.cmd_delete.custom_validation_success": "Le mappature \"custom:%s\" sono valide.",
+  "commands.cmd_delete.default_mappings_id": "L'id di mappatura predefinito è: \"builtin:%s\"."
 }

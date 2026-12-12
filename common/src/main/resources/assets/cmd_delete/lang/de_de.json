@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "Detaillierte Aktionen dumpen:\n%s",
   "commands.cmd_delete.feature_flags_dump": "Feature Flags dump:\n%s",
   "commands.cmd_delete.keymap_dump": "KeyMap dump:\n%s",
-  "commands.cmd_delete.about": "CMD + Löschen (Modifikation:\"%s\") von Omegabird113 v%s unter Verwendung von Mappings Format Version %s (Minimum von %s) und Sharecode Kodierung Version %s. Sie können Probleme unter %s melden.",
+  "commands.cmd_delete.about": "CMD + Löschen (Modifikation:\"%s\") von Omegabird113 v%s unter Verwendung von Mappings Format Version %s (Minimum %s) und Sharecode Codierung Version %s (Minimum %s). Sie können Probleme auf der %s melden.",
   "commands.cmd_delete.mappings_info.default_display": "Standardzuordnungen (aufgelöst nach %s)",
   "commands.cmd_delete.mappings_info.default_description": "Das hart-codierte Standardverhalten, um die Zuordnungen auf die vorprogrammierten Zuordnungen für das Betriebssystem des Systems zu setzen, wenn der Client geladen wird.",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s von %s mit der %s -Lizenz.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Dokumentationslink:\n%s",
   "commands.cmd_delete.issues_link": "GitHub Issues Link:\n%s",
   "commands.cmd_delete.share_code_of_text": "Textcode teilen:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Freigabecode der Zuordnungen \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "Der Pfad zu \"%s\" ist:\n%s",
   "commands.cmd_delete.dump_platform": "Plattformdump:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "Die Zuordnungen \"Builtin:%s\" sind NICHT gültig.",
   "commands.cmd_delete.custom_validation_fail": "Die Zuordnungen \"custom:%s\" sind NICHT gültig.",
   "commands.cmd_delete.builtin_validation_success": "Die Zuordnungen \"Builtin:%s\" sind gültig.",
-  "commands.cmd_delete.custom_validation_success": "Die Zuordnungen \"custom:%s\" sind gültig."
+  "commands.cmd_delete.custom_validation_success": "Die Zuordnungen \"custom:%s\" sind gültig.",
+  "commands.cmd_delete.default_mappings_id": "Die Standard Mappings Id ist: \"Builtin:%s\"."
 }

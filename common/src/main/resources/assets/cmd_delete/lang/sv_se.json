@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "Detaljerade åtgärder dump:\n%s",
   "commands.cmd_delete.feature_flags_dump": "Funktionsflaggor dump:\n%s",
   "commands.cmd_delete.keymap_dump": "KeyMap dump:\n%s",
-  "commands.cmd_delete.about": "CMD + Ta bort (modifierade: \"%s\") av Omegabird113 v%s med hjälp av mappningsformat version %s (minst %s) och sharecode-kodningsversion %s. Du kan rapportera problem på %s.",
+  "commands.cmd_delete.about": "CMD + Ta bort (modifierade: \"%s\") av Omegabird113 v%s med hjälp av mappningsformat version %s (minst %s) och sharecode-kodningsversion %s (minst %s). Du kan rapportera problem på %s.",
   "commands.cmd_delete.mappings_info.default_display": "Standardmappningar (Löst till %s)",
   "commands.cmd_delete.mappings_info.default_description": "Det hårdkodade standardbeteendet för att ställa in mappningarna till de förpaketerade mappningarna för operativsystemet när klienten är laddad.",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s av %s med %s -licensen.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Dokumentationslänk:\n%s",
   "commands.cmd_delete.issues_link": "GitHub-problemlänk:\n%s",
   "commands.cmd_delete.share_code_of_text": "Dela textkod:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Share code of mappings \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "Sökvägen till \"%s\" är:\n%s",
   "commands.cmd_delete.dump_platform": "Plattform dump:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "Kartläggningarna \"builtin:%s\" är INTE giltiga.",
   "commands.cmd_delete.custom_validation_fail": "Kartläggningarna \"custom:%s\" är INTE giltiga.",
   "commands.cmd_delete.builtin_validation_success": "Kartläggningarna \"builtin:%s\" är giltiga.",
-  "commands.cmd_delete.custom_validation_success": "Kartläggningarna \"custom:%s\" är giltiga."
+  "commands.cmd_delete.custom_validation_success": "Kartläggningarna \"custom:%s\" är giltiga.",
+  "commands.cmd_delete.default_mappings_id": "Standard-mappningar id är: \"builtin:%s\"."
 }

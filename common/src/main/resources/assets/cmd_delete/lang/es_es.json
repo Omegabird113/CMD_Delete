@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "Volcado de acciones detallado:\n%s",
   "commands.cmd_delete.feature_flags_dump": "Volcado de banderas de característica:\n%s",
   "commands.cmd_delete.keymap_dump": "Volcado del mapa de teclados:\n%s",
-  "commands.cmd_delete.about": "CMD + Delete (modid:\"%s\") por Omegabird113 v%s usando el formato de mapeo versión %s (mínimo de %s) y la codificación de código compartido versión %s. Puede reportar problemas en %s.",
+  "commands.cmd_delete.about": "CMD + Delete (modid:\"%s\") por Omegabird113 v%s con formato de mapeo versión %s (mínimo de %s) y codificación de código compartido %s (mínimo de %s). Puede reportar incidencias en %s.",
   "commands.cmd_delete.mappings_info.default_display": "Mapeo predeterminado (Resuelto a %s)",
   "commands.cmd_delete.mappings_info.default_description": "El comportamiento por defecto de código duro para establecer los mapeos a los mapeos preempaquetados para el SO del sistema cuando el cliente está cargado.",
   "commands.cmd_delete.mappings_info.base": "%s (id: \"%s\") v%s por %s con la licencia %s.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Enlace de documentación:\n%s",
   "commands.cmd_delete.issues_link": "Enlace de problemas de GitHub:\n%s",
   "commands.cmd_delete.share_code_of_text": "Compartir código de texto:\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Compartir código de mapeos \"%s\":\n%s",
   "commands.cmd_delete.path_to_mappings": "La ruta a \"%s\" es:\n%s",
   "commands.cmd_delete.dump_platform": "Volcado de plataforma:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "Los mapeos \"builtin:%s\" no son válidos.",
   "commands.cmd_delete.custom_validation_fail": "Las asignaciones \"custom:%s\" no son válidas.",
   "commands.cmd_delete.builtin_validation_success": "Los mapeos \"incorporados:%s\" son válidos.",
-  "commands.cmd_delete.custom_validation_success": "Las asignaciones \"custom:%s\" son válidas."
+  "commands.cmd_delete.custom_validation_success": "Las asignaciones \"custom:%s\" son válidas.",
+  "commands.cmd_delete.default_mappings_id": "El id de mapeo predeterminado es: \"builtin:%s\"."
 }

@@ -21,7 +21,7 @@
   "commands.cmd_delete.detailed_actions_dump": "dumping détaillé des actions :\n%s",
   "commands.cmd_delete.feature_flags_dump": "Déchargement des drapeaux :\n%s",
   "commands.cmd_delete.keymap_dump": "Dépôt de KeyMap :\n%s",
-  "commands.cmd_delete.about": "CMD + Supprimer (modifié:\"%s\") par Omegabird113 v%s en utilisant le format de mappings version %s (minimum %s) et l'encodage de code-partage %s. Vous pouvez rapporter des problèmes sur %s.",
+  "commands.cmd_delete.about": "CMD + Supprimer (modifié:\"%s\") par Omegabird113 v%s en utilisant le format de mappings version %s (minimum %s) et l'encodage du code partagé %s (minimum %s). Vous pouvez rapporter des problèmes sur %s.",
   "commands.cmd_delete.mappings_info.default_display": "Mappings par défaut (Résolus à %s)",
   "commands.cmd_delete.mappings_info.default_description": "Le comportement par défaut codé en dur pour définir les mappings sur les mappages pré-intégrés pour le système d'exploitation du système d'exploitation lorsque le client est chargé.",
   "commands.cmd_delete.mappings_info.base": "%s (id : \"%s\") v%s par %s avec la licence %s.",
@@ -31,10 +31,12 @@
   "commands.cmd_delete.docs_link": "Lien de documentation :\n%s",
   "commands.cmd_delete.issues_link": "Lien vers les tickets GitHub :\n%s",
   "commands.cmd_delete.share_code_of_text": "Partager le code de texte :\n%s",
+  "commands.cmd_delete.share_code_of_mappings": "Partager le code des mappings \"%s\" :\n%s",
   "commands.cmd_delete.path_to_mappings": "Le chemin vers \"%s\" est :\n%s",
   "commands.cmd_delete.dump_platform": "dump:\n%s",
   "commands.cmd_delete.builtin_validation_fail": "Les mappings \"builtin:%s\" ne sont PAS valides.",
   "commands.cmd_delete.custom_validation_fail": "Les mappings \"custom:%s\" ne sont PAS valides.",
   "commands.cmd_delete.builtin_validation_success": "Les mappings \"builtin:%s\" sont valides.",
-  "commands.cmd_delete.custom_validation_success": "Les mappings \"custom:%s\" sont valides."
+  "commands.cmd_delete.custom_validation_success": "Les mappings \"custom:%s\" sont valides.",
+  "commands.cmd_delete.default_mappings_id": "L'id de mappings par défaut est : \"builtin:%s\"."
 }
