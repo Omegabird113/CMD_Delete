@@ -17,18 +17,20 @@
 package io.github.omegabird113.cmd_delete.command;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.omegabird113.cmd_delete.CmdDeleteClient;
+import io.github.omegabird113.cmd_delete.VersionConstants;
 import io.github.omegabird113.cmd_delete.actions.NavAction;
 import io.github.omegabird113.cmd_delete.config.data.KeyNameRegistry;
 import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
 import io.github.omegabird113.cmd_delete.config.data.MappingsRegistry;
+import io.github.omegabird113.cmd_delete.config.data.sharecode.IShareCode;
 import io.github.omegabird113.cmd_delete.config.fileio.ActiveMappingsManager;
 import io.github.omegabird113.cmd_delete.config.fileio.MappingsJSONManager;
 import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
-import io.github.omegabird113.cmd_delete.config.fileio.ShareCode;
 import io.github.omegabird113.cmd_delete.mappings.MappingsState;
 import io.github.omegabird113.cmd_delete.mappings.MappingsType;
 import io.github.omegabird113.cmd_delete.mappings.NavMappings;
@@ -85,7 +87,11 @@ public final class NavMappingsCommand {
 						.then(literal("sendCrowdinLink").executes(NavMappingsCommand::sendCrowdinLink))
 						.then(literal("sendDocsLink").executes(NavMappingsCommand::sendDocsLink))
 						.then(literal("sendIssuesLink").executes(NavMappingsCommand::sendIssuesLink))
-						.then(literal("generateShareCodeOfText").then(argument("text", StringArgumentType.greedyString()).executes(NavMappingsCommand::generateShareCodeOfText)))
+						.then(literal("generateShareCodeOfText").then(
+								argument("version", IntegerArgumentType.integer(VersionConstants.MINIMUM_SHARECODE_FORMAT_VERSION, VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION)).then(
+										argument("text", StringArgumentType.greedyString()).executes(NavMappingsCommand::generateShareCodeOfText)
+								)
+						))
 						.then(literal("dumpPathToMappings").then(argument("namespacedId", StringArgumentType.greedyString()).executes(NavMappingsCommand::dumpPathToMappings)))
 						.then(literal("dumpPlatform").executes(NavMappingsCommand::dumpPlatform))
 				)
@@ -300,9 +306,10 @@ public final class NavMappingsCommand {
 				"commands.cmd_delete.about",
 				CmdDeleteClient.MODID,
 				CmdDeleteClient.getPlatform().getModVersion(),
-				CmdDeleteClient.CURRENT_MAPPINGS_FORMAT_VERSION,
-				CmdDeleteClient.MINIMUM_MAPPINGS_FORMAT_VERSION,
-				CmdDeleteClient.SHARECODE_FORMAT_VERSION,
+				VersionConstants.CURRENT_MAPPINGS_FORMAT_VERSION,
+				VersionConstants.MINIMUM_MAPPINGS_FORMAT_VERSION,
+				VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION,
+				VersionConstants.MINIMUM_SHARECODE_FORMAT_VERSION,
 				CmdDeleteClient.ISSUE_TRACKER_URL_STRING
 		));
 		return 1;
@@ -325,8 +332,9 @@ public final class NavMappingsCommand {
 
 	private static int generateShareCodeOfText(final @NonNull CommandContext<@NonNull SuggestionContext> context) throws CommandSyntaxException {
 		final String text = StringArgumentType.getString(context, "text");
+		final int version = IntegerArgumentType.getInteger(context, "version");
 		try {
-			final String shareCode = ShareCode.of(text);
+			final String shareCode = IShareCode.getVersionInstance(version).of(text);
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.share_code_of_text", shareCode));
 			Minecraft.getInstance().keyboardHandler.setClipboard(shareCode);
 		} catch (IOException e) {

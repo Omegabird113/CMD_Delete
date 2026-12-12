@@ -17,8 +17,10 @@
 package io.github.omegabird113.cmd_delete.tests;
 
 import io.github.omegabird113.cmd_delete.TestLoader;
+import io.github.omegabird113.cmd_delete.VersionConstants;
 import io.github.omegabird113.cmd_delete.command.MappingsInfoCollectionUtils;
-import io.github.omegabird113.cmd_delete.config.fileio.ShareCode;
+import io.github.omegabird113.cmd_delete.config.data.sharecode.IShareCode;
+import io.github.omegabird113.cmd_delete.config.data.sharecode.ShareCodeGenUtils;
 import io.github.omegabird113.cmd_delete.utils.LoggingManager;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.Assertions;
@@ -36,17 +38,21 @@ public final class ShareCodeTest {
 
 	@Test
 	void allSharecodesGenerateAndDecodeTest() {
-		for (final String namespacedId : MappingsInfoCollectionUtils.getMappingsList()) {
-			if (namespacedId.equals("default"))
-				continue;
-			Assertions.assertDoesNotThrow(() -> {
-				final String s = ShareCode.encode(namespacedId);
-				if (s.equals("CDS:EV1::0"))
-					Assertions.fail("Blank sharecode generated for mappings: " + namespacedId);
-				final String d = ShareCode.decode(s);
-				Assertions.assertEquals(d, ShareCode.collapseWhitespace(namespacedId));
-				LOGGER.info("Sharecode of \"{}\" is \"{}\" decoded to \"{}\"", namespacedId, s, d);
-			});
+		for (int version = VersionConstants.MINIMUM_SHARECODE_FORMAT_VERSION; version <= VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION; version++) {
+			final int shareCodeVersion = version;
+			final IShareCode shareCode = IShareCode.getVersionInstance(shareCodeVersion);
+			for (final String namespacedId : MappingsInfoCollectionUtils.getMappingsList()) {
+				if (namespacedId.equals("default"))
+					continue;
+				Assertions.assertDoesNotThrow(() -> {
+					final String s = shareCode.encode(namespacedId);
+					if (s.equals("CDS:EV" + shareCodeVersion + "::0"))
+						Assertions.fail("Blank sharecode generated for mappings: " + namespacedId);
+					final String d = IShareCode.decode(s);
+					Assertions.assertEquals(d, ShareCodeGenUtils.collapseWhitespace(namespacedId));
+					LOGGER.info("Sharecode of \"{}\" using version {} is \"{}\" decoded to \"{}\"", namespacedId, shareCodeVersion, s, d);
+				});
+			}
 		}
 	}
 }
