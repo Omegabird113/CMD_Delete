@@ -27,7 +27,10 @@ import org.jspecify.annotations.NonNull;
 import java.io.*;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
+import java.util.HexFormat;
 import java.util.zip.CRC32;
 import java.util.zip.GZIPOutputStream;
 
@@ -66,12 +69,12 @@ public final class ShareCodeGenUtils {
 	}
 
 	@Contract("_ -> new")
-	public static @NonNull String base58Encode(final @NonNull ByteArrayOutputStream byteArrayOutputStream) throws IOException {
+	public static @NonNull String base58Encode(final @NonNull ByteArrayOutputStream byteArrayOutputStream) {
 		return new String(BASE_58.encode(byteArrayOutputStream.toByteArray()), StandardCharsets.UTF_8);
 	}
 
 	@Contract("_ -> new")
-	public static @NonNull String base64URLEncode(final @NonNull ByteArrayOutputStream byteArrayOutputStream) throws IOException {
+	public static @NonNull String base64URLEncode(final @NonNull ByteArrayOutputStream byteArrayOutputStream) {
 		return Base64.getUrlEncoder().encodeToString(byteArrayOutputStream.toByteArray());
 	}
 
@@ -80,5 +83,14 @@ public final class ShareCodeGenUtils {
 		final CRC32 crc32 = new CRC32();
 		crc32.update(bytes, 0, bytes.length);
 		return crc32.getValue();
+	}
+
+	public static @NonNull String get224BitSHA3checksum(final @NonNull String contents) {
+		try {
+			MessageDigest digest = MessageDigest.getInstance("SHA3-224");
+			return HexFormat.of().formatHex(digest.digest(contents.getBytes(StandardCharsets.UTF_8)));
+		} catch (NoSuchAlgorithmException e) {
+			throw new IllegalStateException("SHA3-224 unavailable", e);
+		}
 	}
 }

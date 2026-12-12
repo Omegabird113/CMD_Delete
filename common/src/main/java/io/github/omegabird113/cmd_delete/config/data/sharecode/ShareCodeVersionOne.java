@@ -33,7 +33,7 @@ public final class ShareCodeVersionOne implements IShareCode {
 	public @NonNull String of(final @NonNull String contents) throws IOException {
 		return "CDS:EV1:"
 				+ ShareCodeGenUtils.base58Encode(ShareCodeGenUtils.gzipEncode(contents)) + ":"
-				+ ShareCodeGenUtils.getCRC32checksum(contents);
+				+ getChecksum(contents);
 	}
 
 	@Override
@@ -52,5 +52,10 @@ public final class ShareCodeVersionOne implements IShareCode {
 				throw new IOException("The sharecode provided was way too large! Sharecodes that decompress to 10mb or more are not allowed.");
 			return new String(bytes, StandardCharsets.UTF_8);
 		}
+	}
+
+	@Override
+	public @NonNull String getChecksum(final @NonNull String contents) {
+		return Long.toUnsignedString(ShareCodeGenUtils.getCRC32checksum(contents));
 	}
 }

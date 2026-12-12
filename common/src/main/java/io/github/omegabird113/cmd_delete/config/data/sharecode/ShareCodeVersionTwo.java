@@ -22,6 +22,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import java.util.Locale;
 import java.util.zip.GZIPInputStream;
 
 public final class ShareCodeVersionTwo implements IShareCode {
@@ -34,7 +35,7 @@ public final class ShareCodeVersionTwo implements IShareCode {
 	public @NonNull String of(final @NonNull String contents) throws IOException {
 		return "CDS:EV2:"
 				+ ShareCodeGenUtils.base64URLEncode(ShareCodeGenUtils.gzipEncode(contents)) + ":"
-				+ ShareCodeGenUtils.getCRC32checksum(contents);
+				+ getChecksum(contents);
 	}
 
 	@Override
@@ -53,5 +54,10 @@ public final class ShareCodeVersionTwo implements IShareCode {
 				throw new IOException("The sharecode provided was way too large! Sharecodes that decompress to 10mb or more are not allowed.");
 			return new String(bytes, StandardCharsets.UTF_8);
 		}
+	}
+
+	@Override
+	public @NonNull String getChecksum(final @NonNull String contents) {
+		return ShareCodeGenUtils.get224BitSHA3checksum(contents).toUpperCase(Locale.ROOT);
 	}
 }

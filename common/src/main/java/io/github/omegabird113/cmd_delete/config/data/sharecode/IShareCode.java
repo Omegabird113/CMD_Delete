@@ -33,6 +33,8 @@ public interface IShareCode {
 
 	@NonNull String decodeCoreShareCode(final @NonNull String input) throws IOException;
 
+	@NonNull String getChecksum(final @NonNull String contents);
+
 	@Contract("_ -> new")
 	static @NonNull String @NonNull [] getShareCodeStringParts(final @NonNull String shareCode) {
 		final String[] split = shareCode.split(":");
@@ -61,15 +63,15 @@ public interface IShareCode {
 			throw new IllegalArgumentException("Invalid share code (Failed to decode core): " + shareCode, e);
 		}
 
-		final long actualChecksum = ShareCodeGenUtils.getCRC32checksum(coreDecoded);
-		long expectedChecksum;
+		final String actualChecksum = instance.getChecksum(coreDecoded);
+		String expectedChecksum;
 		try {
-			expectedChecksum = Long.parseLong(split[3]);
+			expectedChecksum = split[3];
 		} catch (Exception e) {
 			throw new IllegalArgumentException("Invalid share code (Invalid checksum): " + shareCode, e);
 		}
 
-		if (actualChecksum != expectedChecksum)
+		if (!actualChecksum.equals(expectedChecksum))
 			throw new IllegalArgumentException("Invalid share code (Checksum mismatch): " + shareCode);
 
 		MappingsJSONDeserializer.validateMappingsFromContents(coreDecoded);
