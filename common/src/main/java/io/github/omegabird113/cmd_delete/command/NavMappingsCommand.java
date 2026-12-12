@@ -352,7 +352,7 @@ public final class NavMappingsCommand {
 		final String namespacedId = StringArgumentType.getString(context, "namespacedId");
 		final int version = IntegerArgumentType.getInteger(context, "version");
 		try {
-			final String shareCode = IShareCode.getVersionInstance(version).encode(namespacedId);
+			final String shareCode = IShareCode.getVersionInstance(version).encodeMappings(namespacedId);
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.share_code_of_mappings", namespacedId, shareCode));
 			Minecraft.getInstance().keyboardHandler.setClipboard(shareCode);
 		} catch (IOException e) {

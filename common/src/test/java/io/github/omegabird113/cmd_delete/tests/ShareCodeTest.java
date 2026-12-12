@@ -45,7 +45,7 @@ public final class ShareCodeTest {
 				if (namespacedId.equals("default"))
 					continue;
 				Assertions.assertDoesNotThrow(() -> {
-					final String s = shareCode.encode(namespacedId);
+					final String s = shareCode.encodeMappings(namespacedId);
 					if (s.equals("CDS:EV" + shareCodeVersion + "::0"))
 						Assertions.fail("Blank sharecode generated for mappings: " + namespacedId);
 					final String d = IShareCode.decode(s);

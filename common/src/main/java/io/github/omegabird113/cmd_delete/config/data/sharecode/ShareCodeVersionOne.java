@@ -25,19 +25,20 @@ import java.util.zip.GZIPInputStream;
 
 public final class ShareCodeVersionOne implements IShareCode {
 	@Override
-	public int getVersion() {
+	public int getEncodingVersion() {
 		return 1;
 	}
 
 	@Override
 	public @NonNull String of(final @NonNull String contents) throws IOException {
-		return "CDS:EV1:"
+		return "CDS:"
+				+ "EV" + getEncodingVersion() + ":"
 				+ ShareCodeGenUtils.base58Encode(ShareCodeGenUtils.gzipEncode(contents))
 				+ ":" + getChecksum(contents);
 	}
 
 	@Override
-	public @NonNull String encode(final @NonNull String namespacedId) throws IOException {
+	public @NonNull String encodeMappings(final @NonNull String namespacedId) throws IOException {
 		final String contents = ShareCodeGenUtils.collapseWhitespace(namespacedId);
 		return of(contents);
 	}

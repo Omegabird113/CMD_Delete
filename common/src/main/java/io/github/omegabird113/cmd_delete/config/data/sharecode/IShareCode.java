@@ -78,11 +78,11 @@ public interface IShareCode {
 			throw new IllegalArgumentException("Unsupported share code version: " + version);
 	}
 
-	int getVersion();
+	int getEncodingVersion();
 
 	@NonNull String of(final @NonNull String contents) throws IOException;
 
-	@NonNull String encode(final @NonNull String namespacedId) throws IOException;
+	@NonNull String encodeMappings(final @NonNull String namespacedId) throws IOException;
 
 	@NonNull String decodeCoreShareCode(final @NonNull String input) throws IOException;
 
