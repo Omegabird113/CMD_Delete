@@ -257,14 +257,28 @@ not needed and builtin mappings should themselves be a complete source of truth.
 
 ## Sharecode Syntax
 
-Sharecodes follow the format of `CDS:EV1:<base58(gzip(JSON))>:<crc32(JSON)>`. The segments are as follows:
+### Encoding Format v2
+
+Sharecodes follow the format of `CDS:EV2:<base64urlNoPadding(gzip(JSON))>:<hex(sha3-224(JSON))>`. The segments are as follows:
 
 | Segment (in order) | Description                                                                                                                                                                                                                        |
 |:-------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `CDS`              | The prefix for a `CMD + Delete share`.                                                                                                                                                                                             |
-| `EV1`              | The version of the sharecode encoding format (currently `1`). This represents how the sharecodes are encoded, and is different than the `FV` (Format Version) of the mappings JSON files which represents the JSON schema version. |
-| the payload        | The `Base58` encoded (Using the Apache Commons Codec implementation which uses the Bitcoin Base58 alphabet) `gzip` compressed payload of the mappings JSON after being re-serialized without whitespace/pretty-printing by GSON.   |
-| the checksum       | The `CRC32` checksum, in an unsigned decimal number format, of the uncompressed mappings JSON as UTF-8 bytes after being re-serialized without whitespace/pretty-printing by GSON.                                                 |
+| `CDS`              | The prefix for a `CMD + Delete Sharecode`.                                                                                                                                                                                         |
+| `EV1`              | The version of the sharecode encoding format (currently `2`). This represents how the sharecodes are encoded, and is different than the `FV` (Format Version) of the mappings JSON files which represents the JSON schema version. |
+| the payload        | The `Base64url` encoded (Using the `java.util.Base64` implementation with url encoder and no padding) `gzip` compressed payload of the mappings JSON after being re-serialized without whitespace/pretty-printing by GSON.         |
+| the checksum       | The `SHA3-224` checksum, in an uppercase hexadecimal format, of the uncompressed mappings JSON as UTF-8 bytes after being re-serialized without whitespace/pretty-printing by GSON.                                                |
+
+### Encoding Format v1
+
+Sharecodes used to follow the format of `CDS:EV1:<base58(gzip(JSON))>:<decimal(crc32(JSON))>`. This format is still 
+supported for decoding. The segments are as follows:
+
+| Segment (in order) | Description                                                                                                                                                                                                                      |
+|:-------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `CDS`              | The prefix for a `CMD + Delete Sharecode`.                                                                                                                                                                                       |
+| `EV1`              | The version of the sharecode encoding format (`1` in this). This represents how the sharecodes are encoded, and is different than the `FV` (Format Version) of the mappings JSON files which represents the JSON schema version. |
+| the payload        | The `Base58` encoded (Using the Apache Commons Codec implementation which uses the Bitcoin Base58 alphabet) `gzip` compressed payload of the mappings JSON after being re-serialized without whitespace/pretty-printing by GSON. |
+| the checksum       | The `CRC32` checksum, in an unsigned decimal number format, of the uncompressed mappings JSON as UTF-8 bytes after being re-serialized without whitespace/pretty-printing by GSON.                                               |
 
 ### Example
 
