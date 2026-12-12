@@ -81,7 +81,7 @@ public final class CmdDeleteClient {
 			LoadTimer.time(() -> platform.registerClientCommand(NavMappingsCommand::register), "registering the /navmappings command", true);
 		}), "full load", false);
 
-		if (Boolean.getBoolean("cmd_delete.ci.stopMinecraftAfterLoad")) {
+		if (JvmArgumentManager.getModArgument("ci.stopMinecraftAfterLoad")) {
 			LOGGER.info("Stopping Minecraft client due to set \"cmd_delete.ci.stopMinecraftAfterLoad\" jvm property...");
 			System.exit(0);
 		}

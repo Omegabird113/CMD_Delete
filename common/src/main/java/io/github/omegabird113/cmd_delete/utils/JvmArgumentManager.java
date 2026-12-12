@@ -16,16 +16,25 @@
 
 package io.github.omegabird113.cmd_delete.utils;
 
+import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 public final class JvmArgumentManager {
-	public static final boolean CRASHING_ALLOWED = !Boolean.getBoolean("cmd_delete.forcePreventMinecraftCrashes");
-	public static final boolean FORCE_PREVENT_OVERRIDE_MODE = Boolean.getBoolean("cmd_delete.forcePreventOverrideMode");
-	public static final boolean VERBOSE_LOGGING_ALLOWED = Boolean.getBoolean("cmd_delete.allowVerboseLogs");
+	public static final boolean CRASHING_ALLOWED = !getModArgument("forcePreventMinecraftCrashes");
+	public static final boolean FORCE_PREVENT_OVERRIDE_MODE = getModArgument("forcePreventOverrideMode");
+	public static final boolean VERBOSE_LOGGING_ALLOWED = getModArgument("allowVerboseLogs");
 	private static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(JvmArgumentManager.class);
 
 	private JvmArgumentManager() {
+	}
+
+	public static boolean getModArgument(final @NonNull String modid, final @NonNull String argumentName) {
+		return Boolean.getBoolean(modid + "." + argumentName);
+	}
+
+	public static boolean getModArgument(final @NonNull String argumentName) {
+		return getModArgument(CmdDeleteClient.MODID, argumentName);
 	}
 
 	public static void sendLoadDiagnostics() {
