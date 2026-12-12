@@ -32,8 +32,8 @@ public final class ShareCodeVersionOne implements IShareCode {
 	@Override
 	public @NonNull String of(final @NonNull String contents) throws IOException {
 		return "CDS:EV1:"
-				+ ShareCodeGenUtils.base58Encode(ShareCodeGenUtils.gzipEncode(contents)) + ":"
-				+ getChecksum(contents);
+				+ ShareCodeGenUtils.base58Encode(ShareCodeGenUtils.gzipEncode(contents))
+				+ ":" + getChecksum(contents);
 	}
 
 	@Override

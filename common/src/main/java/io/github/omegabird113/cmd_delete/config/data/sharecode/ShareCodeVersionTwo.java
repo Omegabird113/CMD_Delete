@@ -34,8 +34,8 @@ public final class ShareCodeVersionTwo implements IShareCode {
 	@Override
 	public @NonNull String of(final @NonNull String contents) throws IOException {
 		return "CDS:EV2:"
-				+ ShareCodeGenUtils.base64URLEncode(ShareCodeGenUtils.gzipEncode(contents)) + ":"
-				+ getChecksum(contents);
+				+ ShareCodeGenUtils.base64URLEncode(ShareCodeGenUtils.gzipEncode(contents))
+				+ ":" + getChecksum(contents);
 	}
 
 	@Override

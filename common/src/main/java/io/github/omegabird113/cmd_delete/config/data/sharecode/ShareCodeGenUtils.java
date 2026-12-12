@@ -75,7 +75,7 @@ public final class ShareCodeGenUtils {
 
 	@Contract("_ -> new")
 	public static @NonNull String base64URLEncode(final @NonNull ByteArrayOutputStream byteArrayOutputStream) {
-		return Base64.getUrlEncoder().encodeToString(byteArrayOutputStream.toByteArray());
+		return Base64.getUrlEncoder().withoutPadding().encodeToString(byteArrayOutputStream.toByteArray());
 	}
 
 	public static long getCRC32checksum(final @NonNull String contents) {
