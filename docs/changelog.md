@@ -100,6 +100,10 @@ Changes:
   mappings.
 - Internal code improvements.
 
+Release notes:
+
+- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions.
+
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1...1.5.0+mc26.3
 
 ### 1.5.0 Release Candidate 1
@@ -116,6 +120,10 @@ Changes:
 - Add the `/navmappings debug generateShareCodeOfText` sub-command.
 - Internal code improvements.
 
+Release notes:
+
+- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.4+mc26.3...1.5.0-rc.1+mc26.3
 
 ### 1.5.0 Beta 4
@@ -131,6 +139,10 @@ Changes:
 - Improve logging and fix some issues with inaccurate logging.
 - Internal code improvements.
 
+Release notes:
+
+- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.3+mc26.3...1.5.0-beta.4+mc26.3
 
 ### 1.5.0 Beta 3
@@ -142,6 +154,10 @@ Changes:
 - Add machine-translated [Crowdin translations](https://crowdin.com/project/cmd-delete-mcmod).
 - Use `win` instead of `sup` for more native terminology in KeyCombo names on Windows.
 - Internal code improvements.
+
+Release notes:
+
+- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.2+mc26.3...1.5.0-beta.3+mc26.3
 
@@ -155,6 +171,10 @@ Changes:
 - Added a `/navmappings debug sendDocsLink` sub-command.
 - Added a `/navmappings debug sendIssuesLink` sub-command.
 - Internal code improvements.
+
+Release notes:
+
+- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.1+mc26.1...1.5.0-beta.2+mc26.3
 
@@ -172,6 +192,10 @@ Changes:
 - CMD + Delete now uses a fully complete multi-platform architecture.
 - Internal code improvements.
 
+Release notes:
+
+- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-alpha.1+mc26.1...1.5.0-beta.1+mc26.1
 
 ### 1.5.0 Alpha 1
@@ -187,6 +211,10 @@ Changes:
   support without Sinytra Connector and potentially an entire wave of NeoForge backports.
 - Added documentation (with its own [website](https://omegabird113.github.io/CMD_Delete/)) for CMD + Delete.
 - Internal code improvements
+
+Release notes:
+
+- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3+mc26.1...1.5.0-alpha.1+mc26.1
 
