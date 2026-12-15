@@ -52,7 +52,7 @@ Changes:
 - Marked the mod as breakingly incompatible with
   the [Better Selection](https://modrinth.com/mod/better-selection/versions?page=2)
   and [macOS fixes](https://www.curseforge.com/minecraft/mc-mods/macos-fixes) mods.
-- Added the `/navmappings debug generateShareCodeOfText <text>` sub-command.
+- Added the `/navmappings debug dumpPathToMappings <namespacedId>` sub-command.
 - Added the `/navmappings debug dumpPlatform` sub-command.
 - Internal code improvements.
 
