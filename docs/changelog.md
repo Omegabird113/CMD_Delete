@@ -67,6 +67,10 @@ Changes:
 - Fix [#70](https://github.com/Omegabird113/CMD_Delete/issues/70): a crash on obfuscated Minecraft versions on the
   Fabric builds due to the mod jar not being properly remapped after the multiplatform architecture rewrite.
 
+Release notes:
+
+- This version is not available for the primary (26.3) build of the mod or the 26.1-26.2 backport build.
+
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0+mc1.21.11...1.5.0a+mc1.21.11
 
 ### 1.5.0
@@ -102,7 +106,7 @@ Changes:
 
 Release notes:
 
-- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions.
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions.
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1...1.5.0+mc26.3
 
@@ -122,7 +126,7 @@ Changes:
 
 Release notes:
 
-- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.4+mc26.3...1.5.0-rc.1+mc26.3
 
@@ -141,7 +145,7 @@ Changes:
 
 Release notes:
 
-- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.3+mc26.3...1.5.0-beta.4+mc26.3
 
@@ -157,7 +161,7 @@ Changes:
 
 Release notes:
 
-- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.2+mc26.3...1.5.0-beta.3+mc26.3
 
@@ -174,7 +178,7 @@ Changes:
 
 Release notes:
 
-- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.1+mc26.1...1.5.0-beta.2+mc26.3
 
@@ -194,7 +198,7 @@ Changes:
 
 Release notes:
 
-- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-alpha.1+mc26.1...1.5.0-beta.1+mc26.1
 
@@ -214,7 +218,7 @@ Changes:
 
 Release notes:
 
-- This version was effected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3+mc26.1...1.5.0-alpha.1+mc26.1
 
@@ -244,6 +248,7 @@ Release notes:
 
 - This version was affected by an issue where CMD + Delete would crash on Minecraft versions `1.21.11` and before due to
   a dependency configuration error.
+- This version is not available for the primary (26.1–26.2) build of the mod.
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3+mc26.1...1.4.3a+mc26.1
 
@@ -532,7 +537,7 @@ Changes:
 - Improved the mod's marketing materials.
 - Internal code improvements.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.2.0-rc1+mc26.1...1.2.0-rc2+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.2.0-rc1+mc26.1...1.2.0-rc2+mc26.1
 
 ### 1.2.0 Release Candidate 1
 
@@ -549,7 +554,7 @@ Changes:
 - Added more links to the mod's about info.
 - Internal code improvements.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.1.0+mc26.1...1.2.0-rc1+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.1.0+mc26.1...1.2.0-rc1+mc26.1
 
 ### 1.1.0
 
@@ -577,7 +582,7 @@ Release notes:
   changelog was posted on to modding platforms.
 - Many backport builds were released significantly after the main release of this update.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0+mc26.1...1.1.0+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0+mc26.1...1.1.0+mc26.1
 
 ### 1.0.0
 
@@ -602,7 +607,7 @@ Changes:
 - Added a /navmappings command to handle switching out the mappings.
 - Internal code improvements.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta4+mc26.1.x...1.0.0-rc1+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta4+mc26.1.x...1.0.0-rc1+mc26.1
 
 ### 1.0.0 Beta 4
 
@@ -621,7 +626,7 @@ Release notes:
 
 - This release still did not work in Books.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta3+mc26.1.x...1.0.0-beta4+mc26.1.x
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta3+mc26.1.x...1.0.0-beta4+mc26.1.x
 
 ### 1.0.0 Beta 3
 
@@ -636,7 +641,7 @@ Release notes:
 
 - This release still did not work in Books.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta2+mc26.1.x...1.0.0-beta3+mc26.1.x
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta2+mc26.1.x...1.0.0-beta3+mc26.1.x
 
 ### 1.0.0 Beta 2
 
@@ -652,7 +657,7 @@ Release notes:
 
 - This release still did not work in Books and Signs.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta1+mc26.1...1.0.0-beta2+mc26.1.x
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta1+mc26.1...1.0.0-beta2+mc26.1.x
 
 ### 1.0.0 Beta 1
 
@@ -670,7 +675,7 @@ Release notes:
 
 - This release still did not work in Books and Signs.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0-alpha3+mc1.21.11...1.0.0-beta1+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0-alpha3+mc1.21.11...1.0.0-beta1+mc26.1
 
 ### 1.0 Alpha 3
 
@@ -688,7 +693,7 @@ Release notes:
 - **This release includes what is essentially a keylogger which puts many keypresses in logs. This was included for
   debugging purposes only, and it is no longer recommended to use this version.**
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0-alpha2...1.0-alpha3+mc1.21.11
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0-alpha2...1.0-alpha3+mc1.21.11
 
 ### 1.0 Alpha 2
 
