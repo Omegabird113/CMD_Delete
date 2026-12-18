@@ -4,6 +4,19 @@ This is a collection of all historical CMD + Delete changelogs for every release
 notes were retroactively added and the formatting was retroactively changed in some versions to fix typos and other
 issues and make inter-version formatting more consistent.
 
+### 1.6.0 Release Candidate 1
+
+[Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0-rc.1%2Bmc26.4) on December 18th, 2026.
+
+Changes:
+
+- Added support for Minecraft 26.4.1.
+- Set the GSON parser to strict mode, which prevents a lot of weird JSON parsing issues.
+- Reduce JAR size & dependencies by using a custom Base58 implementation.
+- Internal code improvements.
+
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.6.0-beta.3+mc26.4...1.6.0-rc.1+mc26.4
+
 ### 1.6.0 Beta 3
 
 [Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0-beta.3%2Bmc26.4) on December 12th, 2026.
@@ -52,7 +65,7 @@ Changes:
 - Marked the mod as breakingly incompatible with
   the [Better Selection](https://modrinth.com/mod/better-selection/versions?page=2)
   and [macOS fixes](https://www.curseforge.com/minecraft/mc-mods/macos-fixes) mods.
-- Added the `/navmappings debug generateShareCodeOfText <text>` sub-command.
+- Added the `/navmappings debug dumpPathToMappings <namespacedId>` sub-command.
 - Added the `/navmappings debug dumpPlatform` sub-command.
 - Internal code improvements.
 
@@ -66,6 +79,10 @@ Changes:
 
 - Fix [#70](https://github.com/Omegabird113/CMD_Delete/issues/70): a crash on obfuscated Minecraft versions on the
   Fabric builds due to the mod jar not being properly remapped after the multiplatform architecture rewrite.
+
+Release notes:
+
+- This version is not available for the primary (26.3) build of the mod or the 26.1-26.2 backport build.
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0+mc1.21.11...1.5.0a+mc1.21.11
 
@@ -100,6 +117,10 @@ Changes:
   mappings.
 - Internal code improvements.
 
+Release notes:
+
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions.
+
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1...1.5.0+mc26.3
 
 ### 1.5.0 Release Candidate 1
@@ -116,6 +137,10 @@ Changes:
 - Add the `/navmappings debug generateShareCodeOfText` sub-command.
 - Internal code improvements.
 
+Release notes:
+
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.4+mc26.3...1.5.0-rc.1+mc26.3
 
 ### 1.5.0 Beta 4
@@ -131,6 +156,10 @@ Changes:
 - Improve logging and fix some issues with inaccurate logging.
 - Internal code improvements.
 
+Release notes:
+
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.3+mc26.3...1.5.0-beta.4+mc26.3
 
 ### 1.5.0 Beta 3
@@ -142,6 +171,10 @@ Changes:
 - Add machine-translated [Crowdin translations](https://crowdin.com/project/cmd-delete-mcmod).
 - Use `win` instead of `sup` for more native terminology in KeyCombo names on Windows.
 - Internal code improvements.
+
+Release notes:
+
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.2+mc26.3...1.5.0-beta.3+mc26.3
 
@@ -155,6 +188,10 @@ Changes:
 - Added a `/navmappings debug sendDocsLink` sub-command.
 - Added a `/navmappings debug sendIssuesLink` sub-command.
 - Internal code improvements.
+
+Release notes:
+
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.1+mc26.1...1.5.0-beta.2+mc26.3
 
@@ -172,6 +209,10 @@ Changes:
 - CMD + Delete now uses a fully complete multi-platform architecture.
 - Internal code improvements.
 
+Release notes:
+
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-alpha.1+mc26.1...1.5.0-beta.1+mc26.1
 
 ### 1.5.0 Alpha 1
@@ -187,6 +228,10 @@ Changes:
   support without Sinytra Connector and potentially an entire wave of NeoForge backports.
 - Added documentation (with its own [website](https://omegabird113.github.io/CMD_Delete/)) for CMD + Delete.
 - Internal code improvements
+
+Release notes:
+
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3+mc26.1...1.5.0-alpha.1+mc26.1
 
@@ -216,6 +261,7 @@ Release notes:
 
 - This version was affected by an issue where CMD + Delete would crash on Minecraft versions `1.21.11` and before due to
   a dependency configuration error.
+- This version is not available for the primary (26.1–26.2) build of the mod.
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3+mc26.1...1.4.3a+mc26.1
 
@@ -504,7 +550,7 @@ Changes:
 - Improved the mod's marketing materials.
 - Internal code improvements.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.2.0-rc1+mc26.1...1.2.0-rc2+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.2.0-rc1+mc26.1...1.2.0-rc2+mc26.1
 
 ### 1.2.0 Release Candidate 1
 
@@ -521,7 +567,7 @@ Changes:
 - Added more links to the mod's about info.
 - Internal code improvements.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.1.0+mc26.1...1.2.0-rc1+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.1.0+mc26.1...1.2.0-rc1+mc26.1
 
 ### 1.1.0
 
@@ -549,7 +595,7 @@ Release notes:
   changelog was posted on to modding platforms.
 - Many backport builds were released significantly after the main release of this update.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0+mc26.1...1.1.0+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0+mc26.1...1.1.0+mc26.1
 
 ### 1.0.0
 
@@ -574,7 +620,7 @@ Changes:
 - Added a /navmappings command to handle switching out the mappings.
 - Internal code improvements.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta4+mc26.1.x...1.0.0-rc1+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta4+mc26.1.x...1.0.0-rc1+mc26.1
 
 ### 1.0.0 Beta 4
 
@@ -593,7 +639,7 @@ Release notes:
 
 - This release still did not work in Books.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta3+mc26.1.x...1.0.0-beta4+mc26.1.x
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta3+mc26.1.x...1.0.0-beta4+mc26.1.x
 
 ### 1.0.0 Beta 3
 
@@ -608,7 +654,7 @@ Release notes:
 
 - This release still did not work in Books.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta2+mc26.1.x...1.0.0-beta3+mc26.1.x
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta2+mc26.1.x...1.0.0-beta3+mc26.1.x
 
 ### 1.0.0 Beta 2
 
@@ -624,7 +670,7 @@ Release notes:
 
 - This release still did not work in Books and Signs.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta1+mc26.1...1.0.0-beta2+mc26.1.x
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0.0-beta1+mc26.1...1.0.0-beta2+mc26.1.x
 
 ### 1.0.0 Beta 1
 
@@ -642,7 +688,7 @@ Release notes:
 
 - This release still did not work in Books and Signs.
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0-alpha3+mc1.21.11...1.0.0-beta1+mc26.1
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0-alpha3+mc1.21.11...1.0.0-beta1+mc26.1
 
 ### 1.0 Alpha 3
 
@@ -660,7 +706,7 @@ Release notes:
 - **This release includes what is essentially a keylogger which puts many keypresses in logs. This was included for
   debugging purposes only, and it is no longer recommended to use this version.**
 
-Full Changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0-alpha2...1.0-alpha3+mc1.21.11
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.0-alpha2...1.0-alpha3+mc1.21.11
 
 ### 1.0 Alpha 2
 
