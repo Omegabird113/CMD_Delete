@@ -48,7 +48,6 @@ sourceSets {
 dependencies {
     shadeOnly 'com.google.code.gson:gson:2.15.0'
     shadeOnly 'org.jspecify:jspecify:1.0.1'
-    shadeOnly 'commons-codec:commons-codec:1.23.0'
 }
 
 neoForge {
@@ -98,14 +97,6 @@ processResources {
 
 tasks.shadowJar {
     configurations.set([project.configurations.shadeOnly] as Set)
-    relocators.add(new SimpleRelocator(
-        'org.apache.commons.codec',
-        'io.github.omegabird113.cmd_delete.libs.commons.codec',
-        [] as List<String>,
-        [] as List<String>,
-        false,
-        false
-    ))
     relocators.add(new SimpleRelocator(
         'com.google',
         'io.github.omegabird113.cmd_delete.libs.google',
