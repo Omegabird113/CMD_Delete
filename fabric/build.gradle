@@ -17,8 +17,8 @@
 import com.github.jengelman.gradle.plugins.shadow.relocation.SimpleRelocator
 
 plugins {
-    id 'fabric-loom' version '1.10.2'
-    id 'com.github.johnrengelman.shadow' version '8.1.1'
+    id 'fabric-loom' version '1.14.10'
+    id 'com.gradleup.shadow' version '9.6.1'
     id 'maven-publish'
 }
 
@@ -56,18 +56,17 @@ dependencies {
 
     shadeOnly 'com.google.code.gson:gson:2.15.0'
     shadeOnly 'org.jspecify:jspecify:1.0.1'
-    shadeOnly 'commons-codec:commons-codec:1.23.0'
 
     testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 }
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
-def targetJavaVersion = 17
+def targetJavaVersion = 21
 tasks.withType(JavaCompile).configureEach {
     it.options.encoding = "UTF-8"
     if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
@@ -115,12 +114,13 @@ loom {
     runs {
         client {
             client()
-            vmArg "-Dcmd_delete.allowVerboseLogs=true"
+            getJvmArguments().add("-Dcmd_delete.allowVerboseLogs=true")
         }
 
         ciClient {
             client()
-            vmArg "-Dcmd_delete.ci.stopMinecraftAfterLoad=true"
+            getJvmArguments().add("-Dcmd_delete.ci.stopMinecraftAfterLoad=true")
+            getJvmArguments().add("-Dcmd_delete.allowVerboseLogs=true")
         }
 
         server {
@@ -130,30 +130,30 @@ loom {
 }
 
 tasks.shadowJar {
-    configurations = [project.configurations.shadeOnly]
-    relocators.add(new SimpleRelocator(
-        'org.apache.commons.codec',
-        'io.github.omegabird113.cmd_delete.libs.commons.codec',
-        [] as List<String>,
-        [] as List<String>
-    ))
+    configurations.set([project.configurations.shadeOnly] as Set)
     relocators.add(new SimpleRelocator(
         'com.google',
         'io.github.omegabird113.cmd_delete.libs.google',
         [] as List<String>,
-        [] as List<String>
+        [] as List<String>,
+        false,
+        false
     ))
     relocators.add(new SimpleRelocator(
         'org.jspecify',
         'io.github.omegabird113.cmd_delete.libs.jspecify',
         [] as List<String>,
-        [] as List<String>
+        [] as List<String>,
+        false,
+        false
     ))
     relocators.add(new SimpleRelocator(
         'org.jetbrains',
         'io.github.omegabird113.cmd_delete.libs.jetbrains',
         [] as List<String>,
-        [] as List<String>
+        [] as List<String>,
+        false,
+        false
     ))
     from("${rootDir}/LICENSE") {
         rename { "LICENSE.txt" }
