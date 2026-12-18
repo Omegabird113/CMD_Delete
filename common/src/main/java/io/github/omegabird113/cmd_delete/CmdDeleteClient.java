@@ -18,6 +18,7 @@ package io.github.omegabird113.cmd_delete;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.Strictness;
 import io.github.omegabird113.cmd_delete.command.NavMappingsCommand;
 import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
 import io.github.omegabird113.cmd_delete.mappings.NavMappingsManager;
@@ -33,7 +34,7 @@ public final class CmdDeleteClient {
 	public static final @NonNull String MODID = "cmd_delete";
 	public static final @NonNull String ISSUE_TRACKER_URL_STRING = "https://github.com/Omegabird113/CMD_Delete/issues";
 	public static final @NonNull String CROWDIN_PROJECT_URL_STRING = "https://crowdin.com/project/cmd-delete-mcmod";
-	public static final @NonNull Gson GSON = new GsonBuilder().create();
+	public static final @NonNull Gson GSON = new GsonBuilder().setStrictness(Strictness.STRICT).create();
 	private static final @NonNull Logger LOGGER = LoggingManager.getLoggerFor(CmdDeleteClient.class);
 	private static volatile @Nullable IPlatform platform;
 
