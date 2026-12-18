@@ -21,7 +21,7 @@ import com.google.gson.JsonParser;
 import io.github.omegabird113.cmd_delete.CmdDeleteClient;
 import io.github.omegabird113.cmd_delete.config.data.MappingsIdResolutionUtils;
 import io.github.omegabird113.cmd_delete.config.fileio.PathConstants;
-import org.apache.commons.codec.binary.Base58;
+import io.github.omegabird113.cmd_delete.utils.Base58;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import java.io.*;

@@ -277,7 +277,7 @@ supported for decoding. The segments are as follows:
 |:-------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `CDS`              | The prefix for a `CMD + Delete Sharecode`.                                                                                                                                                                                       |
 | `EV1`              | The version of the sharecode encoding format (`1` in this). This represents how the sharecodes are encoded, and is different than the `FV` (Format Version) of the mappings JSON files which represents the JSON schema version. |
-| the payload        | The `Base58` encoded (Using the Apache Commons Codec implementation which uses the Bitcoin Base58 alphabet) `gzip` compressed payload of the mappings JSON after being re-serialized without whitespace/pretty-printing by GSON. |
+| the payload        | The `Base58` encoded (using the Bitcoin Base58 alphabet) `gzip` compressed payload of the mappings JSON after being re-serialized without whitespace/pretty-printing by GSON.                                                    |
 | the checksum       | The `CRC32` checksum, in an unsigned decimal number format, of the uncompressed mappings JSON as UTF-8 bytes after being re-serialized without whitespace/pretty-printing by GSON.                                               |
 
 ### Example
