@@ -118,7 +118,7 @@ public final class TestLoader {
 	public static void afterAll() {
 		try {
 			Files.deleteIfExists(tempDir);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new RuntimeException(e);
 		}
 	}

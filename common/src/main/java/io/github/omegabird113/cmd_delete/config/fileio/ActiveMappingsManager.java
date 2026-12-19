@@ -102,7 +102,7 @@ public final class ActiveMappingsManager {
 		String namespacedId = "";
 		try {
 			namespacedId = readActiveMappings();
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Error while loading active mappings from a file: ", e);
 		}
 		return resolveMappings(namespacedId);
@@ -111,7 +111,7 @@ public final class ActiveMappingsManager {
 	public static void trySaveMappings(final @NonNull String namespacedId) {
 		try {
 			writeActiveMappings(namespacedId);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Error while saving active mappings to file: {}", e.getMessage());
 		}
 	}

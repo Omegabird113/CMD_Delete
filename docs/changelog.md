@@ -119,7 +119,9 @@ Changes:
 
 Release notes:
 
-- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions.
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for
+  obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport
+  versions.
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3a+mc26.1...1.5.0+mc26.3
 
@@ -139,7 +141,9 @@ Changes:
 
 Release notes:
 
-- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for
+  obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport
+  versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.4+mc26.3...1.5.0-rc.1+mc26.3
 
@@ -158,7 +162,9 @@ Changes:
 
 Release notes:
 
-- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for
+  obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport
+  versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.3+mc26.3...1.5.0-beta.4+mc26.3
 
@@ -174,7 +180,9 @@ Changes:
 
 Release notes:
 
-- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for
+  obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport
+  versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.2+mc26.3...1.5.0-beta.3+mc26.3
 
@@ -191,7 +199,9 @@ Changes:
 
 Release notes:
 
-- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for
+  obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport
+  versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-beta.1+mc26.1...1.5.0-beta.2+mc26.3
 
@@ -211,7 +221,9 @@ Changes:
 
 Release notes:
 
-- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for
+  obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport
+  versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0-alpha.1+mc26.1...1.5.0-beta.1+mc26.1
 
@@ -231,7 +243,9 @@ Changes:
 
 Release notes:
 
-- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport versions
+- This version was affected by a bug on its Fabric `1.21.11` and earlier builds where the mod wasn’t re-mapped for
+  obfuscated Minecraft properly and therefore would not load in a production Minecraft environment on those backport
+  versions
 
 Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.3+mc26.1...1.5.0-alpha.1+mc26.1
 

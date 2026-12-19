@@ -21,9 +21,6 @@ import org.jspecify.annotations.NonNull;
 import java.nio.charset.StandardCharsets;
 
 public final class Base58 {
-	private Base58() {
-	}
-
 	private static final byte[] ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz".getBytes(StandardCharsets.US_ASCII);
 	private static final int[] INDEXES = new int[128];
 
@@ -31,6 +28,9 @@ public final class Base58 {
 		java.util.Arrays.fill(INDEXES, -1);
 		for (int i = 0; i < ALPHABET.length; i++)
 			INDEXES[ALPHABET[i]] = i;
+	}
+
+	private Base58() {
 	}
 
 	public static byte @NonNull [] encode(final byte @NonNull [] input) {

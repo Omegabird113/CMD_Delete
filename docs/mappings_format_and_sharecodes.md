@@ -259,7 +259,8 @@ not needed and builtin mappings should themselves be a complete source of truth.
 
 ### Encoding Format v2
 
-Sharecodes follow the format of `CDS:EV2:<base64urlNoPadding(gzip(JSON))>:<hex(sha3-224(JSON))>`. The segments are as follows:
+Sharecodes follow the format of `CDS:EV2:<base64urlNoPadding(gzip(JSON))>:<hex(sha3-224(JSON))>`. The segments are as
+follows:
 
 | Segment (in order) | Description                                                                                                                                                                                                                        |
 |:-------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -270,7 +271,7 @@ Sharecodes follow the format of `CDS:EV2:<base64urlNoPadding(gzip(JSON))>:<hex(s
 
 ### Encoding Format v1
 
-Sharecodes used to follow the format of `CDS:EV1:<base58(gzip(JSON))>:<decimal(crc32(JSON))>`. This format is still 
+Sharecodes used to follow the format of `CDS:EV1:<base58(gzip(JSON))>:<decimal(crc32(JSON))>`. This format is still
 supported for decoding. The segments are as follows:
 
 | Segment (in order) | Description                                                                                                                                                                                                                      |

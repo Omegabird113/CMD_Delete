@@ -253,7 +253,7 @@ public final class NavMappingsCommand {
 		try {
 			Files.createDirectories(newPath.getParent());
 			Files.copy(oldPath, newPath, StandardCopyOption.REPLACE_EXISTING);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Error while copying custom mappings", e);
 			throw FAILED_CUSTOM_MAPPINGS_IMPORT.create(locationStr);
 		}
@@ -342,7 +342,7 @@ public final class NavMappingsCommand {
 			final String shareCode = IShareCode.getVersionInstance(version).of(text);
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.share_code_of_text", shareCode));
 			Minecraft.getInstance().keyboardHandler.setClipboard(shareCode);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw INVALID_SHARE_CODE.create(e);
 		}
 		return 1;
@@ -355,7 +355,7 @@ public final class NavMappingsCommand {
 			final String shareCode = IShareCode.getVersionInstance(version).encodeMappings(namespacedId);
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.share_code_of_mappings", namespacedId, shareCode));
 			Minecraft.getInstance().keyboardHandler.setClipboard(shareCode);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw INVALID_SHARE_CODE.create(e);
 		}
 		return 1;
@@ -366,7 +366,7 @@ public final class NavMappingsCommand {
 		final String path;
 		try {
 			path = PathConstants.getResource(namespacedId).toString();
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Could not resolve mappings resource for {}", namespacedId, e);
 			throw new IllegalStateException("Could not resolve mappings resource", e);
 		}

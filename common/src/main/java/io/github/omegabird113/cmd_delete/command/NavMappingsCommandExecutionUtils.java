@@ -91,7 +91,7 @@ final class NavMappingsCommandExecutionUtils {
 					Files.copy(resourceStream, newPath, StandardCopyOption.REPLACE_EXISTING);
 				}
 			}
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Error while exporting {} mappings.", typeCName, e);
 			if (custom)
 				throw CommandCreationUtils.UNKNOWN_CUSTOM_MAPPINGS.create(idStr);
@@ -113,13 +113,13 @@ final class NavMappingsCommandExecutionUtils {
 			final Path toCopyTo = PathConstants.getMappingsJSONPath().resolve(idStr + ".json");
 			try (FileWriter writer = new FileWriter(toCopyTo.toFile())) {
 				writer.write(new GsonBuilder().setPrettyPrinting().create().toJson(jsonObject));
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.error("Error while importing custom mappings", e);
 				throw CommandCreationUtils.FAILED_CUSTOM_MAPPINGS_IMPORT.create(idStr);
 			}
 
 			CmdDeleteClient.getPlatform().sendCommandFeedback(context.getSource(), Component.translatable("commands.cmd_delete.import_sharecode_success", idStr));
-		} catch (IllegalArgumentException | JsonParseException e) {
+		} catch (final IllegalArgumentException | JsonParseException e) {
 			LOGGER.error("Invalid share code: {}", shareCode, e);
 			throw CommandCreationUtils.INVALID_SHARE_CODE.create(shareCode);
 		}
