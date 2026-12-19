@@ -33,7 +33,7 @@ public final class Base58 {
 			INDEXES[ALPHABET[i]] = i;
 	}
 
-	public byte @NonNull [] encode(final byte @NonNull [] input) {
+	public static byte @NonNull [] encode(final byte @NonNull [] input) {
 		if (input.length == 0)
 			return new byte[0];
 
@@ -60,7 +60,7 @@ public final class Base58 {
 		return java.util.Arrays.copyOfRange(encoded, outputStart, encoded.length);
 	}
 
-	public byte @NonNull [] decode(final @NonNull String input) {
+	public static byte @NonNull [] decode(final @NonNull String input) {
 		if (input.isEmpty())
 			return new byte[0];
 
