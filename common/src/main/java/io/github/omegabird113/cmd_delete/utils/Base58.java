@@ -21,6 +21,9 @@ import org.jspecify.annotations.NonNull;
 import java.nio.charset.StandardCharsets;
 
 public final class Base58 {
+	private Base58() {
+	}
+
 	private static final byte[] ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz".getBytes(StandardCharsets.US_ASCII);
 	private static final int[] INDEXES = new int[128];
 
@@ -90,7 +93,7 @@ public final class Base58 {
 		return result;
 	}
 
-	private static int divmod(final byte[] number, final int firstDigit, final int base, final int divisor) {
+	private static int divmod(final byte @NonNull [] number, final int firstDigit, final int base, final int divisor) {
 		int remainder = 0;
 		for (int i = firstDigit; i < number.length; i++) {
 			final int value = remainder * base + (number[i] & 0xFF);
