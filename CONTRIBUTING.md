@@ -50,7 +50,7 @@ All issues, pull requests (PRs), security reports, and other contributions must 
 - Long chains in things like streams, command builders, and similar should be formatted in a way where the code is clear
   and easy-to-read.
 - The `final` keyword should be used extensively wherever applicable, including in local variables, method signatures,
-  class fields, and more instead of relying on implicit finality.
+  class fields, exceptions, and more instead of relying on implicit finality.
 - The `var` keyword for type inference is not allowed.
 - All classes should be `final` unless inheritance is needed. Inheritance should only be used with interfaces if
   possible, though composition is still preferred.
@@ -61,6 +61,7 @@ All issues, pull requests (PRs), security reports, and other contributions must 
 - `private static final` variables should be in UPPER_SNAKE_CASE, other variables in camelCase, method names in
   camelCase, class names in UpperCamelCase, package names using single-words in lowercase or lower_snake_case if
   absolutely needed, and Strings should be in proper English case conventions.
+- All test classes should call `TestLoader.setup()` with the existing style.
 - No IntelliJ warnings (excluding `.gradle` files) or spelling errors are allowed. Warnings may be suppressed if they
   don't make sense given the context. Unrecognized spellings should be added to the project-level IntelliJ dictionary.
   IntelliJ grammar errors of defensible decisions that still make sense are allowed.
