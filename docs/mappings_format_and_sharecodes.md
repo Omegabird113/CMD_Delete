@@ -259,7 +259,7 @@ not needed and builtin mappings should themselves be a complete source of truth.
 
 ### Encoding Format v2
 
-Sharecodes follow the format of `CDS:EV2:<base64urlNoPadding(gzip(JSON))>:<hex(sha3-224(JSON))>`. The segments are as
+Sharecodes follow the format of `CDS:EV2:<base64urlNoPadding(gzip(JSON))>:<hex(sha3-224(JSON))>`. Note that if `gzip` decompresses the data and it would be `10mb` or more, an exception will be thrown (this behavior is to prevent zip bomb exploits and means the maximum decreased sharecode is `9,999,999 bytes`). The segments are as
 follows:
 
 | Segment (in order) | Description                                                                                                                                                                                                                        |
