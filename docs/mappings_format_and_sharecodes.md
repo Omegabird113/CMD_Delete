@@ -277,7 +277,8 @@ follows:
 ### Encoding Format v1
 
 Sharecodes used to follow the format of `CDS:EV1:<base58(gzip(JSON))>:<decimal(crc32(JSON))>`. This format is still
-supported for decoding. The segments are as follows:
+supported for decoding. 
+Note that the gzip decompression cap from the `EV2` section also applies to `EV1`. The segments are as follows:
 
 | Segment (in order) | Description                                                                                                                                                                                                                      |
 |:-------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
