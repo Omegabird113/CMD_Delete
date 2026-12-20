@@ -6,7 +6,7 @@ jar. These custom mappings allow you to customize the text navigation shortcut b
 accessibility needs, or configuration. You can also easily share any mappings for distribution via sharecodes!
 
 This file serves as the formal specification for the Mappings Format, describing the structure and behavior of the
-mappings format in detail.
+mappings format in detail. Note that the purpose of this document is to describe the format to end users and mappings creators, not necessarily so third parties can re-create the format in an exact implementation. That means certain very specific implementation details and exact behaviors are not included in this document. This mod is open source under the Apache-2.0 license code reuse is allowed under its terms.
 
 ## Mappings Format Features
 
