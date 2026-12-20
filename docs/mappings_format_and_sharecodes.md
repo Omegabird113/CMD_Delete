@@ -6,7 +6,10 @@ jar. These custom mappings allow you to customize the text navigation shortcut b
 accessibility needs, or configuration. You can also easily share any mappings for distribution via sharecodes!
 
 This file serves as the formal specification for the Mappings Format, describing the structure and behavior of the
-mappings format in detail. Note that the purpose of this document is to describe the format to end users and mappings creators, not necessarily so third parties can re-create the format in an exact implementation. That means certain very specific implementation details and exact behaviors are not included in this document. This mod is open source under the Apache-2.0 license code reuse is allowed under its terms.
+mappings format in detail. Note that the purpose of this document is to describe the format to end users and mappings
+creators, not necessarily so third parties can re-create the format in an exact implementation. That means certain very
+specific implementation details and exact behaviors are not included in this document. This mod is open source under the
+Apache-2.0 license code reuse is allowed under its terms.
 
 ## Mappings Format Features
 
@@ -259,7 +262,9 @@ not needed and builtin mappings should themselves be a complete source of truth.
 
 ### Encoding Format v2
 
-Sharecodes follow the format of `CDS:EV2:<base64urlNoPadding(gzip(JSON))>:<hex(sha3-224(JSON))>`. Note that if `gzip` decompresses the data and it would be `10mb` or more, an exception will be thrown (this behavior is to prevent zip bomb exploits and means the maximum decreased sharecode is `9,999,999 bytes`). The segments are as
+Sharecodes follow the format of `CDS:EV2:<base64urlNoPadding(gzip(JSON))>:<hex(sha3-224(JSON))>`. Note that if `gzip`
+decompresses the data and it would be `10mb` or more, an exception will be thrown (this behavior is to prevent zip bomb
+exploits and means the maximum decreased sharecode is `9,999,999 bytes`). The segments are as
 follows:
 
 | Segment (in order) | Description                                                                                                                                                                                                                        |
