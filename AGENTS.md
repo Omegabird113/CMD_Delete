@@ -13,7 +13,7 @@ the maximum version supported is the one primarily tested.
 Here are the currently supported branches: `master` (main/default branch), `26.3`, `26.1`, `1.21.11`, `1.21.9`,
 `1.20.5` (max version is `1.21.5`), and `1.20` (max version is `1.20.1` and this branch uses forge instead of NeoForge).
 
-Note that you should always verify your git branch and gardle.properties for exact info.
+Note that you should always verify your git branch and gradle.properties for exact info.
 
 ## Useful Gradle Tasks
 
@@ -22,7 +22,9 @@ Note that you should always verify your git branch and gardle.properties for exa
 - `<platform>:runClient` - runs a platform's client
 - `fabric:runCiClient`/`neoforge:runClient -Dcmd_delete.ci.stopMinecraftAfterLoad=true`/
   `forge:runClient -Dcmd_delete.ci.stopMinecraftAfterLoad=true` - commands to run a client that stops after initializing
-  the mod (this is ideal to best basic loading but not real mixin/in-game logic).
+  the mod (this is ideal to test basic loading but not real mixin/in-game logic).
+
+`<platform>` can normally be `fabric` or `neoforge` except on `1.20` branch where it can be `fabric` or `forge`.
 
 ## Contribution Workflow
 
@@ -37,16 +39,16 @@ All agents, when writing changes, should follow the workflow of:
 7. If Mixin code or platform-specific code was touched or the user asks, run a client task to test Minecraft.
 8. Verify over again that you have completed all tasks the user asked for and that you are confident that your code
    works as intended.
-9. Lot at the `git status` & `git diff` commands to remove unwanted changes you are responsible for.
+9. Look at the `git status` & `git diff` commands to remove unwanted changes you are responsible for.
 10. Submit the changes for review to the user.
 
 ## Agent Specific Rules
 
 - NEVER TOUCH PROJECT SETUP, THE JDK OF THE USER, OUTSIDE THINGS ON THE COMPUTER, OR DEPENDENCIES WITHOUT EXPLICIT PRIOR
-  PERMISSION OF THE USER. Note that you can set up your change jdk/gradle settings as needed within your own sandbox.
-- Really make sure you conform to the project's existing style and style guide.
-- Generally avoid generating user facing texts or assets other than say, minor docs changes with the associated
-  implementation changes.
+  PERMISSION OF THE USER. Note that you may set up your own or change your jdk/gradle settings as needed within your own sandbox.
+- Make sure you conform to the project's existing style and style guide.
+- Avoid generating user facing texts or assets other than minor docs changes with the associated
+  implementation changes or things approved by a user.
 
 ## Other Stuff
 
@@ -55,4 +57,4 @@ All agents, when writing changes, should follow the workflow of:
   with for builtin mappings.
 - GitHub is the hosting platform for code, for issues, for PRs, and for the docs site via GitHub pages.
 - GitHub workflows are used heavily and may need modified if you are asked to make tooling changes or do a Minecraft version port.
-- Use `.gradlew/` for Gradle commands in bash-based shells and `gradlew` on Windows. 
+- Use `./gradlew` for Gradle commands in bash-based shells and `gradlew` on Windows. 
