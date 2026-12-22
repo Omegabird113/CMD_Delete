@@ -28,10 +28,9 @@ import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -46,7 +45,7 @@ public final class MappingsJSONManager {
 		final URL resource = PathConstants.getResource(MappingsType.fromIfCustom(custom), id);
 		final InputStream stream = resource.openStream();
 
-		try (final java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8))) {
+		try (final BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
 			return MappingsJSONDeserializer.deserialize(CmdDeleteClient.GSON.fromJson(reader, JsonObject.class), id, custom);
 		}
 	}
@@ -57,7 +56,7 @@ public final class MappingsJSONManager {
 			try {
 				final MappingsRegistry resolved = resolveInheritance(registry.get(), custom);
 				return Optional.of(new NavMappings(resolved));
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.error("Failed to resolve {} mappings inheritance for \"{}\"", MappingsType.fromIfCustom(custom).commonName(), id, e);
 				return Optional.empty();
 			}
@@ -126,7 +125,7 @@ public final class MappingsJSONManager {
 					LOGGER.error("Could not create active mappings file at: {}", activeMappingsFile.getAbsolutePath());
 				else
 					LOGGER.info("Created active mappings file at: {}", activeMappingsFile.getAbsolutePath());
-			} catch (IOException e) {
+			} catch (final IOException e) {
 				LOGGER.error("Could not create active mappings file at: {}", activeMappingsFile.getAbsolutePath(), e);
 			}
 	}
@@ -146,7 +145,7 @@ public final class MappingsJSONManager {
 			return options;
 
 		for (File file : files) {
-			String fileName = file.getName();
+			final String fileName = file.getName();
 			if (fileName.endsWith(".json"))
 				options.add((namespacedIds ? MappingsType.CUSTOM.prefix() : "")
 						+ fileName.substring(0, fileName.length() - ".json".length()));

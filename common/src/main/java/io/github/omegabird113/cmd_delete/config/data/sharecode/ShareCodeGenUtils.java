@@ -35,7 +35,6 @@ import java.util.zip.CRC32;
 import java.util.zip.GZIPOutputStream;
 
 public final class ShareCodeGenUtils {
-	public static final @NonNull Base58 BASE_58 = new Base58();
 	public static final int COMPRESSED_TEXT_BYTES_THRESHOLD = 10_000_000; // 10 mb
 
 	private ShareCodeGenUtils() {
@@ -70,7 +69,7 @@ public final class ShareCodeGenUtils {
 
 	@Contract("_ -> new")
 	public static @NonNull String base58Encode(final @NonNull ByteArrayOutputStream byteArrayOutputStream) {
-		return new String(BASE_58.encode(byteArrayOutputStream.toByteArray()), StandardCharsets.UTF_8);
+		return new String(Base58.encode(byteArrayOutputStream.toByteArray()), StandardCharsets.UTF_8);
 	}
 
 	@Contract("_ -> new")

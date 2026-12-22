@@ -49,7 +49,7 @@ public interface IShareCode {
 		String coreDecoded;
 		try {
 			coreDecoded = instance.decodeCoreShareCode(split[2]);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new IllegalArgumentException("Invalid share code (Failed to decode core): " + shareCode, e);
 		}
 
@@ -57,7 +57,7 @@ public interface IShareCode {
 		String expectedChecksum;
 		try {
 			expectedChecksum = split[3];
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			throw new IllegalArgumentException("Invalid share code (Invalid checksum): " + shareCode, e);
 		}
 
