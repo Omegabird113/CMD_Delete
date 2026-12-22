@@ -130,13 +130,12 @@ loom {
 }
 
 tasks.shadowJar {
-    configurations.set([project.configurations.shadeOnly] as Set)
+    configurations = [project.configurations.shadeOnly]
     relocators.add(new SimpleRelocator(
         'com.google',
         'io.github.omegabird113.cmd_delete.libs.google',
         [] as List<String>,
         [] as List<String>,
-        false,
         false
     ))
     relocators.add(new SimpleRelocator(
@@ -144,7 +143,6 @@ tasks.shadowJar {
         'io.github.omegabird113.cmd_delete.libs.jspecify',
         [] as List<String>,
         [] as List<String>,
-        false,
         false
     ))
     relocators.add(new SimpleRelocator(
@@ -152,7 +150,6 @@ tasks.shadowJar {
         'io.github.omegabird113.cmd_delete.libs.jetbrains',
         [] as List<String>,
         [] as List<String>,
-        false,
         false
     ))
     from("${rootDir}/LICENSE") {
