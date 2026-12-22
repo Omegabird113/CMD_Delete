@@ -6,6 +6,8 @@ issues and make inter-version formatting more consistent.
 
 ### 1.6.0
 
+[Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0%2Bmc26.4) on December 22nd, 2026.
+
 Changes:
 
 - Added support for Minecraft `26.4` and `26.4.1`.
