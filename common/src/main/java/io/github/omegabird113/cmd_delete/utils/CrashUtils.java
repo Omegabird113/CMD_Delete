@@ -35,7 +35,7 @@ public final class CrashUtils {
 	public static <T> @Nullable T crashMinecraftOnException(final @NonNull Supplier<T> supplier) {
 		try {
 			return supplier.get();
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			tryCrashMinecraft(e);
 			return null;
 		}
@@ -44,7 +44,7 @@ public final class CrashUtils {
 	public static void crashMinecraftOnException(final @NonNull Runnable runnable) {
 		try {
 			runnable.run();
-		} catch (Exception e) {
+		} catch (final Exception e) {
 			tryCrashMinecraft(e);
 		}
 	}
