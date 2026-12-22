@@ -148,7 +148,7 @@ public final class JsonParsingUtils {
 				if (strictMode && !keyString.matches("-?(0|[1-9]\\d*)"))
 					throw new JsonParseException("Expected \"" + fieldName + "\" to be an integer literal");
 				return Integer.parseInt(keyString);
-			} catch (NumberFormatException e) {
+			} catch (final NumberFormatException e) {
 				throw new JsonParseException("Expected \"" + fieldName + "\" to be a string or an integer");
 			}
 	}

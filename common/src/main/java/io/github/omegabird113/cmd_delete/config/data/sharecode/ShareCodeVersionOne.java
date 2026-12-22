@@ -16,6 +16,7 @@
 
 package io.github.omegabird113.cmd_delete.config.data.sharecode;
 
+import io.github.omegabird113.cmd_delete.utils.Base58;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import java.io.ByteArrayInputStream;
@@ -46,7 +47,7 @@ public final class ShareCodeVersionOne implements IShareCode {
 	@Override
 	@Contract("_ -> new")
 	public @NonNull String decodeCoreShareCode(final @NonNull String input) throws IOException {
-		try (final ByteArrayInputStream bais = new ByteArrayInputStream(ShareCodeGenUtils.BASE_58.decode(input));
+		try (final ByteArrayInputStream bais = new ByteArrayInputStream(Base58.decode(input));
 			 final GZIPInputStream gzip = new GZIPInputStream(bais)) {
 			final byte[] bytes = gzip.readNBytes(ShareCodeGenUtils.COMPRESSED_TEXT_BYTES_THRESHOLD);
 			if (bytes.length == ShareCodeGenUtils.COMPRESSED_TEXT_BYTES_THRESHOLD)
