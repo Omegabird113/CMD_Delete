@@ -4,6 +4,44 @@ This is a collection of all historical CMD + Delete changelogs for every release
 notes were retroactively added and the formatting was retroactively changed in some versions to fix typos and other
 issues and make inter-version formatting more consistent.
 
+### 1.6.0
+
+Changes:
+
+- Added support for Minecraft `26.4` and `26.4.1`.
+- **Removed support for mappings format versions `2`, `3`, and `4`**. This forces all users to migrate to the latest
+- Update the Sharecode Encoding Version to `2`, with the following changes:
+	- **Encoding Version `1` sharecodes still can be decoded, allows for backwards compatibility**.
+	- The main payload now uses `base64url` encoding with no padding, instead of `base58`.
+	- The checksum now uses the `SHA3-224` hashing algorithm, instead of `CRC32`.
+	  mappings format version `5`. This was done to reduce parser complexity and the required maintenance effort.
+- Added the `/navmappings validate <type> <id>` sub-command which allows users to check if custom or builtin mappings
+  are valid without loading them.
+- The NeoForge build no longer makes a temporary directory with copies of builtin mappings on each load. This is due to
+  internal mod change where mappings are loaded through URLs instead of file paths internally.
+- Set the GSON parser to strict mode, which prevents a lot of weird JSON parsing issues.
+- Reduce JAR size & dependencies by using a custom Base58 implementation.
+- Added the `/navmappings debug dumpPathToMappings <namespacedId>` sub-command.
+- Added the `/navmappings debug dumpPlatform` sub-command.
+- Added the `/navmappings debug sendCrowdinLink` sub-command.
+- Added the `/navmappings debug dumpDefaultMappingsId` sub-command.
+- Added the `/navmappings debug generateShareCodeOfMappings <version> <namespacedId>` sub-command.
+- Added a `version` parameter to the `/navmappings debug generateShareCodeOfText` sub-command, which allows for
+  generating sharecodes of different encoding versions.
+- Marked the mod as breakingly incompatible with
+  the [Better Selection](https://modrinth.com/mod/better-selection/versions?page=2)
+  and [macOS fixes](https://www.curseforge.com/minecraft/mc-mods/macos-fixes) mods.
+- Added the changelog to the root of all JARs and the licenses to the Common JAR.
+- Added the `README.md` file to all JARs.
+- Improve some thread-safety and error handling for the mod.
+- Internal code improvements.
+
+Changes since RC 1:
+
+- Internal code improvements.
+
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.5.0+mc26.3...1.6.0+mc26.4
+
 ### 1.6.0 Release Candidate 1
 
 [Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0-rc.1%2Bmc26.4) on December 18th, 2026.
@@ -27,12 +65,12 @@ Changes:
 	- **Encoding Version `1` sharecodes still can be decoded, allows for backwards compatibility**.
 	- The main payload now uses `base64url` encoding with no padding, instead of `base58`.
 	- The checksum now uses the `SHA3-224` hashing algorithm, instead of `CRC32`.
-- Add the `/navmappings debug sendCrowdinLink` sub-command.
-- Add the `/navmappings debug dumpDefaultMappingsId` sub-command.
-- Add the `/navmappings debug generateShareCodeOfMappings <version> <namespacedId>` sub-command.
+- Added the `/navmappings debug sendCrowdinLink` sub-command.
+- Added the `/navmappings debug dumpDefaultMappingsId` sub-command.
+- Added the `/navmappings debug generateShareCodeOfMappings <version> <namespacedId>` sub-command.
 - Added a `version` parameter to the `/navmappings debug generateShareCodeOfText` sub-command, which allows for
   generating sharecodes of different encoding versions.
-- Add the `README.md` file to all JARs.
+- Added the `README.md` file to all JARs.
 - Improve some thread-safety and error handling for the mod.
 - Internal code improvements.
 
@@ -136,7 +174,7 @@ Changes:
 - Improve the experience of using sharecodes by validating the mappings they represent fully when they are imported.
   This means it will error early on invalid mappings in sharecodes instead of erroring when first activating imported
   mappings.
-- Add the `/navmappings debug generateShareCodeOfText` sub-command.
+- Added the `/navmappings debug generateShareCodeOfText` sub-command.
 - Internal code improvements.
 
 Release notes:
@@ -355,7 +393,7 @@ Changes:
   JSON, and the mod can automatically import for you.
 - Added the following new builtin mappings sets: `builtin:emacs_windows_linux`, `builtin:emacs_mac`, and
   `builtin:readline`.
-- Add the `/navmappings debug dumpDetailedActions` and `/navmappings debug dumpMappingsState` sub-commands.
+- Added the `/navmappings debug dumpDetailedActions` and `/navmappings debug dumpMappingsState` sub-commands.
 - Improved the `/navmappings debug aboutCmdDelete` sub-command’s generated text.
 - When you switch mappings, and your new mappings fail to load, the previously active mappings will be used instead of
   always switching to default mappings. This comes with other stability and robustness improvements to mappings
@@ -409,7 +447,7 @@ Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.4.0-beta.3+
 Changes:
 
 - Fixed the survival inventory not closing when the recipe book is open with CMD + Delete installed (#23).
-- Add the `/navmappings debug dumpDetailedActions` sub-command.
+- Added the `/navmappings debug dumpDetailedActions` sub-command.
 - Improved the `/navmappings debug aboutCmdDelete` sub-command’s generated text.
 - Use a shorter description of the mod in its about info.
 - Internal code improvements.
