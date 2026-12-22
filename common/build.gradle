@@ -47,12 +47,12 @@ configurations {
 
 sourceSets {
     main {
-        compileClasspath += configurations.shadeOnly
-        runtimeClasspath += configurations.shadeOnly
+        compileClasspath = configurations.shadeOnly + compileClasspath
+        runtimeClasspath = configurations.shadeOnly + runtimeClasspath
     }
     test {
-        compileClasspath += configurations.shadeOnly
-        runtimeClasspath += configurations.shadeOnly
+        compileClasspath = configurations.shadeOnly + compileClasspath
+        runtimeClasspath = configurations.shadeOnly + runtimeClasspath
     }
 }
 
