@@ -30,7 +30,10 @@ public final class Base58 {
 			INDEXES[ALPHABET[i]] = i;
 	}
 
-	public byte @NonNull [] encode(final byte @NonNull [] input) {
+	private Base58() {
+	}
+
+	public static byte @NonNull [] encode(final byte @NonNull [] input) {
 		if (input.length == 0)
 			return new byte[0];
 
@@ -57,7 +60,7 @@ public final class Base58 {
 		return java.util.Arrays.copyOfRange(encoded, outputStart, encoded.length);
 	}
 
-	public byte @NonNull [] decode(final @NonNull String input) {
+	public static byte @NonNull [] decode(final @NonNull String input) {
 		if (input.isEmpty())
 			return new byte[0];
 
@@ -90,7 +93,7 @@ public final class Base58 {
 		return result;
 	}
 
-	private static int divmod(final byte[] number, final int firstDigit, final int base, final int divisor) {
+	private static int divmod(final byte @NonNull [] number, final int firstDigit, final int base, final int divisor) {
 		int remainder = 0;
 		for (int i = firstDigit; i < number.length; i++) {
 			final int value = remainder * base + (number[i] & 0xFF);
