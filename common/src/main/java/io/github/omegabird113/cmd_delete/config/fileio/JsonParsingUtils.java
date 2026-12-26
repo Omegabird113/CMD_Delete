@@ -115,7 +115,7 @@ public final class JsonParsingUtils {
 
 		try {
 			return Integer.parseInt(s);
-		} catch (NumberFormatException e) {
+		} catch (final NumberFormatException e) {
 			throw new JsonParseException("Expected \"" + fieldName + "\" to be an integer");
 		}
 	}

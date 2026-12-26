@@ -107,7 +107,7 @@ public final class MappingsJSONDeserializer {
 				final int keyCode;
 				try {
 					keyCode = requireKeyCode(binding, "key", strictMode);
-				} catch (JsonParseException e) {
+				} catch (final JsonParseException e) {
 					logWarn(
 							"Invalid key binding due to error: " + e.getMessage(),
 							strictMode
@@ -157,7 +157,7 @@ public final class MappingsJSONDeserializer {
 		final JsonObject flags;
 		try {
 			flags = requireObject(root, "flags");
-		} catch (JsonParseException _) {
+		} catch (final JsonParseException _) {
 			return new FeatureFlags(false, true, false);
 		}
 		Boolean overrideVanillaNavigation = getNullableBoolean(flags, "overrideVanillaNavigation");

@@ -54,7 +54,7 @@ final class NavMappingsCommandExecutionUtils {
 		final String shareCode;
 		try {
 			shareCode = IShareCode.getDefaultVersionInstance().encodeMappings(namespacedId);
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			LOGGER.error("Failed to generate share code.", e);
 			throw CommandCreationUtils.INVALID_SHARE_CODE.create(idStr);
 		}

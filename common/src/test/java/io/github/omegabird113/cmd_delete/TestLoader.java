@@ -83,7 +83,7 @@ public final class TestLoader {
 	static {
 		try {
 			tempDir = Files.createTempDirectory("cmd_delete_tests");
-		} catch (IOException e) {
+		} catch (final IOException e) {
 			throw new ExceptionInInitializerError(e);
 		}
 	}
@@ -105,7 +105,7 @@ public final class TestLoader {
 				fis.filter(Files::isRegularFile).forEach((path) -> {
 					try {
 						Files.copy(path, tempDir.resolve("config/cmd_delete/mappings").resolve(path.getFileName()), StandardCopyOption.REPLACE_EXISTING);
-					} catch (IOException e) {
+					} catch (final IOException e) {
 						throw new RuntimeException(e);
 					}
 				});

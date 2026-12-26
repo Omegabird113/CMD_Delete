@@ -88,7 +88,7 @@ public final class ShareCodeGenUtils {
 		try {
 			MessageDigest digest = MessageDigest.getInstance("SHA3-224");
 			return HexFormat.of().formatHex(digest.digest(contents.getBytes(StandardCharsets.UTF_8)));
-		} catch (NoSuchAlgorithmException e) {
+		} catch (final NoSuchAlgorithmException e) {
 			throw new IllegalStateException("SHA3-224 unavailable", e);
 		}
 	}
