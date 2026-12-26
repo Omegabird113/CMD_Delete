@@ -78,6 +78,10 @@ public interface IShareCode {
 			throw new IllegalArgumentException("Unsupported share code version: " + version);
 	}
 
+	static @NonNull IShareCode getDefaultVersionInstance() {
+		return getVersionInstance(VersionConstants.CURRENT_SHARECODE_FORMAT_VERSION);
+	}
+
 	int getEncodingVersion();
 
 	@NonNull String of(final @NonNull String contents) throws IOException;
