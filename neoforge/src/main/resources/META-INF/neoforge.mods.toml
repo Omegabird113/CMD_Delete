@@ -9,6 +9,7 @@ displayName = "CMD + Delete"
 description = "Fix macOS text navigation shortcuts in chat/books/signs/etc & allows custom shortcuts: get native cmd + backspace, option + delete, cmd + arrows, and more!"
 displayURL = "https://omegabird113.github.io/CMD_Delete/"
 issueTrackerURL = "https://github.com/Omegabird113/CMD_Delete/issues"
+updateJSONURL = "https://raw.githubusercontent.com/Omegabird113/CMD_Delete/refs/heads/master/docs/resources/fml_mod_updates.json"
 iconFile = "assets/cmd_delete/icon.png"
 authors = "Omegabird113"
 
