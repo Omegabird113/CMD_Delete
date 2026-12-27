@@ -13,7 +13,7 @@ build. These follow the format
 Examples include:
 
 - `1.6.0+mc26.4-fabric`: CMD + Delete 1.6.0 (full release) for `Fabric`/`Quilt` `26.4`-`26.4.1`
-- `1.5.0-beta.4+mc26.3-neoforge` CMD + Delete 1.6.0 beta 4 for `NeoForge` `26.3`
+- `1.5.0-beta.4+mc26.3-neoforge` CMD + Delete 1.5.0 beta 4 for `NeoForge` `26.3`
 
 ## The Specific Builds and Their Support
 
@@ -40,3 +40,27 @@ Examples include:
 | `1.16`                    | `1.16.4`                  | `Fabric`/`Quilt`            | ✘                                        | `1.16`     |
 | `1.15`                    | `1.15.2`                  | `Fabric`/`Quilt`            | ✘                                        | `1.15`     |
 | `1.14.4`                  | `1.14.4`                  | `Fabric`/`Quilt`            | ✘                                        | `1.14.4`   |
+
+### More Details on Support
+
+The latest Minecraft full release version, on the `master` branch, is where the vast majority of development time is
+spent. It is the core of the mod that new features and bug fixes are developed on first unless it's a bug fix for a
+specific backport version. Note that all supported versions should have complete feature parity with the latest version
+as this is a text editing mod, so Minecraft internals are not very limiting to it.
+
+Version `1.1.0` of the mod is an incredibly important version when it comes to Minecraft version support. It was the
+first ever version of this mod to have backport branches. Over the span of a few weeks, I ported 1.1.0 from Minecraft
+`26.1.2` to `1.14.4` working in reverse sequential order to make a perfectly functional version of this mod work on
+every version of Minecraft over about 7 years. As you can see, I made a lot of backport builds and many of those change
+too much from modern Minecraft and/or have so little usage that they do not justify maintaining support. Versions
+without support that are on the list only have CMD + Delete `1.1.0` available. **Versions that do not have support will
+never receive any updates in terms of features and likely would only receive game-breaking bug fixes if found**.
+
+Every version that is supported and is not the `master` branch receives what I call *Convenience Support*. That means
+that they will generally keep receiving full feature parity with the master branch and every full release will include
+that build. This will end when a build becomes too far from Minecraft and/or too unpopular such that I no longer can
+conveniently support it. Most of my current support was one-time work and just a bunch of git merges now on each
+release, but if a build becomes unjustified, I will stop supporting it. This does mean that in the future some
+unsupported versions may have a cutoff other than v1.1.0. Note that pre-release builds don't have ensured support as I
+may choose not to go through with backports to save time, though I will generally try to get all supported backports on
+any full release.
