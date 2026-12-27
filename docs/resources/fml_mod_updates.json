@@ -4,61 +4,235 @@
     "1.6.0+mc26.4-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "26.4": {
-    "1.6.0+mc26.4-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc26.4-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc26.4-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc26.4-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc26.4-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "26.3": {
-    "1.6.0+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc26.3-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "26.2": {
-    "1.6.0+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-alpha.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "26.1.2": {
-    "1.6.0+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-alpha.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "26.1.1": {
-    "1.6.0+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-alpha.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "26.1": {
-    "1.6.0+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-alpha.1+mc26.1-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.21.11": {
-    "1.6.0+mc1.21.11-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.21.11-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.21.11-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.21.11-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.21.11-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.21.11-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.21.11-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.21.11-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.21.10": {
-    "1.6.0+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.21.9": {
-    "1.6.0+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.21.9-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.21.5": {
-    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.21.4": {
-    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.21.3": {
-    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.21.2": {
-    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.21.1": {
-    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.21": {
-    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.20.6": {
-    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.20.5": {
-    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.3+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.2+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.1+mc1.20.5-neoforge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.20.1": {
-    "1.6.0+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "1.20": {
-    "1.6.0+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
+    "1.6.0+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.3+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.2+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.6.0-beta.1+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0a+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-rc.1+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/",
+    "1.5.0-beta.4+mc1.20-forge": "See https://omegabird113.github.io/CMD_Delete/changelog/"
   },
   "promos": {
     "26.4.1-latest": "1.6.0+mc26.4-neoforge",
