@@ -15,6 +15,8 @@ This is a file that explains the contents of the documentation sorted alphabetic
 - [navmappings_command.md](navmappings_command.md) - an explanation of every sub-command of the client /navmappings
   command
 - [similar_mods_comparison.md](similar_mods_comparison.md) - a comparison of CMD + Delete to other similar mods
+- [supported_mc_versions.md](supported_mc_versions.md) - a detailed catalog of which backport builds are supported and
+  how the versioning system works for the mod
 
 ## Where to Download
 
