@@ -22,7 +22,7 @@
 | Date of First Known Release                                 | February 6, 2026               | July 17, 2026                                                 | October 20, 2026                                                        | May 11, 2023                                                           |
 | Public technical documentation                              | ✓                             | ✘                                                            | ✘                                                                      | ✘                                                                     |
 
-> [!Note]
+> **Note**:
 >
 > The description of macOS Chat Fixes claims that it supports signs, but after conducting a source code review, I
 determined that it did not have a mixin to actually support signs. Also, I got the idea of native OS-style word boundary
