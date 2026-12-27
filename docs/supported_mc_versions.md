@@ -41,6 +41,10 @@ Examples include:
 | `1.15`                    | `1.15.2`                  | `Fabric`/`Quilt`            | ✘                                        | `1.15`     |
 | `1.14.4`                  | `1.14.4`                  | `Fabric`/`Quilt`            | ✘                                        | `1.14.4`   |
 
+> **Historical Note**:
+>
+> Versions before the `1.5.0` multi-platform architecture rewrite did not support `Forge`/`NeoForge` natively though the `1.20.5`-`1.21.5` and `1.20`-`1.20.1` builds still claimed support via Sinytra Connector as a hard dependency. That means before that version, only `1.21.1` was supported for `NeoForge` and only `1.20.1` for `Forge`.
+
 ### More Details on Support
 
 The latest Minecraft full release version, on the `master` branch, is where the vast majority of development time is
