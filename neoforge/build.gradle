@@ -60,6 +60,24 @@ neoForge {
             systemProperty 'cmd_delete.ci.stopMinecraftAfterLoad', System.getProperty('cmd_delete.ci.stopMinecraftAfterLoad', 'false')
             systemProperty 'renderpearl.vulkan.allowcpudevice', 'true'
         }
+
+        prodClient {
+            client()
+            loadedMods.set([])
+            gameDirectory.set(layout.projectDirectory.dir("run/prodClient"))
+            systemProperty 'cmd_delete.ci.stopMinecraftAfterLoad', System.getProperty('cmd_delete.ci.stopMinecraftAfterLoad', 'false')
+            systemProperty 'cmd_delete.allowVerboseLogs', 'true'
+            systemProperty 'renderpearl.vulkan.allowcpudevice', 'true'
+        }
+
+        prodCiClient {
+            client()
+            loadedMods.set([])
+            gameDirectory.set(layout.projectDirectory.dir("run/prodCiClient"))
+            systemProperty 'cmd_delete.ci.stopMinecraftAfterLoad', 'true'
+            systemProperty 'cmd_delete.allowVerboseLogs', 'true'
+            systemProperty 'renderpearl.vulkan.allowcpudevice', 'true'
+        }
     }
 
     mods {
@@ -166,6 +184,26 @@ tasks.register("prepareDevMappings", Sync) {
 tasks.named("runClient") {
     dependsOn("prepareDevMappings")
     systemProperty "cmd_delete.dev.mappings", devMappingsDir.get().asFile.absolutePath
+}
+
+tasks.named("runProdClient") {
+    dependsOn(tasks.named("shadowJar"))
+    doFirst {
+        copy {
+            from(tasks.shadowJar.archiveFile)
+            into(file("run/prodClient/mods"))
+        }
+    }
+}
+
+tasks.named("runProdCiClient") {
+    dependsOn(tasks.named("shadowJar"))
+    doFirst {
+        copy {
+            from(tasks.shadowJar.archiveFile)
+            into(file("run/prodCiClient/mods"))
+        }
+    }
 }
 
 test {

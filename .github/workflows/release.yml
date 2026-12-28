@@ -61,10 +61,12 @@ jobs:
             build_task: :fabric:clean :fabric:build
             client_task: :fabric:runCiClient
             client_args: ""
+            prod_client_task: :fabric:prodCiClient
           - loader: neoforge
             build_task: :neoforge:clean :neoforge:build
             client_task: :neoforge:runClient
             client_args: -Dcmd_delete.ci.stopMinecraftAfterLoad=true
+            prod_client_task: :neoforge:prodCiClient
 
     steps:
       - name: Checkout repository
@@ -90,6 +92,9 @@ jobs:
 
       - name: Sanity test ${{ matrix.loader }} client load
         run: xvfb-run ./gradlew ${{ matrix.client_args }} ${{ matrix.client_task }} --no-daemon
+
+      - name: Test ${{ matrix.loader }} production client load
+        run: xvfb-run ./gradlew ${{ matrix.prod_client_task }} --no-daemon
 
       - name: Upload ${{ matrix.loader }} JARs as artifact
         uses: actions/upload-artifact@v7

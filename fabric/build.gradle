@@ -15,6 +15,7 @@
  */
 
 import com.github.jengelman.gradle.plugins.shadow.relocation.SimpleRelocator
+import net.fabricmc.loom.task.prod.ClientProductionRunTask
 
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.18.4'
@@ -125,6 +126,49 @@ loom {
         server {
             server()
         }
+    }
+}
+
+tasks.register("prodClient", ClientProductionRunTask) {
+    useXVFB = false
+    jvmArgs.add("-Dcmd_delete.allowVerboseLogs=true")
+
+    dependsOn(tasks.named("shadowJar"))
+
+    doFirst {
+        def modsDir = file("${runDir.get().asFile}/mods")
+        modsDir.mkdirs()
+
+        configurations.runtimeClasspath.resolvedConfiguration.resolvedArtifacts
+            .findAll { it.moduleVersion.id.group == "net.fabricmc.fabric-api" }
+            .each { artifact ->
+                copy {
+                    from(artifact.file)
+                    into(modsDir)
+                }
+            }
+    }
+}
+
+tasks.register("prodCiClient", ClientProductionRunTask) {
+    useXVFB = true
+    jvmArgs.add("-Dcmd_delete.ci.stopMinecraftAfterLoad=true")
+    jvmArgs.add("-Dcmd_delete.allowVerboseLogs=true")
+
+    dependsOn(tasks.named("shadowJar"))
+
+    doFirst {
+        def modsDir = file("${runDir.get().asFile}/mods")
+        modsDir.mkdirs()
+
+        configurations.runtimeClasspath.resolvedConfiguration.resolvedArtifacts
+            .findAll { it.moduleVersion.id.group == "net.fabricmc.fabric-api" }
+            .each { artifact ->
+                copy {
+                    from(artifact.file)
+                    into(modsDir)
+                }
+            }
     }
 }
 
