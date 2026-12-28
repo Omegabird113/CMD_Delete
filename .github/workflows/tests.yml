@@ -53,7 +53,7 @@ jobs:
             build_task: :neoforge:build
             client_task: :neoforge:runClient
             client_args: -Dcmd_delete.ci.stopMinecraftAfterLoad=true
-            prod_client_task: :neoforge:prodCiClient
+            prod_client_task: :neoforge:runProdCiClient
 
     steps:
       - uses: actions/checkout@v7
