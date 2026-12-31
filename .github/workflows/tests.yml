@@ -20,7 +20,9 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: gradle
+
+      - name: Set up Gradle dependency caching
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
@@ -61,9 +63,12 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: gradle
+
+      - name: Set up Gradle dependency caching
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Cache Fabric Loom remapped mods
+        id: loom-cache
         if: matrix.loader == 'fabric'
         uses: actions/cache@v6
         with:
@@ -71,6 +76,10 @@ jobs:
           key: ${{ runner.os }}-loom-remapped-${{ hashFiles('gradle.properties', 'gradle/wrapper/gradle-wrapper.properties', '**/*.gradle') }}
           restore-keys: |
             ${{ runner.os }}-loom-remapped-
+
+      - name: Report Fabric Loom cache status
+        if: matrix.loader == 'fabric'
+        run: 'echo "Fabric Loom exact-key cache hit: ${{ steps.loom-cache.outputs.cache-hit }}"'
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
@@ -81,7 +90,7 @@ jobs:
           sudo apt-get install xvfb mesa-vulkan-drivers
 
       - name: Build ${{ matrix.loader }}
-        run: ./gradlew ${{ matrix.build_task }} --no-daemon
+        run: ./gradlew ${{ matrix.build_task }} --no-daemon --console=plain --info
 
       - name: Test ${{ matrix.loader }} client load
         run: |
