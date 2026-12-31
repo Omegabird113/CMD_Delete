@@ -26,7 +26,6 @@ dependencies {
     implementation project(":common")
     shadeOnly 'com.google.code.gson:gson:2.14.0'
     shadeOnly 'org.jspecify:jspecify:1.0.0'
-    shadeOnly 'commons-codec:commons-codec:1.22.1'
 }
 
 configurations.minecraft {
@@ -71,12 +70,6 @@ processResources {
 
 tasks.shadowJar {
     configurations = [project.configurations.shadeOnly]
-    relocators.add(new SimpleRelocator(
-        'org.apache.commons.codec',
-        'io.github.omegabird113.cmd_delete.libs.commons.codec',
-        [] as List<String>,
-        [] as List<String>
-    ))
     relocators.add(new SimpleRelocator(
         'com.google',
         'io.github.omegabird113.cmd_delete.libs.google',

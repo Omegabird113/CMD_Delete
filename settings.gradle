@@ -69,6 +69,20 @@ dependencyResolutionManagement {
 
 rootProject.name = "CMD_Delete"
 
+def requestedTasks = gradle.startParameter.taskNames
+def rootTaskRequested = requestedTasks.any { taskPath ->
+	final String normalizedTaskPath = taskPath.startsWith(":") ? taskPath.substring(1) : taskPath
+	!normalizedTaskPath.contains(":")
+}
+def requestedProjects = requestedTasks.collect { taskPath ->
+	final String normalizedTaskPath = taskPath.startsWith(":") ? taskPath.substring(1) : taskPath
+	final int separatorIndex = normalizedTaskPath.indexOf(":")
+	separatorIndex < 0 ? null : normalizedTaskPath.substring(0, separatorIndex)
+}.findAll { projectName -> projectName != null } as Set
+def includeAllPlatforms = requestedTasks.isEmpty() || rootTaskRequested
+
 include("common")
-include("fabric")
-include("forge")
+if (includeAllPlatforms || requestedProjects.contains("fabric"))
+	include("fabric")
+if (includeAllPlatforms || requestedProjects.contains("forge"))
+	include("forge")

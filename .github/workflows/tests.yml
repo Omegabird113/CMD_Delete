@@ -90,7 +90,7 @@ jobs:
           sudo apt-get install xvfb mesa-vulkan-drivers
 
       - name: Build ${{ matrix.loader }}
-        run: ./gradlew ${{ matrix.build_task }} --no-daemon --console=plain --info
+        run: ./gradlew ${{ matrix.build_task }} --no-daemon --console=plain
 
       - name: Test ${{ matrix.loader }} client load
         run: |
