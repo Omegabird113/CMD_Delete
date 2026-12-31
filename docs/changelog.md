@@ -4,6 +4,22 @@ This is a collection of all historical CMD + Delete changelogs for every release
 notes were retroactively added and the formatting was retroactively changed in some versions to fix typos and other
 issues and make inter-version formatting more consistent.
 
+### 1.6.0a
+
+[Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0a%2Bmc1.20) on December 31st, 2026.
+
+Changes:
+
+- Fixed an issue on Minecraft `1.20`-`1.20.1` where the mod would crash due to using methods that did not exist in a
+  mixin. This was caused by a regression when backporting 1.5.0 to the `1.20` branch
+  ([#88](https://github.com/Omegabird113/CMD_Delete/issues/88)).
+
+Release notes:
+
+- This version is only available for the `1.20`-`1.20.1` branch.
+
+Full changelog: https://github.com/Omegabird113/CMD_Delete/compare/1.6.0+mc1.20...1.6.0a+mc1.20
+
 ### 1.6.0
 
 [Released](https://github.com/Omegabird113/CMD_Delete/releases/tag/1.6.0%2Bmc26.4) on December 22nd, 2026.
