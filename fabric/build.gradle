@@ -115,16 +115,14 @@ loom {
         client {
             client()
             getJvmArguments().add("-Dcmd_delete.allowVerboseLogs=true")
+            runDir = "run/${project.minecraft_version}"
         }
 
         ciClient {
             client()
             getJvmArguments().add("-Dcmd_delete.ci.stopMinecraftAfterLoad=true")
             getJvmArguments().add("-Dcmd_delete.allowVerboseLogs=true")
-        }
-
-        server {
-            server()
+            runDir = "run/${project.minecraft_version}"
         }
     }
 }
