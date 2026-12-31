@@ -20,7 +20,7 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-#          cache: gradle
+          cache: gradle
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
@@ -61,7 +61,16 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-#          cache: gradle
+          cache: gradle
+
+      - name: Cache Fabric Loom remapped mods
+        if: matrix.loader == 'fabric'
+        uses: actions/cache@v6
+        with:
+          path: .gradle/loom-cache/remapped_mods
+          key: ${{ runner.os }}-loom-remapped-${{ hashFiles('gradle.properties', 'gradle/wrapper/gradle-wrapper.properties', '**/*.gradle') }}
+          restore-keys: |
+            ${{ runner.os }}-loom-remapped-
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
