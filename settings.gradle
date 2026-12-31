@@ -23,6 +23,10 @@ pluginManagement {
         maven {
             name = "Minecraft Forge Maven"
             url = "https://maven.minecraftforge.net/"
+            content {
+                includeGroup "net.minecraftforge"
+                includeGroup "net.minecraftforge.gradle"
+            }
         }
         maven {
             name = "Architectury Maven"
@@ -46,6 +50,10 @@ dependencyResolutionManagement {
         maven {
             name = "Minecraft Forge Maven"
             url = "https://maven.minecraftforge.net/"
+            content {
+                includeGroup "net.minecraftforge"
+                includeGroup "net.minecraftforge.gradle"
+            }
         }
         maven {
             name = "Architectury Maven"

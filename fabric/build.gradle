@@ -52,7 +52,7 @@ dependencies {
 
     implementation project(":common")
 
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-command-api-v2:${project.fabric_command_api_version}"
 
     shadeOnly 'com.google.code.gson:gson:2.15.0'
     shadeOnly 'org.jspecify:jspecify:1.0.1'
@@ -85,17 +85,15 @@ java {
 processResources {
     inputs.property "version", project.version
     inputs.property "loader_version", project.loader_version
-    inputs.property "fabric_version", project.fabric_version
     inputs.property "loader_min_version", project.loader_min_version
-    inputs.property "fabric_min_version", project.fabric_min_version
+    inputs.property "fabric_command_api_version", project.fabric_command_api_version
     filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
         expand "version": project.version,
             "loader_version": project.loader_version,
-            "fabric_version": project.fabric_version,
             "loader_min_version": project.loader_min_version,
-            "fabric_min_version": project.fabric_min_version
+            "fabric_command_api_version": project.fabric_command_api_version
     }
 }
 
@@ -114,17 +112,20 @@ loom {
     runs {
         client {
             client()
+            runDir = "run/${project.minecraft_version}"
             vmArg "-Dcmd_delete.allowVerboseLogs=true"
         }
 
         ciClient {
             client()
+            runDir = "run/${project.minecraft_version}"
             vmArg "-Dcmd_delete.ci.stopMinecraftAfterLoad=true"
             vmArg "-Dcmd_delete.allowVerboseLogs=true"
         }
 
         server {
             server()
+            runDir = "run/${project.minecraft_version}"
         }
     }
 }
