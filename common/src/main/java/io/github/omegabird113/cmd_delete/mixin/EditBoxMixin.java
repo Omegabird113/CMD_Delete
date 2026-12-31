@@ -39,33 +39,27 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = EditBox.class, priority = 2000)
 public abstract class EditBoxMixin extends AbstractWidget {
 	@Unique
-	private static final Logger LOGGER = LoggingManager.getLoggerFor(EditBoxMixin.class);
+	private static final Logger cmd_delete$LOGGER = LoggingManager.getLoggerFor(EditBoxMixin.class);
 
 	static {
-		LoggingManager.debugLog(LOGGER, "EditBoxMixin loaded");
+		LoggingManager.debugLog(cmd_delete$LOGGER, "EditBoxMixin loaded");
 	}
 
 	@Shadow
 	private int cursorPos;
+
+	@Shadow
+	private boolean shiftPressed;
 
 	public EditBoxMixin(int x, int y, int width, int height, Component message) {
 		super(x, y, width, height, message);
 	}
 
 	@Shadow
-	public abstract void deleteWords(int i);
-
-	@Shadow
-	public abstract void deleteCharsToPos(int pos);
-
-	@Shadow
-	public abstract void moveCursorTo(int dir, boolean extendSelection);
+	public abstract void moveCursorTo(int pos);
 
 	@Shadow
 	public abstract String getValue();
-
-	@Shadow
-	public abstract void moveCursor(int dir, boolean hasShiftDown);
 
 	@Shadow
 	public abstract void deleteChars(int dir);
@@ -88,24 +82,23 @@ public abstract class EditBoxMixin extends AbstractWidget {
 				.getAction(keyCode, Minecraft.getInstance().getWindow()));
 		if (action == null)
 			return;
-		int direction = action.offset().value();
 		switch (action) {
-			case DEL_LINE_LEFT -> this.deleteCharsToPos(0);
-			case DEL_LINE_RIGHT -> this.deleteCharsToPos(this.getValue().length());
-			case DEL_WORD_LEFT -> this.deleteCharsToPos(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.LEFT.value()));
-			case DEL_WORD_RIGHT -> this.deleteCharsToPos(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.RIGHT.value()));
-			case NAV_LINE_LEFT, NAV_TEXT_START -> this.moveCursorTo(0, false);
-			case NAV_LINE_RIGHT, NAV_TEXT_END -> this.moveCursorTo(this.getValue().length(), false);
-			case SEL_LINE_LEFT, SEL_TEXT_START -> this.moveCursorTo(0, true);
-			case SEL_LINE_RIGHT, SEL_TEXT_END -> this.moveCursorTo(this.getValue().length(), true);
-			case NAV_WORD_LEFT -> this.moveCursorTo(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.LEFT.value()), false);
-			case NAV_WORD_RIGHT -> this.moveCursorTo(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.RIGHT.value()), false);
-			case SEL_WORD_LEFT -> this.moveCursorTo(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.LEFT.value()), true);
-			case SEL_WORD_RIGHT -> this.moveCursorTo(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.RIGHT.value()), true);
-			case OVR_NAV_CHAR_LEFT -> this.moveCursor(NavActionOffset.LEFT.value(), false);
-			case OVR_NAV_CHAR_RIGHT -> this.moveCursor(NavActionOffset.RIGHT.value(), false);
-			case OVR_SEL_CHAR_LEFT -> this.moveCursor(NavActionOffset.LEFT.value(), true);
-			case OVR_SEL_CHAR_RIGHT -> this.moveCursor(NavActionOffset.RIGHT.value(), true);
+			case DEL_LINE_LEFT -> this.cmd_delete$deleteToPosition(0);
+			case DEL_LINE_RIGHT -> this.cmd_delete$deleteToPosition(this.getValue().length());
+			case DEL_WORD_LEFT -> this.cmd_delete$deleteToPosition(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.LEFT.value()));
+			case DEL_WORD_RIGHT -> this.cmd_delete$deleteToPosition(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.RIGHT.value()));
+			case NAV_LINE_LEFT, NAV_TEXT_START -> this.cmd_delete$moveCursorTo(0, false);
+			case NAV_LINE_RIGHT, NAV_TEXT_END -> this.cmd_delete$moveCursorTo(this.getValue().length(), false);
+			case SEL_LINE_LEFT, SEL_TEXT_START -> this.cmd_delete$moveCursorTo(0, true);
+			case SEL_LINE_RIGHT, SEL_TEXT_END -> this.cmd_delete$moveCursorTo(this.getValue().length(), true);
+			case NAV_WORD_LEFT -> this.cmd_delete$moveCursorTo(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.LEFT.value()), false);
+			case NAV_WORD_RIGHT -> this.cmd_delete$moveCursorTo(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.RIGHT.value()), false);
+			case SEL_WORD_LEFT -> this.cmd_delete$moveCursorTo(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.LEFT.value()), true);
+			case SEL_WORD_RIGHT -> this.cmd_delete$moveCursorTo(WordBoundaryUtils.getBoundary(this.getValue(), this.cursorPos, NavActionOffset.RIGHT.value()), true);
+			case OVR_NAV_CHAR_LEFT -> this.cmd_delete$moveCursorTo(this.cursorPos + NavActionOffset.LEFT.value(), false);
+			case OVR_NAV_CHAR_RIGHT -> this.cmd_delete$moveCursorTo(this.cursorPos + NavActionOffset.RIGHT.value(), false);
+			case OVR_SEL_CHAR_LEFT -> this.cmd_delete$moveCursorTo(this.cursorPos + NavActionOffset.LEFT.value(), true);
+			case OVR_SEL_CHAR_RIGHT -> this.cmd_delete$moveCursorTo(this.cursorPos + NavActionOffset.RIGHT.value(), true);
 			case OVR_DEL_CHAR_LEFT -> {
 				if (this.isEditable())
 					this.deleteChars(NavActionOffset.LEFT.value());
@@ -125,8 +118,8 @@ public abstract class EditBoxMixin extends AbstractWidget {
 					this.insertText(Minecraft.getInstance().keyboardHandler.getClipboard());
 			}
 			case OVR_SELECT_ALL -> {
-				this.moveCursorTo(0, false);
-				this.moveCursorTo(this.getValue().length(), true);
+				this.cmd_delete$moveCursorTo(0, false);
+				this.cmd_delete$moveCursorTo(this.getValue().length(), true);
 			}
 			case SEL_TEXT_UP, SEL_TEXT_DOWN, OVR_NAV_TEXT_UP, OVR_NAV_TEXT_DOWN -> {
 				return;
@@ -138,5 +131,20 @@ public abstract class EditBoxMixin extends AbstractWidget {
 		}
 
 		cir.setReturnValue(true);
+	}
+
+	@Unique
+	private void cmd_delete$moveCursorTo(int position, boolean extendSelection) {
+		final boolean previousShiftPressed = this.shiftPressed;
+		this.shiftPressed = extendSelection;
+		this.moveCursorTo(position);
+		this.shiftPressed = previousShiftPressed;
+	}
+
+	@Unique
+	private void cmd_delete$deleteToPosition(int position) {
+		this.cmd_delete$moveCursorTo(position, true);
+		if (this.isEditable())
+			this.insertText("");
 	}
 }
